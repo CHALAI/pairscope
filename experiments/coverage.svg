@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="590" viewBox="0 0 1100 590" role="img" aria-labelledby="title desc">
+<title id="title">Bootstrap coverage by within-prompt correlation</title>
+<desc id="desc">Blue circles resample whole prompts. Orange diamonds resample individual votes. Whiskers show two Monte Carlo standard errors on each side. Detailed values are in the table below the chart.</desc>
+<rect x="1" y="1" width="1098" height="588" rx="18" fill="#FFFFFF" stroke="#DCDFE9"/>
+<g font-family="Arial, sans-serif" font-size="16" fill="#141E35">
+<text x="36" y="49" font-size="28" fill="#141E35" font-weight="700" text-anchor="start">Do the intervals cover the true margin?</text>
+<text x="36" y="81" font-size="16" fill="#526078" font-weight="400" text-anchor="start">Synthetic panels   /   40 prompts × 4 reviewers   /   1,000 panels per condition</text>
+<circle cx="809" cy="38" r="6" fill="#2743CA"/>
+<text x="827" y="44" font-size="17" fill="#2743CA" font-weight="700" text-anchor="start">Resample prompts</text>
+<path d="M 809 65 l7 7 -7 7 -7 -7z" fill="#AE4A0D"/>
+<text x="827" y="78" font-size="17" fill="#AE4A0D" font-weight="700" text-anchor="start">Resample votes</text>
+<line x1="34" y1="106" x2="1066" y2="106" stroke="#DCDFE9" stroke-width="1"/>
+<text x="36" y="137" font-size="17" fill="#141E35" font-weight="700" text-anchor="start">Correlation</text>
+<text x="210" y="137" font-size="17" fill="#141E35" font-weight="700" text-anchor="start">Coverage of a nominal 95% interval</text>
+<text x="765" y="137" font-size="17" fill="#141E35" font-weight="700" text-anchor="start">Mean interval width</text>
+<text x="36" y="163" font-size="14" fill="#526078" font-weight="400" text-anchor="start">Within prompt</text>
+<text x="765" y="163" font-size="14" fill="#526078" font-weight="400" text-anchor="start">Margin units</text>
+<line x1="210" y1="176" x2="210" y2="507" stroke="#DCDFE9" stroke-width="1"/>
+<text x="210" y="163" font-size="14" fill="#526078" font-weight="400" text-anchor="middle">50%</text>
+<line x1="296" y1="176" x2="296" y2="507" stroke="#DCDFE9" stroke-width="1"/>
+<text x="296" y="163" font-size="14" fill="#526078" font-weight="400" text-anchor="middle">60%</text>
+<line x1="382" y1="176" x2="382" y2="507" stroke="#DCDFE9" stroke-width="1"/>
+<text x="382" y="163" font-size="14" fill="#526078" font-weight="400" text-anchor="middle">70%</text>
+<line x1="468.00000000000006" y1="176" x2="468.00000000000006" y2="507" stroke="#DCDFE9" stroke-width="1"/>
+<text x="468.00000000000006" y="163" font-size="14" fill="#526078" font-weight="400" text-anchor="middle">80%</text>
+<line x1="554" y1="176" x2="554" y2="507" stroke="#DCDFE9" stroke-width="1"/>
+<text x="554" y="163" font-size="14" fill="#526078" font-weight="400" text-anchor="middle">90%</text>
+<line x1="640" y1="176" x2="640" y2="507" stroke="#DCDFE9" stroke-width="1"/>
+<text x="640" y="163" font-size="14" fill="#526078" font-weight="400" text-anchor="middle">100%</text>
+<line x1="597" y1="176" x2="597" y2="507" stroke="#526078" stroke-width="1.5" stroke-dasharray="5 5"/>
+<line x1="740" y1="124" x2="740" y2="507" stroke="#DCDFE9" stroke-width="1"/>
+<text x="36" y="221" font-size="22" fill="#141E35" font-weight="700" text-anchor="start">0.00</text>
+<line x1="586.1128097794376" y1="199" x2="609.6071902205624" y2="199" stroke="#2743CA" stroke-width="2"/>
+<line x1="586.1128097794376" y1="195" x2="586.1128097794376" y2="203" stroke="#2743CA" stroke-width="2"/>
+<line x1="609.6071902205624" y1="195" x2="609.6071902205624" y2="203" stroke="#2743CA" stroke-width="2"/>
+<circle cx="597.8599999999999" cy="199" r="6" fill="#2743CA"/>
+<text x="712" y="205" font-size="17" fill="#2743CA" font-weight="700" text-anchor="end">95.1%</text>
+<rect x="765" y="193" height="12" width="101.2944375" fill="#2743CA" rx="3"/>
+<text x="1058" y="205" font-size="17" fill="#2743CA" font-weight="700" text-anchor="end">0.274</text>
+<line x1="580.2936807732204" y1="229" x2="605.1063192267795" y2="229" stroke="#AE4A0D" stroke-width="2"/>
+<line x1="580.2936807732204" y1="225" x2="580.2936807732204" y2="233" stroke="#AE4A0D" stroke-width="2"/>
+<line x1="605.1063192267795" y1="225" x2="605.1063192267795" y2="233" stroke="#AE4A0D" stroke-width="2"/>
+<path d="M 592.6999999999999 222 l7 7 -7 7 -7 -7z" fill="#AE4A0D"/>
+<text x="712" y="235" font-size="17" fill="#AE4A0D" font-weight="700" text-anchor="end">94.5%</text>
+<rect x="765" y="223" height="12" width="99.1738750000006" fill="#AE4A0D" rx="3"/>
+<text x="1058" y="235" font-size="17" fill="#AE4A0D" font-weight="700" text-anchor="end">0.268</text>
+<text x="36" y="305" font-size="22" fill="#141E35" font-weight="700" text-anchor="start">0.25</text>
+<line x1="34" y1="256" x2="1066" y2="256" stroke="#DCDFE9" stroke-width="1"/>
+<line x1="588.0629545135596" y1="283" x2="611.0970454864404" y2="283" stroke="#2743CA" stroke-width="2"/>
+<line x1="588.0629545135596" y1="279" x2="588.0629545135596" y2="287" stroke="#2743CA" stroke-width="2"/>
+<line x1="611.0970454864404" y1="279" x2="611.0970454864404" y2="287" stroke="#2743CA" stroke-width="2"/>
+<circle cx="599.5799999999999" cy="283" r="6" fill="#2743CA"/>
+<text x="712" y="289" font-size="17" fill="#2743CA" font-weight="700" text-anchor="end">95.3%</text>
+<rect x="765" y="277" height="12" width="134.03481250000002" fill="#2743CA" rx="3"/>
+<text x="1058" y="289" font-size="17" fill="#2743CA" font-weight="700" text-anchor="end">0.362</text>
+<line x1="508.05987678273175" y1="313" x2="544.9001232172682" y2="313" stroke="#AE4A0D" stroke-width="2"/>
+<line x1="508.05987678273175" y1="309" x2="508.05987678273175" y2="317" stroke="#AE4A0D" stroke-width="2"/>
+<line x1="544.9001232172682" y1="309" x2="544.9001232172682" y2="317" stroke="#AE4A0D" stroke-width="2"/>
+<path d="M 526.48 306 l7 7 -7 7 -7 -7z" fill="#AE4A0D"/>
+<text x="712" y="319" font-size="17" fill="#AE4A0D" font-weight="700" text-anchor="end">86.8%</text>
+<rect x="765" y="307" height="12" width="98.92643750000035" fill="#AE4A0D" rx="3"/>
+<text x="1058" y="319" font-size="17" fill="#AE4A0D" font-weight="700" text-anchor="end">0.267</text>
+<text x="36" y="389" font-size="22" fill="#141E35" font-weight="700" text-anchor="start">0.50</text>
+<line x1="34" y1="340" x2="1066" y2="340" stroke="#DCDFE9" stroke-width="1"/>
+<line x1="566.867433433458" y1="367" x2="594.4525665665421" y2="367" stroke="#2743CA" stroke-width="2"/>
+<line x1="566.867433433458" y1="363" x2="566.867433433458" y2="371" stroke="#2743CA" stroke-width="2"/>
+<line x1="594.4525665665421" y1="363" x2="594.4525665665421" y2="371" stroke="#2743CA" stroke-width="2"/>
+<circle cx="580.6600000000001" cy="367" r="6" fill="#2743CA"/>
+<text x="712" y="373" font-size="17" fill="#2743CA" font-weight="700" text-anchor="end">93.1%</text>
+<rect x="765" y="361" height="12" width="159.1023125000001" fill="#2743CA" rx="3"/>
+<text x="1058" y="373" font-size="17" fill="#2743CA" font-weight="700" text-anchor="end">0.430</text>
+<line x1="421.0891659946163" y1="397" x2="466.75083400538375" y2="397" stroke="#AE4A0D" stroke-width="2"/>
+<line x1="421.0891659946163" y1="393" x2="421.0891659946163" y2="401" stroke="#AE4A0D" stroke-width="2"/>
+<line x1="466.75083400538375" y1="393" x2="466.75083400538375" y2="401" stroke="#AE4A0D" stroke-width="2"/>
+<path d="M 443.92 390 l7 7 -7 7 -7 -7z" fill="#AE4A0D"/>
+<text x="712" y="403" font-size="17" fill="#AE4A0D" font-weight="700" text-anchor="end">77.2%</text>
+<rect x="765" y="391" height="12" width="98.41537500000024" fill="#AE4A0D" rx="3"/>
+<text x="1058" y="403" font-size="17" fill="#AE4A0D" font-weight="700" text-anchor="end">0.266</text>
+<text x="36" y="473" font-size="22" fill="#141E35" font-weight="700" text-anchor="start">1.00</text>
+<line x1="34" y1="424" x2="1066" y2="424" stroke="#DCDFE9" stroke-width="1"/>
+<line x1="583.1976463522344" y1="451" x2="607.3623536477655" y2="451" stroke="#2743CA" stroke-width="2"/>
+<line x1="583.1976463522344" y1="447" x2="583.1976463522344" y2="455" stroke="#2743CA" stroke-width="2"/>
+<line x1="607.3623536477655" y1="447" x2="607.3623536477655" y2="455" stroke="#2743CA" stroke-width="2"/>
+<circle cx="595.28" cy="451" r="6" fill="#2743CA"/>
+<text x="712" y="457" font-size="17" fill="#2743CA" font-weight="700" text-anchor="end">94.8%</text>
+<rect x="765" y="445" height="12" width="200.68800000000013" fill="#2743CA" rx="3"/>
+<text x="1058" y="457" font-size="17" fill="#2743CA" font-weight="700" text-anchor="end">0.542</text>
+<line x1="320.94321408074734" y1="481" x2="372.5367859192527" y2="481" stroke="#AE4A0D" stroke-width="2"/>
+<line x1="320.94321408074734" y1="477" x2="320.94321408074734" y2="485" stroke="#AE4A0D" stroke-width="2"/>
+<line x1="372.5367859192527" y1="477" x2="372.5367859192527" y2="485" stroke="#AE4A0D" stroke-width="2"/>
+<path d="M 346.74 474 l7 7 -7 7 -7 -7z" fill="#AE4A0D"/>
+<text x="712" y="487" font-size="17" fill="#AE4A0D" font-weight="700" text-anchor="end">65.9%</text>
+<rect x="765" y="475" height="12" width="97.95056249999998" fill="#AE4A0D" rx="3"/>
+<text x="1058" y="487" font-size="17" fill="#AE4A0D" font-weight="700" text-anchor="end">0.265</text>
+<line x1="34" y1="516" x2="1066" y2="516" stroke="#DCDFE9" stroke-width="1"/>
+<text x="36" y="546" font-size="15" fill="#526078" font-weight="400" text-anchor="start">Dashed line at 95%. Whiskers show ±2 Monte Carlo standard errors for the estimated coverage.</text>
+<text x="36" y="571" font-size="15" fill="#526078" font-weight="400" text-anchor="start">Each interval uses 2,000 bootstrap resamples. The true preference margin is +0.10.</text>
+</g>
+</svg>
