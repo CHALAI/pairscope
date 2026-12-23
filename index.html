@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>PairScope · Blind comparison</title>
+  <link rel="icon" href="src/mark.svg">
+  <link rel="stylesheet" href="src/app.css">
+  <script defer src="src/session.js"></script>
+  <script defer src="src/demo.js"></script>
+  <script defer src="src/app.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="upload" viewBox="0 0 24 24"><path d="M5 16v4h14v-4M12 15V3m-5 5 5-5 5 5"/></symbol>
+    <symbol id="keys" viewBox="0 0 24 24"><rect x="1.5" y="5" width="21" height="14" rx="2"/><path d="M5 9h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1M5 12h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1M8 15h8"/></symbol>
+    <symbol id="charts" viewBox="0 0 24 24"><path d="M5 20V10m7 10V4m7 16v-6" stroke-width="3"/></symbol>
+    <symbol id="cols" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/></symbol>
+    <symbol id="back" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol>
+    <symbol id="forward" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12q10-16 20 0-10 16-20 0ZM3 3l18 18"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="pen" viewBox="0 0 24 24"><path d="m4 16 12-12q1-1 2 0l2 2q1 1 0 2L8 20l-5 1 1-5Zm10-10 4 4"/></symbol>
+    <symbol id="star" viewBox="0 0 24 24"><path d="M2 12h20M12 2v20M5 5l14 14M5 19 19 5" stroke-width="2.4"/></symbol>
+  </svg>
+  <header>
+    <div class="bar">
+      <strong class="brand"><img src="src/mark.svg" width="37" height="37" alt="">PairScope</strong>
+      <nav aria-label="Workspace">
+        <button id="compareTab" aria-current="page"><svg><use href="#cols"/></svg>Compare</button>
+        <button id="resultsTab"><svg><use href="#charts"/></svg>Results</button>
+      </nav>
+      <button id="shortcuts" class="quiet" aria-label="Keyboard shortcuts"><svg><use href="#keys"/></svg><span>Shortcuts</span></button>
+      <button id="import"><svg><use href="#upload"/></svg>Import set</button>
+    </div>
+  </header>
+  <main>
+    <div class="mast">
+      <div>
+        <div class="eyebrow" id="setType"></div>
+        <h1 id="title" tabindex="-1"></h1>
+      </div>
+      <button id="progress" aria-label="Review progress and jump to a pair">
+        <span id="count"></span><span>Browse <svg><use href="#down"/></svg></span>
+        <span id="meter" aria-hidden="true"></span>
+      </button>
+    </div>
+    <section id="compare" aria-label="Compare responses">
+      <div class="prompt">
+        <div class="eyebrow"><svg><use href="#star"/></svg> <span id="promptNo"></span></div>
+        <h2 id="prompt" tabindex="-1" dir="auto"></h2>
+      </div>
+      <div class="reading">
+        <article>
+          <h3><span>A</span><b id="nameA">Response A</b></h3>
+          <div id="answerA" class="answer" dir="auto"></div>
+        </article>
+        <article>
+          <h3><span>B</span><b id="nameB">Response B</b></h3>
+          <div id="answerB" class="answer" dir="auto"></div>
+        </article>
+      </div>
+      <div class="choices" role="group" aria-label="Which response is better?">
+        <button class="primary" data-choice="left" aria-keyshortcuts="1">Prefer A <kbd>1</kbd></button>
+        <button data-choice="tie" aria-keyshortcuts="T">Tie <kbd>T</kbd></button>
+        <button data-choice="skip" aria-keyshortcuts="S">Skip <kbd>S</kbd></button>
+        <button class="primary" data-choice="right" aria-keyshortcuts="2">Prefer B <kbd>2</kbd></button>
+      </div>
+      <div class="under">
+        <button class="quiet" id="noteButton"><svg><use href="#pen"/></svg><span>Add note</span></button>
+        <button class="quiet" id="clearVote" hidden>Clear vote</button>
+        <div class="pager">
+          <button id="prev" aria-label="Previous pair"><svg><use href="#back"/></svg></button>
+          <span id="position"></span>
+          <button id="next" aria-label="Next pair"><svg><use href="#forward"/></svg></button>
+        </div>
+      </div>
+    </section>
+    <section id="results" aria-label="Results" hidden>
+      <div id="resultBody"></div>
+      <div class="actions" id="resultActions">
+        <button id="resume">Continue review</button>
+        <button class="primary" id="reveal">Reveal models</button>
+        <button class="primary" id="export" hidden>Export judgments</button>
+      </div>
+    </section>
+    <footer>
+      <span id="mode"><svg><use href="#eye"/></svg><span>Models hidden</span></span>
+      <label><input type="checkbox" id="remember" autocomplete="off"> Save in browser</label>
+      <button class="quiet" id="snapshot">Download session</button>
+      <button class="quiet" id="reset">Reset</button>
+    </footer>
+  </main>
+  <div role="status" id="status" aria-live="polite"></div>
+  <dialog id="importBox" aria-labelledby="importTitle">
+    <button class="close" aria-label="Close">×</button>
+    <h2 id="importTitle">Import a set</h2>
+    <p>Open a JSON array, JSONL file or downloaded PairScope session. Files stay on this device.</p>
+    <label class="file">Choose a file<input type="file" id="file" accept=".json,.jsonl,application/json"></label>
+    <p id="fileStatus" role="status"></p>
+    <details>
+      <summary>File format</summary>
+      <p>Use these string fields in every row. Keep the same two model names in the same order. A unique <code>id</code> is optional.</p>
+      <pre>{
+  "id": "q1",
+  "prompt": "Name a fruit.",
+  "model_a": "North",
+  "answer_a": "Mango",
+  "model_b": "South",
+  "answer_b": "Pear"
+}</pre>
+      <p>Up to 2,000 pairs and 8 MiB of normalized data.</p>
+    </details>
+    <a href="examples/sample.jsonl" download="pairscope-sample.jsonl">Download sample JSONL</a>
+    <p>Opening a set replaces the current session. Download a copy first to keep your work.</p>
+    <div class="actions"><button id="demo">Load demo</button><button id="openFile" class="primary" disabled>Open set</button></div>
+  </dialog>
+  <dialog id="noteBox" aria-labelledby="noteTitle">
+    <button class="close" aria-label="Close">×</button>
+    <h2 id="noteTitle">Reviewer note</h2>
+    <p>Record what influenced your decision. Notes appear in the export.</p>
+    <textarea autocomplete="off" spellcheck="false" id="note" aria-label="Reviewer note" rows="6" maxlength="500" autofocus></textarea>
+    <div class="actions"><button class="closeNote">Cancel</button><button id="saveNote" class="primary">Save note</button></div>
+  </dialog>
+  <dialog id="browser" aria-labelledby="browseTitle">
+    <button class="close" aria-label="Close">×</button>
+    <h2 id="browseTitle">Browse pairs</h2>
+    <select id="filter" aria-label="Filter pairs">
+      <option value="all">All pairs</option><option value="open">Unanswered</option>
+      <option value="skip">Skipped</option><option value="tie">Ties</option><option value="notes">With notes</option>
+    </select>
+    <div id="list"></div>
+  </dialog>
+  <dialog id="help" aria-labelledby="helpTitle">
+    <button class="close" aria-label="Close">×</button>
+    <h2 id="helpTitle">Keyboard shortcuts</h2>
+    <p>Prefer the more accurate, relevant and useful response. Voting advances to the next unanswered pair. Revisit any pair to change your mind.</p>
+    <dl>
+      <dt>Prefer A or B</dt><dd><kbd>1</kbd> <kbd>2</kbd></dd>
+      <dt>Tie</dt><dd><kbd>T</kbd></dd><dt>Skip</dt><dd><kbd>S</kbd></dd>
+      <dt>Previous or next</dt><dd><kbd>←</kbd> <kbd>→</kbd></dd>
+      <dt>Add a note</dt><dd><kbd>N</kbd></dd><dt>Browse pairs</dt><dd><kbd>G</kbd></dd>
+      <dt>Show shortcuts</dt><dd><kbd>?</kbd></dd><dt>Close dialog</dt><dd><kbd>Esc</kbd></dd>
+    </dl>
+    <label><input type="checkbox" id="enableKeys" checked> Enable single-key shortcuts</label>
+  </dialog>
+  <dialog id="confirmBox" aria-labelledby="confirmTitle">
+    <button class="close" aria-label="Close">×</button>
+    <h2 id="confirmTitle"></h2><p id="message"></p>
+    <div class="actions"><button class="cancel" autofocus>Cancel</button><button id="agree" class="primary"></button></div>
+  </dialog>
+</body>
+</html>
