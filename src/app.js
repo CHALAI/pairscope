@@ -12,6 +12,8 @@
   let session = demo();
   let showResults = false;
   let timer;
+  let inPanel = false;
+  const panel = panelView({ $, element, download, confirmAction, activeSession: () => session });
 
   function notify(text) {
     clearTimeout(timer);
@@ -164,8 +166,25 @@
     else renderPair();
   }
 
+  function showPanel(active) {
+    inPanel = active;
+    $('panel').hidden = !active;
+    $('solo').hidden = $('import').hidden = $('shortcuts').hidden = active;
+    $('panelOpen').hidden = !active;
+    $('panelClear').hidden = !active || $('panelOutput').hidden;
+    if (active) {
+      $('compareTab').removeAttribute('aria-current');
+      $('resultsTab').removeAttribute('aria-current');
+      $('panelTab').setAttribute('aria-current', 'page');
+      $('panelTitle').focus({ preventScroll: true });
+      window.scrollTo(0, 0);
+    } else $('panelTab').removeAttribute('aria-current');
+  }
+  $('panelTab').onclick = () => showPanel(true);
+
   function navigate(index, results = false) {
     if (index < 0 || index >= session.pairs.length) return;
+    if (inPanel) showPanel(false);
     session.index = index;
     showResults = results;
     persist();
@@ -208,6 +227,7 @@
     'This clears every vote and note, hides model names and shuffles the sides again. It cannot undo knowledge of a previous reveal.',
     'Reset reviews', () => {
       session = PairScope.start(session.pairs, randomSeed(), session.title);
+      panel.guard();
       navigate(0);
     });
 
@@ -283,6 +303,7 @@
   function replace(data) {
     $('importBox').close();
     session = data;
+    panel.guard();
     navigate(data.index);
   }
   $('openFile').onclick = () => replace(pending);
@@ -311,7 +332,7 @@
     button.onclick = () => button.closest('dialog').close();
   }
   document.addEventListener('keydown', event => {
-    if (event.ctrlKey || event.altKey || event.metaKey || event.repeat || event.isComposing ||
+    if (inPanel || event.ctrlKey || event.altKey || event.metaKey || event.repeat || event.isComposing ||
       document.querySelector('dialog[open]') || event.target.matches('textarea,input,select,[contenteditable]')) return;
     const key = event.key.toLowerCase();
     if (key.length === 1 && !$('enableKeys').checked) return;

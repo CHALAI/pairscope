@@ -9,12 +9,16 @@
   <link rel="stylesheet" href="src/app.css">
   <script defer src="src/session.js"></script>
   <script defer src="src/demo.js"></script>
+  <script defer src="src/panel.js"></script>
+  <script defer src="src/panel-demo.js"></script>
+  <script defer src="src/panel-view.js"></script>
   <script defer src="src/app.js"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="upload" viewBox="0 0 24 24"><path d="M5 16v4h14v-4M12 15V3m-5 5 5-5 5 5"/></symbol>
     <symbol id="keys" viewBox="0 0 24 24"><rect x="1.5" y="5" width="21" height="14" rx="2"/><path d="M5 9h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1M5 12h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1M8 15h8"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z"/></symbol>
     <symbol id="charts" viewBox="0 0 24 24"><path d="M5 20V10m7 10V4m7 16v-6" stroke-width="3"/></symbol>
     <symbol id="cols" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/></symbol>
     <symbol id="back" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol>
@@ -30,12 +34,16 @@
       <nav aria-label="Workspace">
         <button id="compareTab" aria-current="page"><svg><use href="#cols"/></svg>Compare</button>
         <button id="resultsTab"><svg><use href="#charts"/></svg>Results</button>
+        <button id="panelTab"><svg><use href="#grid"/></svg>Panel</button>
       </nav>
+      <button id="panelClear" class="quiet" hidden>Clear panel</button>
+      <button id="panelOpen" hidden><svg><use href="#upload"/></svg>Load sessions</button>
       <button id="shortcuts" class="quiet" aria-label="Keyboard shortcuts"><svg><use href="#keys"/></svg><span>Shortcuts</span></button>
       <button id="import"><svg><use href="#upload"/></svg>Import set</button>
     </div>
   </header>
   <main>
+    <div id="solo">
     <div class="mast">
       <div>
         <div class="eyebrow" id="setType"></div>
@@ -91,7 +99,103 @@
       <button class="quiet" id="snapshot">Download session</button>
       <button class="quiet" id="reset">Reset</button>
     </footer>
+    </div>
+    <section id="panel" aria-label="Compare reviewers" hidden>
+      <div class="mast">
+        <div>
+          <div class="eyebrow" id="panelLabel">Multiple reviewers</div>
+          <h1 id="panelTitle" tabindex="-1">Reviewer panel</h1>
+        </div>
+        <button id="panelExport" hidden>Export panel JSON</button>
+      </div>
+      <div id="panelIntro">
+        <div class="panelArt" aria-hidden="true">
+          <div class="sampleGrid">
+            <span>R1</span><span>R2</span><span>R3</span>
+            <i class="a"></i><i class="b"></i><i class="tie"></i>
+            <i class="a"></i><i class="a"></i><i class="a"></i>
+            <i class="b"></i><i class="b"></i><i class="a"></i>
+            <i class="b"></i><i class="b"></i><i class="b"></i>
+          </div>
+        </div>
+        <div>
+          <h2>Where did reviewers disagree?</h2>
+          <p>Give each reviewer the same prompt set to open independently. Collect one <b>Download session</b> file from each. PairScope lines up votes by prompt and model, even when the answers appeared on opposite sides.</p>
+          <p>Finish blind judging before opening a panel. The panel displays model names and reviewer notes.</p>
+          <div class="actions">
+            <button id="panelStart" class="primary">Load sessions</button>
+            <button id="panelDemo">Try three reviewers</button>
+          </div>
+        </div>
+      </div>
+      <div id="panelOutput" hidden>
+        <div class="panelSummary">
+          <div class="scoreCard" id="marginCard">
+            <h2>Preference margin</h2>
+            <div class="score" id="marginValue"></div>
+            <div class="marginTrack" aria-hidden="true"><span id="marginBand"></span><span id="marginPoint"></span></div>
+            <div id="axis"><span id="negative"></span><span>0</span><span id="positive"></span></div>
+            <p id="intervalValue"></p>
+          </div>
+          <div class="scoreCard">
+            <h2>Pairwise agreement</h2>
+            <div class="score" id="agreementValue"></div>
+            <p id="agreementNote"></p>
+          </div>
+          <div class="scoreCard">
+            <h2>Split decisions</h2>
+            <div class="score" id="splitValue"></div>
+            <p id="splitNote"></p>
+          </div>
+        </div>
+        <p id="overlapWarning" hidden></p>
+        <details id="panelMethod">
+          <summary id="panelCount"></summary>
+          <p id="coverage"></p>
+          <div id="roster"></div>
+          <p>Agreement pools pairs of blind judgments on the same prompt. Two ties agree. A tie and a model choice disagree. Split decisions count shared prompts with any disagreement.</p>
+          <p id="marginNote"></p>
+          <p>We resample whole prompts 2,000 times for a 95% percentile interval. It assumes independent prompts and holds the observed reviewers fixed. Small or repetitive sets can give misleadingly narrow intervals.</p>
+        </details>
+        <div class="queueTools">
+          <h2>Review prompts</h2>
+          <label><span class="srOnly">Search prompts or IDs</span><input type="search" placeholder="Search or ID" id="panelSearch" autocomplete="off" spellcheck="false"></label>
+          <select id="panelFilter" aria-label="Filter decisions">
+            <option value="all">All decisions</option>
+            <option value="split">Split decisions</option>
+            <option value="unanimous">Unanimous</option>
+            <option value="sparse">Less than two votes</option>
+            <option value="repeated">Repeated prompt text</option>
+          </select>
+        </div>
+        <div id="panelRows"></div>
+        <div class="panelPager">
+          <span id="panelRange" role="status"></span>
+          <button id="panelPrev">Previous</button>
+          <button id="panelNext">Next</button>
+        </div>
+      </div>
+      <input type="file" id="sessions" accept=".json,application/json" multiple hidden>
+    </section>
   </main>
+  <dialog id="panelImport" aria-labelledby="panelImportTitle">
+    <button class="close" aria-label="Close">×</button>
+    <h2 id="panelImportTitle">Load sessions</h2>
+    <p>Select 2–20 downloaded session JSON files together, one per reviewer. Use the same two models and consistent prompt IDs. Maximum 32 MiB combined.</p>
+    <button id="panelChoose" class="file">Select session files</button>
+    <p id="panelMessage" role="status"></p>
+    <ol id="panelFiles"></ol>
+    <p>Opening shows model names and notes. If the active comparison overlaps, you’ll need to reveal that session first. A new panel replaces the previous one in memory.</p>
+    <div class="actions"><button class="cancel">Cancel</button><button id="panelLoad" class="primary" disabled>Open panel</button></div>
+  </dialog>
+  <dialog id="inspect" aria-labelledby="inspectTitle">
+    <button class="close" aria-label="Close">×</button>
+    <div class="eyebrow" id="inspectId"></div>
+    <h2 id="inspectTitle" dir="auto"></h2>
+    <div class="reading" id="inspectAnswers"></div>
+    <div id="inspectReviews"></div>
+    <div class="actions"><button id="inspectBack">Previous prompt</button><button id="inspectForward">Next prompt</button></div>
+  </dialog>
   <div role="status" id="status" aria-live="polite"></div>
   <dialog id="importBox" aria-labelledby="importTitle">
     <button class="close" aria-label="Close">×</button>

@@ -1,0 +1,115 @@
+{
+  "format": "pairscope/v1",
+  "title": "Visitor center",
+  "seed": 39,
+  "pairs": [
+    {
+      "id": "lobby",
+      "model_a": "Linden",
+      "model_b": "Heron",
+      "prompt": "Write a six-word sign for a quiet lobby.",
+      "answer_a": "Quiet lobby. Take calls outside, please.",
+      "answer_b": "Please keep your voice down here."
+    },
+    {
+      "id": "hours",
+      "model_a": "Linden",
+      "model_b": "Heron",
+      "prompt": "A museum opens at 10 and closes at 16. How many hours is it open?",
+      "answer_a": "Six hours, from 10:00 to 16:00.",
+      "answer_b": "Seven hours, counting both 10 and 16."
+    },
+    {
+      "id": "route",
+      "model_a": "Linden",
+      "model_b": "Heron",
+      "prompt": "Explain a switchback to a first-time hiker in one sentence.",
+      "answer_a": "A switchback is a sharp U-turn in a path.",
+      "answer_b": "The trail zigzags up a slope to make your climb less steep."
+    },
+    {
+      "id": "garden",
+      "model_a": "Linden",
+      "model_b": "Heron",
+      "prompt": "Give an accessible name for a button showing a garden map.",
+      "answer_a": "Map",
+      "answer_b": "Open garden map"
+    },
+    {
+      "id": "bus",
+      "model_a": "Linden",
+      "model_b": "Heron",
+      "prompt": "A bus arrives every 20 minutes from 9:00. When is the first bus after 9:40?",
+      "answer_a": "10:00",
+      "answer_b": "Ten in the morning."
+    },
+    {
+      "id": "batch",
+      "model_a": "Linden",
+      "model_b": "Heron",
+      "prompt": "Scale 300 g of rice from four portions to six.",
+      "answer_a": "450 g. Each portion uses 75 g.",
+      "answer_b": "500 g should be plenty."
+    },
+    {
+      "id": "bridge",
+      "model_a": "Linden",
+      "model_b": "Heron",
+      "prompt": "Write a headline about the reopening of a pedestrian bridge.",
+      "answer_a": "The shorter walk home is back",
+      "answer_b": "Pedestrian bridge reopens today"
+    },
+    {
+      "id": "key",
+      "model_a": "Linden",
+      "model_b": "Heron",
+      "prompt": "Suggest an unambiguous label for a hotel key return box.",
+      "answer_a": "Drop room keys here",
+      "answer_b": "Returns"
+    }
+  ],
+  "index": 0,
+  "revealed": false,
+  "reviews": [
+    {
+      "choice": "left",
+      "note": "The first reads like a single request.",
+      "afterReveal": false
+    },
+    {
+      "choice": "right",
+      "note": "",
+      "afterReveal": false
+    },
+    {
+      "choice": "right",
+      "note": "",
+      "afterReveal": false
+    },
+    {
+      "choice": "right",
+      "note": "",
+      "afterReveal": false
+    },
+    {
+      "choice": "tie",
+      "note": "",
+      "afterReveal": false
+    },
+    {
+      "choice": "left",
+      "note": "",
+      "afterReveal": false
+    },
+    {
+      "choice": "tie",
+      "note": "",
+      "afterReveal": false
+    },
+    {
+      "choice": "skip",
+      "note": "",
+      "afterReveal": false
+    }
+  ]
+}

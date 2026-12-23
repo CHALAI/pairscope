@@ -115,11 +115,13 @@ const PairPanel = (() => {
             ' reuses an ID with different prompt or answer text. Check IDs and dataset versions.');
         }
         const { choice, afterReveal, note } = session.reviews[i];
-        const side = engine.sides(session, i)[choice];
+        const shown = engine.sides(session, i);
+        const left = pair['model_' + shown.left] === models[0] ? 'a' : 'b';
+        const side = shown[choice];
         const outcome = side ? (pair['model_' + side] === models[0] ? 'a' : 'b')
           : choice === 'skip' ? 'skipped' : choice === 'tie' ? 'tie' : 'open';
         const category = choice && afterReveal ? 'afterReveal' : outcome;
-        row.cells[r] = { category, outcome, note };
+        row.cells[r] = { category, outcome, note, left };
         stats[labels.includes(category) ? 'judged' : category]++;
       });
     }
