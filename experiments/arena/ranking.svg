@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="615" viewBox="0 0 1120 615" role="img" aria-labelledby="title desc">
+<title id="title">Historical preference scores and rank sensitivity</title>
+<desc id="desc">Points and prompt bootstrap intervals for the full cohort. The columns show ranks when ties are omitted or when turn counts are restricted. Orange marks a change of rank.</desc>
+<rect x="1" y="1" width="1118" height="613" rx="16" fill="white" stroke="#D6DEEA"/>
+<g font-family="Arial, sans-serif" fill="#141E35">
+<text x="35" y="46" fill="#141E35" font-weight="700" font-size="27" text-anchor="start">Which ranks change with ties or conversation length?</text>
+<text x="35" y="78" fill="#485975" font-weight="400" font-size="16" text-anchor="start">Arena 55k subset    /    9,452 votes    /    8,937 distinct first questions    /    Eight historical models</text>
+<line x1="34" y1="100" x2="1086" y2="100" stroke="#D6DEEA" stroke-width="1" stroke-linecap="round"/>
+<text x="36" y="132" fill="#141E35" font-weight="700" font-size="16" text-anchor="start">Rank</text>
+<text x="95" y="132" fill="#141E35" font-weight="700" font-size="16" text-anchor="start">Model</text>
+<text x="346" y="132" fill="#141E35" font-weight="700" font-size="16" text-anchor="start">Centered rating</text>
+<text x="667" y="132" fill="#141E35" font-weight="700" font-size="16" text-anchor="start">Estimate</text>
+<text x="810" y="132" fill="#141E35" font-weight="700" font-size="16" text-anchor="middle">Decisive</text>
+<text x="920" y="132" fill="#141E35" font-weight="700" font-size="16" text-anchor="middle">1 turn</text>
+<text x="1026" y="132" fill="#141E35" font-weight="700" font-size="16" text-anchor="middle">2+ turns</text>
+<text x="810" y="158" fill="#485975" font-weight="400" font-size="14" text-anchor="middle">6,557 votes</text>
+<text x="920" y="158" fill="#485975" font-weight="400" font-size="14" text-anchor="middle">8,157 votes</text>
+<text x="1026" y="158" fill="#485975" font-weight="400" font-size="14" text-anchor="middle">1,295 votes</text>
+<line x1="346" y1="171" x2="346" y2="533" stroke="#D6DEEA" stroke-width="1" stroke-linecap="round"/>
+<text x="346" y="158" fill="#485975" font-weight="400" font-size="14" text-anchor="middle">-150</text>
+<line x1="419" y1="171" x2="419" y2="533" stroke="#D6DEEA" stroke-width="1" stroke-linecap="round"/>
+<text x="419" y="158" fill="#485975" font-weight="400" font-size="14" text-anchor="middle">-75</text>
+<line x1="492" y1="171" x2="492" y2="533" stroke="#8995AD" stroke-width="1" stroke-linecap="round"/>
+<text x="492" y="158" fill="#485975" font-weight="400" font-size="14" text-anchor="middle">0</text>
+<line x1="565" y1="171" x2="565" y2="533" stroke="#D6DEEA" stroke-width="1" stroke-linecap="round"/>
+<text x="565" y="158" fill="#485975" font-weight="400" font-size="14" text-anchor="middle">75</text>
+<line x1="638" y1="171" x2="638" y2="533" stroke="#D6DEEA" stroke-width="1" stroke-linecap="round"/>
+<text x="638" y="158" fill="#485975" font-weight="400" font-size="14" text-anchor="middle">150</text>
+<line x1="755" y1="116" x2="755" y2="533" stroke="#D6DEEA" stroke-width="1" stroke-linecap="round"/>
+<text x="53" y="198" fill="#2743CA" font-weight="700" font-size="18" text-anchor="middle">1</text>
+<text x="95" y="198" fill="#141E35" font-weight="500" font-size="16" text-anchor="start">gpt-4-1106-preview</text>
+<line x1="594.9334656399998" y1="192" x2="614.0059343202856" y2="192" stroke="#2743CA" stroke-width="3" stroke-linecap="round"/>
+<circle cx="604.3857307035256" cy="192" r="6" fill="#2743CA" stroke="white" stroke-width="1.25"/>
+<text x="699" y="198" fill="#141E35" font-weight="600" font-size="16" text-anchor="middle">115.5</text>
+<text x="810" y="198" fill="#485975" font-weight="400" font-size="17" text-anchor="middle">1</text>
+<text x="920" y="198" fill="#485975" font-weight="400" font-size="17" text-anchor="middle">1</text>
+<text x="1026" y="198" fill="#485975" font-weight="400" font-size="17" text-anchor="middle">1</text>
+<text x="53" y="244" fill="#2743CA" font-weight="700" font-size="18" text-anchor="middle">2</text>
+<text x="95" y="244" fill="#141E35" font-weight="500" font-size="16" text-anchor="start">gpt-4-0314</text>
+<line x1="514.6671663028931" y1="238" x2="536.3435011500234" y2="238" stroke="#2743CA" stroke-width="3" stroke-linecap="round"/>
+<circle cx="525.5941111496397" cy="238" r="6" fill="#2743CA" stroke="white" stroke-width="1.25"/>
+<text x="699" y="244" fill="#141E35" font-weight="600" font-size="16" text-anchor="middle">34.5</text>
+<text x="810" y="244" fill="#485975" font-weight="400" font-size="17" text-anchor="middle">2</text>
+<text x="920" y="244" fill="#485975" font-weight="400" font-size="17" text-anchor="middle">2</text>
+<text x="1026" y="244" fill="#485975" font-weight="400" font-size="17" text-anchor="middle">2</text>
+<text x="53" y="290" fill="#2743CA" font-weight="700" font-size="18" text-anchor="middle">3</text>
+<text x="95" y="290" fill="#141E35" font-weight="500" font-size="16" text-anchor="start">gpt-4-0613</text>
+<line x1="504.9712280783961" y1="284" x2="522.8596397647269" y2="284" stroke="#2743CA" stroke-width="3" stroke-linecap="round"/>
+<circle cx="514.2018180441851" cy="284" r="6" fill="#2743CA" stroke="white" stroke-width="1.25"/>
+<text x="699" y="290" fill="#141E35" font-weight="600" font-size="16" text-anchor="middle">22.8</text>
+<text x="810" y="290" fill="#485975" font-weight="400" font-size="17" text-anchor="middle">3</text>
+<text x="920" y="290" fill="#485975" font-weight="400" font-size="17" text-anchor="middle">3</text>
+<text x="1026" y="290" fill="#485975" font-weight="400" font-size="17" text-anchor="middle">3</text>
+<text x="53" y="336" fill="#2743CA" font-weight="700" font-size="18" text-anchor="middle">4</text>
+<text x="95" y="336" fill="#141E35" font-weight="500" font-size="16" text-anchor="start">claude-1</text>
+<line x1="472.8563093475067" y1="330" x2="496.8924149306519" y2="330" stroke="#2743CA" stroke-width="3" stroke-linecap="round"/>
+<circle cx="484.1649143501914" cy="330" r="6" fill="#2743CA" stroke="white" stroke-width="1.25"/>
+<text x="699" y="336" fill="#141E35" font-weight="600" font-size="16" text-anchor="middle">-8.0</text>
+<text x="810" y="336" fill="#485975" font-weight="400" font-size="17" text-anchor="middle">4</text>
+<text x="920" y="336" fill="#485975" font-weight="400" font-size="17" text-anchor="middle">4</text>
+<rect x="1001" y="314" width="50" height="32" rx="6" fill="#FFF0E2"/>
+<text x="1026" y="336" fill="#A54309" font-weight="700" font-size="17" text-anchor="middle">5</text>
+<text x="53" y="382" fill="#2743CA" font-weight="700" font-size="18" text-anchor="middle">5</text>
+<text x="95" y="382" fill="#141E35" font-weight="500" font-size="16" text-anchor="start">claude-2.1</text>
+<line x1="450.2034548596993" y1="376" x2="468.9135062322641" y2="376" stroke="#2743CA" stroke-width="3" stroke-linecap="round"/>
+<circle cx="459.6582663036179" cy="376" r="6" fill="#2743CA" stroke="white" stroke-width="1.25"/>
+<text x="699" y="382" fill="#141E35" font-weight="600" font-size="16" text-anchor="middle">-33.2</text>
+<text x="810" y="382" fill="#485975" font-weight="400" font-size="17" text-anchor="middle">5</text>
+<rect x="895" y="360" width="50" height="32" rx="6" fill="#FFF0E2"/>
+<text x="920" y="382" fill="#A54309" font-weight="700" font-size="17" text-anchor="middle">6</text>
+<rect x="1001" y="360" width="50" height="32" rx="6" fill="#FFF0E2"/>
+<text x="1026" y="382" fill="#A54309" font-weight="700" font-size="17" text-anchor="middle">4</text>
+<text x="53" y="428" fill="#2743CA" font-weight="700" font-size="18" text-anchor="middle">6</text>
+<text x="95" y="428" fill="#141E35" font-weight="500" font-size="16" text-anchor="start">gpt-3.5-turbo-0613</text>
+<line x1="442.9213197211473" y1="422" x2="463.715485606985" y2="422" stroke="#2743CA" stroke-width="3" stroke-linecap="round"/>
+<circle cx="453.63288221610634" cy="422" r="6" fill="#2743CA" stroke="white" stroke-width="1.25"/>
+<text x="699" y="428" fill="#141E35" font-weight="600" font-size="16" text-anchor="middle">-39.4</text>
+<text x="810" y="428" fill="#485975" font-weight="400" font-size="17" text-anchor="middle">6</text>
+<rect x="895" y="406" width="50" height="32" rx="6" fill="#FFF0E2"/>
+<text x="920" y="428" fill="#A54309" font-weight="700" font-size="17" text-anchor="middle">5</text>
+<rect x="1001" y="406" width="50" height="32" rx="6" fill="#FFF0E2"/>
+<text x="1026" y="428" fill="#A54309" font-weight="700" font-size="17" text-anchor="middle">8</text>
+<text x="53" y="474" fill="#2743CA" font-weight="700" font-size="18" text-anchor="middle">7</text>
+<text x="95" y="474" fill="#141E35" font-weight="500" font-size="16" text-anchor="start">vicuna-33b</text>
+<line x1="437.43312933875364" y1="468" x2="465.23148006051105" y2="468" stroke="#2743CA" stroke-width="3" stroke-linecap="round"/>
+<circle cx="451.3009421667641" cy="468" r="6" fill="#2743CA" stroke="white" stroke-width="1.25"/>
+<text x="699" y="474" fill="#141E35" font-weight="600" font-size="16" text-anchor="middle">-41.8</text>
+<text x="810" y="474" fill="#485975" font-weight="400" font-size="17" text-anchor="middle">7</text>
+<text x="920" y="474" fill="#485975" font-weight="400" font-size="17" text-anchor="middle">7</text>
+<text x="1026" y="474" fill="#485975" font-weight="400" font-size="17" text-anchor="middle">7</text>
+<text x="53" y="520" fill="#2743CA" font-weight="700" font-size="18" text-anchor="middle">8</text>
+<text x="95" y="520" fill="#141E35" font-weight="500" font-size="16" text-anchor="start">claude-instant-1</text>
+<line x1="428.90183004664556" y1="514" x2="457.7334070396786" y2="514" stroke="#2743CA" stroke-width="3" stroke-linecap="round"/>
+<circle cx="443.0613350659706" cy="514" r="6" fill="#2743CA" stroke="white" stroke-width="1.25"/>
+<text x="699" y="520" fill="#141E35" font-weight="600" font-size="16" text-anchor="middle">-50.3</text>
+<text x="810" y="520" fill="#485975" font-weight="400" font-size="17" text-anchor="middle">8</text>
+<text x="920" y="520" fill="#485975" font-weight="400" font-size="17" text-anchor="middle">8</text>
+<rect x="1001" y="498" width="50" height="32" rx="6" fill="#FFF0E2"/>
+<text x="1026" y="520" fill="#A54309" font-weight="700" font-size="17" text-anchor="middle">6</text>
+<line x1="34" y1="544" x2="1086" y2="544" stroke="#D6DEEA" stroke-width="1" stroke-linecap="round"/>
+<text x="35" y="573" fill="#485975" font-weight="400" font-size="16" text-anchor="start">Blue bars show the middle 95% of 2,000 bootstrap ratings. Orange cells mark changes from the full ranking.</text>
+<text x="35" y="596" fill="#485975" font-weight="400" font-size="16" text-anchor="start">Each sensitivity column refits the same eight models. The turn-count columns include ties at half credit.</text>
+</g>
+</svg>

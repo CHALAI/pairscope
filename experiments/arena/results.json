@@ -1,0 +1,3286 @@
+{
+  "settings": {
+    "models": 8,
+    "seed": 23719,
+    "resamples": 2000
+  },
+  "analyses": {
+    "overall": {
+      "format": "pairscope-rank/v1",
+      "settings": {
+        "resamples": 2000,
+        "seed": 23719,
+        "ties": "half",
+        "penalty": 1,
+        "unit": "prompt",
+        "level": 0.95
+      },
+      "summary": {
+        "rows": 9452,
+        "prompts": 8937,
+        "models": 8,
+        "components": 1,
+        "used": 9452,
+        "leftWins": 3334,
+        "rightWins": 3223,
+        "ties": 2895,
+        "bothBad": 0,
+        "leftShare": 0.5084642366936099
+      },
+      "models": [
+        {
+          "model": "gpt-4-1106-preview",
+          "component": 1,
+          "rank": 1,
+          "score": 115.4647918186907,
+          "interval": [
+            105.7535605890409,
+            125.34856265782776
+          ],
+          "rankInterval": [
+            1,
+            1
+          ],
+          "played": 3470,
+          "used": 3470,
+          "prompts": 3362,
+          "wins": 1858,
+          "losses": 652,
+          "ties": 960,
+          "bothBad": 0,
+          "opponents": 7,
+          "left": 1698,
+          "right": 1772
+        },
+        {
+          "model": "gpt-4-0314",
+          "component": 1,
+          "rank": 2,
+          "score": 34.514497756479116,
+          "interval": [
+            23.288184557766794,
+            45.55839159248977
+          ],
+          "rankInterval": [
+            2,
+            3
+          ],
+          "played": 1992,
+          "used": 1992,
+          "prompts": 1920,
+          "wins": 716,
+          "losses": 580,
+          "ties": 696,
+          "bothBad": 0,
+          "opponents": 7,
+          "left": 1015,
+          "right": 977
+        },
+        {
+          "model": "gpt-4-0613",
+          "component": 1,
+          "rank": 3,
+          "score": 22.81008703169698,
+          "interval": [
+            13.326604190132977,
+            31.70510934732222
+          ],
+          "rankInterval": [
+            2,
+            3
+          ],
+          "played": 3156,
+          "used": 3156,
+          "prompts": 3067,
+          "wins": 1067,
+          "losses": 1085,
+          "ties": 1004,
+          "bothBad": 0,
+          "opponents": 7,
+          "left": 1572,
+          "right": 1584
+        },
+        {
+          "model": "claude-1",
+          "component": 1,
+          "rank": 4,
+          "score": -8.049745530625273,
+          "interval": [
+            -19.668175327904095,
+            5.026453695875272
+          ],
+          "rankInterval": [
+            4,
+            4
+          ],
+          "played": 1860,
+          "used": 1860,
+          "prompts": 1817,
+          "wins": 626,
+          "losses": 622,
+          "ties": 612,
+          "bothBad": 0,
+          "opponents": 7,
+          "left": 910,
+          "right": 950
+        },
+        {
+          "model": "claude-2.1",
+          "component": 1,
+          "rank": 5,
+          "score": -33.22780859217338,
+          "interval": [
+            -42.941655966062356,
+            -23.719000446303983
+          ],
+          "rankInterval": [
+            5,
+            7
+          ],
+          "played": 3572,
+          "used": 3572,
+          "prompts": 3443,
+          "wins": 922,
+          "losses": 1602,
+          "ties": 1048,
+          "bothBad": 0,
+          "opponents": 7,
+          "left": 1836,
+          "right": 1736
+        },
+        {
+          "model": "gpt-3.5-turbo-0613",
+          "component": 1,
+          "rank": 6,
+          "score": -39.41827169578114,
+          "interval": [
+            -50.423301656355484,
+            -29.059432595563344
+          ],
+          "rankInterval": [
+            5,
+            8
+          ],
+          "played": 2477,
+          "used": 2477,
+          "prompts": 2406,
+          "wins": 665,
+          "losses": 1098,
+          "ties": 714,
+          "bothBad": 0,
+          "opponents": 7,
+          "left": 1227,
+          "right": 1250
+        },
+        {
+          "model": "vicuna-33b",
+          "component": 1,
+          "rank": 7,
+          "score": -41.81410051359848,
+          "interval": [
+            -56.06185341908872,
+            -27.50190404742014
+          ],
+          "rankInterval": [
+            5,
+            8
+          ],
+          "played": 1198,
+          "used": 1198,
+          "prompts": 1173,
+          "wins": 357,
+          "losses": 455,
+          "ties": 386,
+          "bothBad": 0,
+          "opponents": 7,
+          "left": 596,
+          "right": 602
+        },
+        {
+          "model": "claude-instant-1",
+          "component": 1,
+          "rank": 8,
+          "score": -50.27945027468775,
+          "interval": [
+            -64.82688693837784,
+            -35.2054037263576
+          ],
+          "rankInterval": [
+            6,
+            8
+          ],
+          "played": 1179,
+          "used": 1179,
+          "prompts": 1152,
+          "wins": 346,
+          "losses": 463,
+          "ties": 370,
+          "bothBad": 0,
+          "opponents": 7,
+          "left": 598,
+          "right": 581
+        }
+      ],
+      "pairs": [
+        {
+          "a": "claude-1",
+          "b": "claude-2.1",
+          "component": 1,
+          "played": 763,
+          "used": 763,
+          "aWins": 276,
+          "bWins": 195,
+          "ties": 292,
+          "bothBad": 0,
+          "probability": 0.5361708486625649,
+          "interval": [
+            0.5152645826760445,
+            0.5570746565458357
+          ]
+        },
+        {
+          "a": "claude-1",
+          "b": "claude-instant-1",
+          "component": 1,
+          "played": 100,
+          "used": 100,
+          "aWins": 35,
+          "bWins": 34,
+          "ties": 31,
+          "bothBad": 0,
+          "probability": 0.5604759068879194,
+          "interval": [
+            0.5307062151186278,
+            0.5902642406079445
+          ]
+        },
+        {
+          "a": "claude-1",
+          "b": "gpt-3.5-turbo-0613",
+          "component": 1,
+          "played": 325,
+          "used": 325,
+          "aWins": 130,
+          "bWins": 118,
+          "ties": 77,
+          "bothBad": 0,
+          "probability": 0.545020675118355,
+          "interval": [
+            0.520487115660192,
+            0.5706117408044897
+          ]
+        },
+        {
+          "a": "claude-1",
+          "b": "gpt-4-0314",
+          "component": 1,
+          "played": 236,
+          "used": 236,
+          "aWins": 61,
+          "bWins": 99,
+          "ties": 76,
+          "bothBad": 0,
+          "probability": 0.43904975198262786,
+          "interval": [
+            0.4146754653552325,
+            0.46466504036355255
+          ]
+        },
+        {
+          "a": "claude-1",
+          "b": "gpt-4-0613",
+          "component": 1,
+          "played": 231,
+          "used": 231,
+          "aWins": 64,
+          "bWins": 96,
+          "ties": 71,
+          "bothBad": 0,
+          "probability": 0.4557055538368543,
+          "interval": [
+            0.4345436290527943,
+            0.47995782982501034
+          ]
+        },
+        {
+          "a": "claude-1",
+          "b": "gpt-4-1106-preview",
+          "component": 1,
+          "played": 144,
+          "used": 144,
+          "aWins": 32,
+          "bWins": 69,
+          "ties": 43,
+          "bothBad": 0,
+          "probability": 0.32937640548805874,
+          "interval": [
+            0.3093695261821021,
+            0.35005403570210764
+          ]
+        },
+        {
+          "a": "claude-1",
+          "b": "vicuna-33b",
+          "component": 1,
+          "played": 61,
+          "used": 61,
+          "aWins": 28,
+          "bWins": 11,
+          "ties": 22,
+          "bothBad": 0,
+          "probability": 0.5484384202299865,
+          "interval": [
+            0.5185418265700907,
+            0.5794856487981035
+          ]
+        },
+        {
+          "a": "claude-2.1",
+          "b": "claude-instant-1",
+          "component": 1,
+          "played": 286,
+          "used": 286,
+          "aWins": 96,
+          "bWins": 74,
+          "ties": 116,
+          "bothBad": 0,
+          "probability": 0.5245196012917289,
+          "interval": [
+            0.497024614543425,
+            0.5509859184701127
+          ]
+        },
+        {
+          "a": "claude-2.1",
+          "b": "gpt-3.5-turbo-0613",
+          "component": 1,
+          "played": 127,
+          "used": 127,
+          "aWins": 55,
+          "bWins": 45,
+          "ties": 27,
+          "bothBad": 0,
+          "probability": 0.5089078499106388,
+          "interval": [
+            0.4858349883546843,
+            0.5319277382315588
+          ]
+        },
+        {
+          "a": "claude-2.1",
+          "b": "gpt-4-0314",
+          "component": 1,
+          "played": 462,
+          "used": 462,
+          "aWins": 115,
+          "bWins": 216,
+          "ties": 131,
+          "bothBad": 0,
+          "probability": 0.4037278779489602,
+          "interval": [
+            0.3830562491040228,
+            0.42519160956624674
+          ]
+        },
+        {
+          "a": "claude-2.1",
+          "b": "gpt-4-0613",
+          "component": 1,
+          "played": 758,
+          "used": 758,
+          "aWins": 221,
+          "bWins": 348,
+          "ties": 189,
+          "bothBad": 0,
+          "probability": 0.42004709701184606,
+          "interval": [
+            0.40190357695581796,
+            0.4385863589677367
+          ]
+        },
+        {
+          "a": "claude-2.1",
+          "b": "gpt-4-1106-preview",
+          "component": 1,
+          "played": 1073,
+          "used": 1073,
+          "aWins": 204,
+          "bWins": 619,
+          "ties": 250,
+          "bothBad": 0,
+          "probability": 0.2981875791455205,
+          "interval": [
+            0.28190578682008327,
+            0.314601619483797
+          ]
+        },
+        {
+          "a": "claude-2.1",
+          "b": "vicuna-33b",
+          "component": 1,
+          "played": 103,
+          "used": 103,
+          "aWins": 36,
+          "bWins": 24,
+          "ties": 43,
+          "bothBad": 0,
+          "probability": 0.5123541523713351,
+          "interval": [
+            0.48552205779014473,
+            0.5412712064071152
+          ]
+        },
+        {
+          "a": "claude-instant-1",
+          "b": "gpt-3.5-turbo-0613",
+          "component": 1,
+          "played": 272,
+          "used": 272,
+          "aWins": 83,
+          "bWins": 115,
+          "ties": 74,
+          "bothBad": 0,
+          "probability": 0.48437459720899334,
+          "interval": [
+            0.4583181494797587,
+            0.5140264897557215
+          ]
+        },
+        {
+          "a": "claude-instant-1",
+          "b": "gpt-4-0314",
+          "component": 1,
+          "played": 75,
+          "used": 75,
+          "aWins": 12,
+          "bWins": 41,
+          "ties": 22,
+          "bothBad": 0,
+          "probability": 0.3803381497176279,
+          "interval": [
+            0.3537884264609945,
+            0.40938969054978996
+          ]
+        },
+        {
+          "a": "claude-instant-1",
+          "b": "gpt-4-0613",
+          "component": 1,
+          "played": 97,
+          "used": 97,
+          "aWins": 31,
+          "bWins": 39,
+          "ties": 27,
+          "bothBad": 0,
+          "probability": 0.396340358679592,
+          "interval": [
+            0.37096092649172646,
+            0.4240017833626653
+          ]
+        },
+        {
+          "a": "claude-instant-1",
+          "b": "gpt-4-1106-preview",
+          "component": 1,
+          "played": 84,
+          "used": 84,
+          "aWins": 18,
+          "bWins": 44,
+          "ties": 22,
+          "bothBad": 0,
+          "probability": 0.27806091588330956,
+          "interval": [
+            0.25539367814257374,
+            0.30201221422421876
+          ]
+        },
+        {
+          "a": "claude-instant-1",
+          "b": "vicuna-33b",
+          "component": 1,
+          "played": 265,
+          "used": 265,
+          "aWins": 94,
+          "bWins": 93,
+          "ties": 78,
+          "bothBad": 0,
+          "probability": 0.4878197926199865,
+          "interval": [
+            0.4567390946994546,
+            0.5176083768994214
+          ]
+        },
+        {
+          "a": "gpt-3.5-turbo-0613",
+          "b": "gpt-4-0314",
+          "component": 1,
+          "played": 248,
+          "used": 248,
+          "aWins": 52,
+          "bWins": 107,
+          "ties": 89,
+          "bothBad": 0,
+          "probability": 0.3951795945709867,
+          "interval": [
+            0.373190180559959,
+            0.41747194965217427
+          ]
+        },
+        {
+          "a": "gpt-3.5-turbo-0613",
+          "b": "gpt-4-0613",
+          "component": 1,
+          "played": 365,
+          "used": 365,
+          "aWins": 106,
+          "bWins": 137,
+          "ties": 122,
+          "bothBad": 0,
+          "probability": 0.4113916774887901,
+          "interval": [
+            0.3907208103151918,
+            0.43156629452190154
+          ]
+        },
+        {
+          "a": "gpt-3.5-turbo-0613",
+          "b": "gpt-4-1106-preview",
+          "component": 1,
+          "played": 707,
+          "used": 707,
+          "aWins": 99,
+          "bWins": 429,
+          "ties": 179,
+          "bothBad": 0,
+          "probability": 0.2907841707677058,
+          "interval": [
+            0.27366438150266437,
+            0.3082210667196571
+          ]
+        },
+        {
+          "a": "gpt-3.5-turbo-0613",
+          "b": "vicuna-33b",
+          "component": 1,
+          "played": 433,
+          "used": 433,
+          "aWins": 130,
+          "bWins": 157,
+          "ties": 146,
+          "bothBad": 0,
+          "probability": 0.5034478201764515,
+          "interval": [
+            0.47784614775043327,
+            0.5285026333377834
+          ]
+        },
+        {
+          "a": "gpt-4-0314",
+          "b": "gpt-4-0613",
+          "component": 1,
+          "played": 560,
+          "used": 560,
+          "aWins": 165,
+          "bWins": 159,
+          "ties": 236,
+          "bothBad": 0,
+          "probability": 0.5168376319453482,
+          "interval": [
+            0.4965277966262686,
+            0.5366644766617041
+          ]
+        },
+        {
+          "a": "gpt-4-0314",
+          "b": "gpt-4-1106-preview",
+          "component": 1,
+          "played": 359,
+          "used": 359,
+          "aWins": 58,
+          "bWins": 175,
+          "ties": 126,
+          "bothBad": 0,
+          "probability": 0.3855664224763661,
+          "interval": [
+            0.36514111034557195,
+            0.40639855232440625
+          ]
+        },
+        {
+          "a": "gpt-4-0314",
+          "b": "vicuna-33b",
+          "component": 1,
+          "played": 52,
+          "used": 52,
+          "aWins": 30,
+          "bWins": 6,
+          "ties": 16,
+          "bothBad": 0,
+          "probability": 0.6081119381622263,
+          "interval": [
+            0.5791099072472006,
+            0.6351674926934087
+          ]
+        },
+        {
+          "a": "gpt-4-0613",
+          "b": "gpt-4-1106-preview",
+          "component": 1,
+          "played": 982,
+          "used": 982,
+          "aWins": 222,
+          "bWins": 451,
+          "ties": 309,
+          "bothBad": 0,
+          "probability": 0.3697327810700353,
+          "interval": [
+            0.3531840598083324,
+            0.38659842608144596
+          ]
+        },
+        {
+          "a": "gpt-4-0613",
+          "b": "vicuna-33b",
+          "component": 1,
+          "played": 163,
+          "used": 163,
+          "aWins": 66,
+          "bWins": 47,
+          "ties": 50,
+          "bothBad": 0,
+          "probability": 0.5919437853363578,
+          "interval": [
+            0.5661881506554913,
+            0.6172964438516422
+          ]
+        },
+        {
+          "a": "gpt-4-1106-preview",
+          "b": "vicuna-33b",
+          "component": 1,
+          "played": 121,
+          "used": 121,
+          "aWins": 71,
+          "bWins": 19,
+          "ties": 31,
+          "bothBad": 0,
+          "probability": 0.712051804836884,
+          "interval": [
+            0.6883793105415781,
+            0.7348651748676907
+          ]
+        }
+      ],
+      "components": [
+        {
+          "id": 1,
+          "models": [
+            "claude-1",
+            "claude-2.1",
+            "claude-instant-1",
+            "gpt-3.5-turbo-0613",
+            "gpt-4-0314",
+            "gpt-4-0613",
+            "gpt-4-1106-preview",
+            "vicuna-33b"
+          ],
+          "used": 9452,
+          "prompts": 8937,
+          "validDraws": 2000,
+          "disconnectedDraws": 0
+        }
+      ],
+      "excludedPairs": [],
+      "warnings": []
+    },
+    "decisive": {
+      "format": "pairscope-rank/v1",
+      "settings": {
+        "resamples": 2000,
+        "seed": 23719,
+        "ties": "decisive",
+        "penalty": 1,
+        "unit": "prompt",
+        "level": 0.95
+      },
+      "summary": {
+        "rows": 9452,
+        "prompts": 6277,
+        "models": 8,
+        "components": 1,
+        "used": 6557,
+        "leftWins": 3334,
+        "rightWins": 3223,
+        "ties": 2895,
+        "bothBad": 0,
+        "leftShare": 0.5084642366936099
+      },
+      "models": [
+        {
+          "model": "gpt-4-1106-preview",
+          "component": 1,
+          "rank": 1,
+          "score": 165.7129463083628,
+          "interval": [
+            151.12542026744921,
+            181.23600117100338
+          ],
+          "rankInterval": [
+            1,
+            1
+          ],
+          "played": 3470,
+          "used": 2510,
+          "prompts": 2451,
+          "wins": 1858,
+          "losses": 652,
+          "ties": 960,
+          "bothBad": 0,
+          "opponents": 7,
+          "left": 1698,
+          "right": 1772
+        },
+        {
+          "model": "gpt-4-0314",
+          "component": 1,
+          "rank": 2,
+          "score": 49.98631084171917,
+          "interval": [
+            32.76785126299672,
+            67.4421478450766
+          ],
+          "rankInterval": [
+            2,
+            3
+          ],
+          "played": 1992,
+          "used": 1296,
+          "prompts": 1268,
+          "wins": 716,
+          "losses": 580,
+          "ties": 696,
+          "bothBad": 0,
+          "opponents": 7,
+          "left": 1015,
+          "right": 977
+        },
+        {
+          "model": "gpt-4-0613",
+          "component": 1,
+          "rank": 3,
+          "score": 30.500583195857754,
+          "interval": [
+            15.442165067599905,
+            44.70940882470117
+          ],
+          "rankInterval": [
+            2,
+            3
+          ],
+          "played": 3156,
+          "used": 2152,
+          "prompts": 2108,
+          "wins": 1067,
+          "losses": 1085,
+          "ties": 1004,
+          "bothBad": 0,
+          "opponents": 7,
+          "left": 1572,
+          "right": 1584
+        },
+        {
+          "model": "claude-1",
+          "component": 1,
+          "rank": 4,
+          "score": -10.32566894853597,
+          "interval": [
+            -27.906288713207918,
+            7.223216797878855
+          ],
+          "rankInterval": [
+            4,
+            4
+          ],
+          "played": 1860,
+          "used": 1248,
+          "prompts": 1221,
+          "wins": 626,
+          "losses": 622,
+          "ties": 612,
+          "bothBad": 0,
+          "opponents": 7,
+          "left": 910,
+          "right": 950
+        },
+        {
+          "model": "claude-2.1",
+          "component": 1,
+          "rank": 5,
+          "score": -44.49300681380308,
+          "interval": [
+            -59.24874655120292,
+            -30.488778971762116
+          ],
+          "rankInterval": [
+            5,
+            7
+          ],
+          "played": 3572,
+          "used": 2524,
+          "prompts": 2450,
+          "wins": 922,
+          "losses": 1602,
+          "ties": 1048,
+          "bothBad": 0,
+          "opponents": 7,
+          "left": 1836,
+          "right": 1736
+        },
+        {
+          "model": "gpt-3.5-turbo-0613",
+          "component": 1,
+          "rank": 6,
+          "score": -57.4466546244952,
+          "interval": [
+            -72.10754705695962,
+            -42.74628924972231
+          ],
+          "rankInterval": [
+            5,
+            8
+          ],
+          "played": 2477,
+          "used": 1763,
+          "prompts": 1726,
+          "wins": 665,
+          "losses": 1098,
+          "ties": 714,
+          "bothBad": 0,
+          "opponents": 7,
+          "left": 1227,
+          "right": 1250
+        },
+        {
+          "model": "vicuna-33b",
+          "component": 1,
+          "rank": 7,
+          "score": -61.169524383470225,
+          "interval": [
+            -83.88627642183693,
+            -40.25009441946623
+          ],
+          "rankInterval": [
+            5,
+            8
+          ],
+          "played": 1198,
+          "used": 812,
+          "prompts": 798,
+          "wins": 357,
+          "losses": 455,
+          "ties": 386,
+          "bothBad": 0,
+          "opponents": 7,
+          "left": 596,
+          "right": 602
+        },
+        {
+          "model": "claude-instant-1",
+          "component": 1,
+          "rank": 8,
+          "score": -72.76498557563531,
+          "interval": [
+            -94.55919212127307,
+            -50.63382276045343
+          ],
+          "rankInterval": [
+            6,
+            8
+          ],
+          "played": 1179,
+          "used": 809,
+          "prompts": 791,
+          "wins": 346,
+          "losses": 463,
+          "ties": 370,
+          "bothBad": 0,
+          "opponents": 7,
+          "left": 598,
+          "right": 581
+        }
+      ],
+      "pairs": [
+        {
+          "a": "claude-1",
+          "b": "claude-2.1",
+          "component": 1,
+          "played": 763,
+          "used": 471,
+          "aWins": 276,
+          "bWins": 195,
+          "ties": 292,
+          "bothBad": 0,
+          "probability": 0.5490128516139036,
+          "interval": [
+            0.5179007834212451,
+            0.5796992394976925
+          ]
+        },
+        {
+          "a": "claude-1",
+          "b": "claude-instant-1",
+          "component": 1,
+          "played": 100,
+          "used": 69,
+          "aWins": 35,
+          "bWins": 34,
+          "ties": 31,
+          "bothBad": 0,
+          "probability": 0.5889023491016308,
+          "interval": [
+            0.5442794387901705,
+            0.6313120881748887
+          ]
+        },
+        {
+          "a": "claude-1",
+          "b": "gpt-3.5-turbo-0613",
+          "component": 1,
+          "played": 325,
+          "used": 248,
+          "aWins": 130,
+          "bWins": 118,
+          "ties": 77,
+          "bothBad": 0,
+          "probability": 0.5673998009601446,
+          "interval": [
+            0.5311969029077338,
+            0.601077365077828
+          ]
+        },
+        {
+          "a": "claude-1",
+          "b": "gpt-4-0314",
+          "component": 1,
+          "played": 236,
+          "used": 160,
+          "aWins": 61,
+          "bWins": 99,
+          "ties": 76,
+          "bothBad": 0,
+          "probability": 0.4140655414215369,
+          "interval": [
+            0.3790796172546416,
+            0.4508646965439065
+          ]
+        },
+        {
+          "a": "claude-1",
+          "b": "gpt-4-0613",
+          "component": 1,
+          "played": 231,
+          "used": 160,
+          "aWins": 64,
+          "bWins": 96,
+          "ties": 71,
+          "bothBad": 0,
+          "probability": 0.44151523843403445,
+          "interval": [
+            0.40802073423025315,
+            0.47511064938818537
+          ]
+        },
+        {
+          "a": "claude-1",
+          "b": "gpt-4-1106-preview",
+          "component": 1,
+          "played": 144,
+          "used": 101,
+          "aWins": 32,
+          "bWins": 69,
+          "ties": 43,
+          "bothBad": 0,
+          "probability": 0.26632286150678397,
+          "interval": [
+            0.23895988635648371,
+            0.29410642997694525
+          ]
+        },
+        {
+          "a": "claude-1",
+          "b": "vicuna-33b",
+          "component": 1,
+          "played": 61,
+          "used": 39,
+          "aWins": 28,
+          "bWins": 11,
+          "ties": 22,
+          "bothBad": 0,
+          "probability": 0.5726523000804276,
+          "interval": [
+            0.5286334185907893,
+            0.6168364578635221
+          ]
+        },
+        {
+          "a": "claude-2.1",
+          "b": "claude-instant-1",
+          "component": 1,
+          "played": 286,
+          "used": 170,
+          "aWins": 96,
+          "bWins": 74,
+          "ties": 116,
+          "bothBad": 0,
+          "probability": 0.5405970815014499,
+          "interval": [
+            0.49967017385640167,
+            0.5802926176635105
+          ]
+        },
+        {
+          "a": "claude-2.1",
+          "b": "gpt-3.5-turbo-0613",
+          "component": 1,
+          "played": 127,
+          "used": 100,
+          "aWins": 55,
+          "bWins": 45,
+          "ties": 27,
+          "bothBad": 0,
+          "probability": 0.518633164738699,
+          "interval": [
+            0.48576614592871115,
+            0.5523819266138661
+          ]
+        },
+        {
+          "a": "claude-2.1",
+          "b": "gpt-4-0314",
+          "component": 1,
+          "played": 462,
+          "used": 331,
+          "aWins": 115,
+          "bWins": 216,
+          "ties": 131,
+          "bothBad": 0,
+          "probability": 0.3672885553558063,
+          "interval": [
+            0.3371446123832466,
+            0.398464506360163
+          ]
+        },
+        {
+          "a": "claude-2.1",
+          "b": "gpt-4-0613",
+          "component": 1,
+          "played": 758,
+          "used": 569,
+          "aWins": 221,
+          "bWins": 348,
+          "ties": 189,
+          "bothBad": 0,
+          "probability": 0.3937209841164555,
+          "interval": [
+            0.36604551381277634,
+            0.4193006025276516
+          ]
+        },
+        {
+          "a": "claude-2.1",
+          "b": "gpt-4-1106-preview",
+          "component": 1,
+          "played": 1073,
+          "used": 823,
+          "aWins": 204,
+          "bWins": 619,
+          "ties": 250,
+          "bothBad": 0,
+          "probability": 0.22969348952281407,
+          "interval": [
+            0.20882243895666655,
+            0.24999469950212877
+          ]
+        },
+        {
+          "a": "claude-2.1",
+          "b": "vicuna-33b",
+          "component": 1,
+          "played": 103,
+          "used": 60,
+          "aWins": 36,
+          "bWins": 24,
+          "ties": 43,
+          "bothBad": 0,
+          "probability": 0.5239810242383505,
+          "interval": [
+            0.48205237098434034,
+            0.566970517166794
+          ]
+        },
+        {
+          "a": "claude-instant-1",
+          "b": "gpt-3.5-turbo-0613",
+          "component": 1,
+          "played": 272,
+          "used": 198,
+          "aWins": 83,
+          "bWins": 115,
+          "ties": 74,
+          "bothBad": 0,
+          "probability": 0.477969422931435,
+          "interval": [
+            0.4384512976297784,
+            0.5174116778426052
+          ]
+        },
+        {
+          "a": "claude-instant-1",
+          "b": "gpt-4-0314",
+          "component": 1,
+          "played": 75,
+          "used": 53,
+          "aWins": 12,
+          "bWins": 41,
+          "ties": 22,
+          "bothBad": 0,
+          "probability": 0.33034761662900347,
+          "interval": [
+            0.29055872329469323,
+            0.3702839766295591
+          ]
+        },
+        {
+          "a": "claude-instant-1",
+          "b": "gpt-4-0613",
+          "component": 1,
+          "played": 97,
+          "used": 70,
+          "aWins": 31,
+          "bWins": 39,
+          "ties": 27,
+          "bothBad": 0,
+          "probability": 0.3556157540064833,
+          "interval": [
+            0.31836740154288107,
+            0.39554016812272347
+          ]
+        },
+        {
+          "a": "claude-instant-1",
+          "b": "gpt-4-1106-preview",
+          "component": 1,
+          "played": 84,
+          "used": 62,
+          "aWins": 18,
+          "bWins": 44,
+          "ties": 22,
+          "bothBad": 0,
+          "probability": 0.20216956242291625,
+          "interval": [
+            0.17574297131208252,
+            0.23105101760159735
+          ]
+        },
+        {
+          "a": "claude-instant-1",
+          "b": "vicuna-33b",
+          "component": 1,
+          "played": 265,
+          "used": 187,
+          "aWins": 94,
+          "bWins": 93,
+          "ties": 78,
+          "bothBad": 0,
+          "probability": 0.48331898287978076,
+          "interval": [
+            0.43947887696833665,
+            0.5290504254242414
+          ]
+        },
+        {
+          "a": "gpt-3.5-turbo-0613",
+          "b": "gpt-4-0314",
+          "component": 1,
+          "played": 248,
+          "used": 159,
+          "aWins": 52,
+          "bWins": 107,
+          "ties": 89,
+          "bothBad": 0,
+          "probability": 0.3501377288214014,
+          "interval": [
+            0.3179128840413846,
+            0.38338399918359295
+          ]
+        },
+        {
+          "a": "gpt-3.5-turbo-0613",
+          "b": "gpt-4-0613",
+          "component": 1,
+          "played": 365,
+          "used": 243,
+          "aWins": 106,
+          "bWins": 137,
+          "ties": 122,
+          "bothBad": 0,
+          "probability": 0.37606950476060774,
+          "interval": [
+            0.34710529827406356,
+            0.407090382869666
+          ]
+        },
+        {
+          "a": "gpt-3.5-turbo-0613",
+          "b": "gpt-4-1106-preview",
+          "component": 1,
+          "played": 707,
+          "used": 528,
+          "aWins": 99,
+          "bWins": 429,
+          "ties": 179,
+          "bothBad": 0,
+          "probability": 0.21676653396297527,
+          "interval": [
+            0.19516341990566374,
+            0.23779337599408962
+          ]
+        },
+        {
+          "a": "gpt-3.5-turbo-0613",
+          "b": "vicuna-33b",
+          "component": 1,
+          "played": 433,
+          "used": 287,
+          "aWins": 130,
+          "bWins": 157,
+          "ties": 146,
+          "bothBad": 0,
+          "probability": 0.5053574352159597,
+          "interval": [
+            0.4663094499042242,
+            0.5451183599778584
+          ]
+        },
+        {
+          "a": "gpt-4-0314",
+          "b": "gpt-4-0613",
+          "component": 1,
+          "played": 560,
+          "used": 324,
+          "aWins": 165,
+          "bWins": 159,
+          "ties": 236,
+          "bothBad": 0,
+          "probability": 0.5280128512750139,
+          "interval": [
+            0.495558091406922,
+            0.5621609110068351
+          ]
+        },
+        {
+          "a": "gpt-4-0314",
+          "b": "gpt-4-1106-preview",
+          "component": 1,
+          "played": 359,
+          "used": 233,
+          "aWins": 58,
+          "bWins": 175,
+          "ties": 126,
+          "bothBad": 0,
+          "probability": 0.3393536120698951,
+          "interval": [
+            0.3083995264430048,
+            0.3688662761687765
+          ]
+        },
+        {
+          "a": "gpt-4-0314",
+          "b": "vicuna-33b",
+          "component": 1,
+          "played": 52,
+          "used": 36,
+          "aWins": 30,
+          "bWins": 6,
+          "ties": 16,
+          "bothBad": 0,
+          "probability": 0.654722812590917,
+          "interval": [
+            0.613694994258639,
+            0.6960058220369499
+          ]
+        },
+        {
+          "a": "gpt-4-0613",
+          "b": "gpt-4-1106-preview",
+          "component": 1,
+          "played": 982,
+          "used": 673,
+          "aWins": 222,
+          "bWins": 451,
+          "ties": 309,
+          "bothBad": 0,
+          "probability": 0.3146767012791164,
+          "interval": [
+            0.2895099883403109,
+            0.33945057403917134
+          ]
+        },
+        {
+          "a": "gpt-4-0613",
+          "b": "vicuna-33b",
+          "component": 1,
+          "played": 163,
+          "used": 113,
+          "aWins": 66,
+          "bWins": 47,
+          "ties": 50,
+          "bothBad": 0,
+          "probability": 0.6289454772633927,
+          "interval": [
+            0.5900133848241559,
+            0.6682910765748875
+          ]
+        },
+        {
+          "a": "gpt-4-1106-preview",
+          "b": "vicuna-33b",
+          "component": 1,
+          "played": 121,
+          "used": 90,
+          "aWins": 71,
+          "bWins": 19,
+          "ties": 31,
+          "bothBad": 0,
+          "probability": 0.786849831839435,
+          "interval": [
+            0.7573915907333845,
+            0.8148799473293976
+          ]
+        }
+      ],
+      "components": [
+        {
+          "id": 1,
+          "models": [
+            "claude-1",
+            "claude-2.1",
+            "claude-instant-1",
+            "gpt-3.5-turbo-0613",
+            "gpt-4-0314",
+            "gpt-4-0613",
+            "gpt-4-1106-preview",
+            "vicuna-33b"
+          ],
+          "used": 6557,
+          "prompts": 6277,
+          "validDraws": 2000,
+          "disconnectedDraws": 0
+        }
+      ],
+      "excludedPairs": [],
+      "warnings": []
+    },
+    "single": {
+      "format": "pairscope-rank/v1",
+      "settings": {
+        "resamples": 2000,
+        "seed": 23719,
+        "ties": "half",
+        "penalty": 1,
+        "unit": "prompt",
+        "level": 0.95
+      },
+      "summary": {
+        "rows": 8157,
+        "prompts": 7711,
+        "models": 8,
+        "components": 1,
+        "used": 8157,
+        "leftWins": 2843,
+        "rightWins": 2774,
+        "ties": 2540,
+        "bothBad": 0,
+        "leftShare": 0.5061420687199573
+      },
+      "models": [
+        {
+          "model": "gpt-4-1106-preview",
+          "component": 1,
+          "rank": 1,
+          "score": 117.68487151546333,
+          "interval": [
+            107.89208157235359,
+            128.47491927494997
+          ],
+          "rankInterval": [
+            1,
+            1
+          ],
+          "played": 3001,
+          "used": 3001,
+          "prompts": 2911,
+          "wins": 1614,
+          "losses": 549,
+          "ties": 838,
+          "bothBad": 0,
+          "opponents": 7,
+          "left": 1466,
+          "right": 1535
+        },
+        {
+          "model": "gpt-4-0314",
+          "component": 1,
+          "rank": 2,
+          "score": 37.07990132289118,
+          "interval": [
+            25.343288260845767,
+            49.33954403547825
+          ],
+          "rankInterval": [
+            2,
+            3
+          ],
+          "played": 1726,
+          "used": 1726,
+          "prompts": 1661,
+          "wins": 627,
+          "losses": 498,
+          "ties": 601,
+          "bothBad": 0,
+          "opponents": 7,
+          "left": 872,
+          "right": 854
+        },
+        {
+          "model": "gpt-4-0613",
+          "component": 1,
+          "rank": 3,
+          "score": 25.942378725752206,
+          "interval": [
+            15.597387875576073,
+            36.47149398207754
+          ],
+          "rankInterval": [
+            2,
+            3
+          ],
+          "played": 2680,
+          "used": 2680,
+          "prompts": 2610,
+          "wins": 908,
+          "losses": 893,
+          "ties": 879,
+          "bothBad": 0,
+          "opponents": 7,
+          "left": 1346,
+          "right": 1334
+        },
+        {
+          "model": "claude-1",
+          "component": 1,
+          "rank": 4,
+          "score": -8.747317096307835,
+          "interval": [
+            -20.759487342972964,
+            3.533717438240431
+          ],
+          "rankInterval": [
+            4,
+            4
+          ],
+          "played": 1618,
+          "used": 1618,
+          "prompts": 1576,
+          "wins": 541,
+          "losses": 537,
+          "ties": 540,
+          "bothBad": 0,
+          "opponents": 7,
+          "left": 791,
+          "right": 827
+        },
+        {
+          "model": "gpt-3.5-turbo-0613",
+          "component": 1,
+          "rank": 5,
+          "score": -38.42820833129503,
+          "interval": [
+            -49.94645515922429,
+            -27.470663276207265
+          ],
+          "rankInterval": [
+            5,
+            8
+          ],
+          "played": 2149,
+          "used": 2149,
+          "prompts": 2098,
+          "wins": 569,
+          "losses": 943,
+          "ties": 637,
+          "bothBad": 0,
+          "opponents": 7,
+          "left": 1063,
+          "right": 1086
+        },
+        {
+          "model": "claude-2.1",
+          "component": 1,
+          "rank": 6,
+          "score": -39.11987703195948,
+          "interval": [
+            -50.16919445346327,
+            -29.271049490469633
+          ],
+          "rankInterval": [
+            5,
+            8
+          ],
+          "played": 3084,
+          "used": 3084,
+          "prompts": 2974,
+          "wins": 756,
+          "losses": 1405,
+          "ties": 923,
+          "bothBad": 0,
+          "opponents": 7,
+          "left": 1577,
+          "right": 1507
+        },
+        {
+          "model": "vicuna-33b",
+          "component": 1,
+          "rank": 7,
+          "score": -41.920913918632046,
+          "interval": [
+            -57.2940546573886,
+            -26.228617236075515
+          ],
+          "rankInterval": [
+            5,
+            8
+          ],
+          "played": 1041,
+          "used": 1041,
+          "prompts": 1023,
+          "wins": 309,
+          "losses": 393,
+          "ties": 339,
+          "bothBad": 0,
+          "opponents": 7,
+          "left": 534,
+          "right": 507
+        },
+        {
+          "model": "claude-instant-1",
+          "component": 1,
+          "rank": 8,
+          "score": -52.49083518591278,
+          "interval": [
+            -68.45261209375322,
+            -37.05107305199487
+          ],
+          "rankInterval": [
+            5,
+            8
+          ],
+          "played": 1015,
+          "used": 1015,
+          "prompts": 993,
+          "wins": 293,
+          "losses": 399,
+          "ties": 323,
+          "bothBad": 0,
+          "opponents": 7,
+          "left": 508,
+          "right": 507
+        }
+      ],
+      "pairs": [
+        {
+          "a": "claude-1",
+          "b": "claude-2.1",
+          "component": 1,
+          "played": 656,
+          "used": 656,
+          "aWins": 230,
+          "bWins": 165,
+          "ties": 261,
+          "bothBad": 0,
+          "probability": 0.5435986218270349,
+          "interval": [
+            0.522928136856993,
+            0.5663401703011466
+          ]
+        },
+        {
+          "a": "claude-1",
+          "b": "claude-instant-1",
+          "component": 1,
+          "played": 82,
+          "used": 82,
+          "aWins": 31,
+          "bWins": 27,
+          "ties": 24,
+          "bothBad": 0,
+          "probability": 0.5626214443515176,
+          "interval": [
+            0.5328186561097558,
+            0.5929679467325661
+          ]
+        },
+        {
+          "a": "claude-1",
+          "b": "gpt-3.5-turbo-0613",
+          "component": 1,
+          "played": 286,
+          "used": 286,
+          "aWins": 115,
+          "bWins": 100,
+          "ties": 71,
+          "bothBad": 0,
+          "probability": 0.5426106286686259,
+          "interval": [
+            0.5164910438681622,
+            0.5687762672416166
+          ]
+        },
+        {
+          "a": "claude-1",
+          "b": "gpt-4-0314",
+          "component": 1,
+          "played": 212,
+          "used": 212,
+          "aWins": 54,
+          "bWins": 92,
+          "ties": 66,
+          "bothBad": 0,
+          "probability": 0.43442915729268516,
+          "interval": [
+            0.4085348394153297,
+            0.46052362874201325
+          ]
+        },
+        {
+          "a": "claude-1",
+          "b": "gpt-4-0613",
+          "component": 1,
+          "played": 196,
+          "used": 196,
+          "aWins": 53,
+          "bWins": 79,
+          "ties": 64,
+          "bothBad": 0,
+          "probability": 0.450242748564028,
+          "interval": [
+            0.4258558462825717,
+            0.4747788812688984
+          ]
+        },
+        {
+          "a": "claude-1",
+          "b": "gpt-4-1106-preview",
+          "component": 1,
+          "played": 131,
+          "used": 131,
+          "aWins": 31,
+          "bWins": 64,
+          "ties": 36,
+          "bothBad": 0,
+          "probability": 0.32567720863514976,
+          "interval": [
+            0.3036522732699696,
+            0.3483691157219193
+          ]
+        },
+        {
+          "a": "claude-1",
+          "b": "vicuna-33b",
+          "component": 1,
+          "played": 55,
+          "used": 55,
+          "aWins": 27,
+          "bWins": 10,
+          "ties": 18,
+          "bothBad": 0,
+          "probability": 0.5475960918997168,
+          "interval": [
+            0.5144740573921853,
+            0.5786905974994507
+          ]
+        },
+        {
+          "a": "claude-2.1",
+          "b": "claude-instant-1",
+          "component": 1,
+          "played": 244,
+          "used": 244,
+          "aWins": 74,
+          "bWins": 65,
+          "ties": 105,
+          "bothBad": 0,
+          "probability": 0.5192328614245656,
+          "interval": [
+            0.49058851772182677,
+            0.5479390931530274
+          ]
+        },
+        {
+          "a": "claude-2.1",
+          "b": "gpt-3.5-turbo-0613",
+          "component": 1,
+          "played": 115,
+          "used": 115,
+          "aWins": 48,
+          "bWins": 42,
+          "ties": 25,
+          "bothBad": 0,
+          "probability": 0.49900461004033086,
+          "interval": [
+            0.4743666719278398,
+            0.5236286987206081
+          ]
+        },
+        {
+          "a": "claude-2.1",
+          "b": "gpt-4-0314",
+          "component": 1,
+          "played": 406,
+          "used": 406,
+          "aWins": 100,
+          "bWins": 195,
+          "ties": 111,
+          "bothBad": 0,
+          "probability": 0.39206479541514133,
+          "interval": [
+            0.3678964103161582,
+            0.4138358346416939
+          ]
+        },
+        {
+          "a": "claude-2.1",
+          "b": "gpt-4-0613",
+          "component": 1,
+          "played": 638,
+          "used": 638,
+          "aWins": 168,
+          "bWins": 305,
+          "ties": 165,
+          "bothBad": 0,
+          "probability": 0.4074472431366388,
+          "interval": [
+            0.3873853293069735,
+            0.4280708542598159
+          ]
+        },
+        {
+          "a": "claude-2.1",
+          "b": "gpt-4-1106-preview",
+          "component": 1,
+          "played": 935,
+          "used": 935,
+          "aWins": 171,
+          "bWins": 547,
+          "ties": 217,
+          "bothBad": 0,
+          "probability": 0.28850813694172844,
+          "interval": [
+            0.2706513451392533,
+            0.3066094949438476
+          ]
+        },
+        {
+          "a": "claude-2.1",
+          "b": "vicuna-33b",
+          "component": 1,
+          "played": 90,
+          "used": 90,
+          "aWins": 30,
+          "bWins": 21,
+          "ties": 39,
+          "bothBad": 0,
+          "probability": 0.5040309287810859,
+          "interval": [
+            0.47393254968439286,
+            0.5332283854754671
+          ]
+        },
+        {
+          "a": "claude-instant-1",
+          "b": "gpt-3.5-turbo-0613",
+          "component": 1,
+          "played": 232,
+          "used": 232,
+          "aWins": 72,
+          "bWins": 98,
+          "ties": 62,
+          "bothBad": 0,
+          "probability": 0.4797732975116864,
+          "interval": [
+            0.4498096620131513,
+            0.5095432986270367
+          ]
+        },
+        {
+          "a": "claude-instant-1",
+          "b": "gpt-4-0314",
+          "component": 1,
+          "played": 67,
+          "used": 67,
+          "aWins": 10,
+          "bWins": 37,
+          "ties": 20,
+          "bothBad": 0,
+          "probability": 0.3738791921595652,
+          "interval": [
+            0.3457280754014233,
+            0.4033747062409034
+          ]
+        },
+        {
+          "a": "claude-instant-1",
+          "b": "gpt-4-0613",
+          "component": 1,
+          "played": 87,
+          "used": 87,
+          "aWins": 27,
+          "bWins": 34,
+          "ties": 26,
+          "bothBad": 0,
+          "probability": 0.38900469243110697,
+          "interval": [
+            0.3600214823642687,
+            0.4189972679996293
+          ]
+        },
+        {
+          "a": "claude-instant-1",
+          "b": "gpt-4-1106-preview",
+          "component": 1,
+          "played": 73,
+          "used": 73,
+          "aWins": 13,
+          "bWins": 42,
+          "ties": 18,
+          "bothBad": 0,
+          "probability": 0.2729691524923903,
+          "interval": [
+            0.2489829360369622,
+            0.29731072619228527
+          ]
+        },
+        {
+          "a": "claude-instant-1",
+          "b": "vicuna-33b",
+          "component": 1,
+          "played": 230,
+          "used": 230,
+          "aWins": 79,
+          "bWins": 83,
+          "ties": 68,
+          "bothBad": 0,
+          "probability": 0.4847933516961316,
+          "interval": [
+            0.4521028162473946,
+            0.518440909427805
+          ]
+        },
+        {
+          "a": "gpt-3.5-turbo-0613",
+          "b": "gpt-4-0314",
+          "component": 1,
+          "played": 204,
+          "used": 204,
+          "aWins": 39,
+          "bWins": 87,
+          "ties": 78,
+          "bothBad": 0,
+          "probability": 0.3930142081798768,
+          "interval": [
+            0.36793175079868157,
+            0.4168645124197942
+          ]
+        },
+        {
+          "a": "gpt-3.5-turbo-0613",
+          "b": "gpt-4-0613",
+          "component": 1,
+          "played": 315,
+          "used": 315,
+          "aWins": 90,
+          "bWins": 115,
+          "ties": 110,
+          "bothBad": 0,
+          "probability": 0.4084088813716168,
+          "interval": [
+            0.3854151998529242,
+            0.43057096259498995
+          ]
+        },
+        {
+          "a": "gpt-3.5-turbo-0613",
+          "b": "gpt-4-1106-preview",
+          "component": 1,
+          "played": 620,
+          "used": 620,
+          "aWins": 84,
+          "bWins": 374,
+          "ties": 162,
+          "bothBad": 0,
+          "probability": 0.28932612527667495,
+          "interval": [
+            0.27098498488583145,
+            0.3073530863939641
+          ]
+        },
+        {
+          "a": "gpt-3.5-turbo-0613",
+          "b": "vicuna-33b",
+          "component": 1,
+          "played": 377,
+          "used": 377,
+          "aWins": 116,
+          "bWins": 132,
+          "ties": 129,
+          "bothBad": 0,
+          "probability": 0.5050262380727294,
+          "interval": [
+            0.4767254755752161,
+            0.5316944119404038
+          ]
+        },
+        {
+          "a": "gpt-4-0314",
+          "b": "gpt-4-0613",
+          "component": 1,
+          "played": 475,
+          "used": 475,
+          "aWins": 140,
+          "bWins": 135,
+          "ties": 200,
+          "bothBad": 0,
+          "probability": 0.5160226954524133,
+          "interval": [
+            0.49368982892273566,
+            0.5390438147528434
+          ]
+        },
+        {
+          "a": "gpt-4-0314",
+          "b": "gpt-4-1106-preview",
+          "component": 1,
+          "played": 318,
+          "used": 318,
+          "aWins": 52,
+          "bWins": 154,
+          "ties": 112,
+          "bothBad": 0,
+          "probability": 0.38603745956369145,
+          "interval": [
+            0.3630586742446399,
+            0.40776523869913617
+          ]
+        },
+        {
+          "a": "gpt-4-0314",
+          "b": "vicuna-33b",
+          "component": 1,
+          "played": 44,
+          "used": 44,
+          "aWins": 24,
+          "bWins": 6,
+          "ties": 14,
+          "bothBad": 0,
+          "probability": 0.6117716153805152,
+          "interval": [
+            0.5828335079962877,
+            0.6402694679445656
+          ]
+        },
+        {
+          "a": "gpt-4-0613",
+          "b": "gpt-4-1106-preview",
+          "component": 1,
+          "played": 824,
+          "used": 824,
+          "aWins": 181,
+          "bWins": 375,
+          "ties": 268,
+          "bothBad": 0,
+          "probability": 0.3709572854287502,
+          "interval": [
+            0.352726241435524,
+            0.3892028096625542
+          ]
+        },
+        {
+          "a": "gpt-4-0613",
+          "b": "vicuna-33b",
+          "component": 1,
+          "played": 145,
+          "used": 145,
+          "aWins": 59,
+          "bWins": 40,
+          "ties": 46,
+          "bothBad": 0,
+          "probability": 0.596439769128069,
+          "interval": [
+            0.5673417642027336,
+            0.62512997379927
+          ]
+        },
+        {
+          "a": "gpt-4-1106-preview",
+          "b": "vicuna-33b",
+          "component": 1,
+          "played": 100,
+          "used": 100,
+          "aWins": 58,
+          "bWins": 17,
+          "ties": 25,
+          "bothBad": 0,
+          "probability": 0.7147903493269168,
+          "interval": [
+            0.6892680478060783,
+            0.7389019640550576
+          ]
+        }
+      ],
+      "components": [
+        {
+          "id": 1,
+          "models": [
+            "claude-1",
+            "claude-2.1",
+            "claude-instant-1",
+            "gpt-3.5-turbo-0613",
+            "gpt-4-0314",
+            "gpt-4-0613",
+            "gpt-4-1106-preview",
+            "vicuna-33b"
+          ],
+          "used": 8157,
+          "prompts": 7711,
+          "validDraws": 2000,
+          "disconnectedDraws": 0
+        }
+      ],
+      "excludedPairs": [],
+      "warnings": []
+    },
+    "multi": {
+      "format": "pairscope-rank/v1",
+      "settings": {
+        "resamples": 2000,
+        "seed": 23719,
+        "ties": "half",
+        "penalty": 1,
+        "unit": "prompt",
+        "level": 0.95
+      },
+      "summary": {
+        "rows": 1295,
+        "prompts": 1254,
+        "models": 8,
+        "components": 1,
+        "used": 1295,
+        "leftWins": 491,
+        "rightWins": 449,
+        "ties": 355,
+        "bothBad": 0,
+        "leftShare": 0.5223404255319148
+      },
+      "models": [
+        {
+          "model": "gpt-4-1106-preview",
+          "component": 1,
+          "rank": 1,
+          "score": 99.80719289741616,
+          "interval": [
+            72.75812549897982,
+            126.06875453417894
+          ],
+          "rankInterval": [
+            1,
+            1
+          ],
+          "played": 469,
+          "used": 469,
+          "prompts": 456,
+          "wins": 244,
+          "losses": 103,
+          "ties": 122,
+          "bothBad": 0,
+          "opponents": 7,
+          "left": 232,
+          "right": 237
+        },
+        {
+          "model": "gpt-4-0314",
+          "component": 1,
+          "rank": 2,
+          "score": 16.14147115406255,
+          "interval": [
+            -13.75253802123019,
+            46.10361804192873
+          ],
+          "rankInterval": [
+            2,
+            5
+          ],
+          "played": 266,
+          "used": 266,
+          "prompts": 263,
+          "wins": 89,
+          "losses": 82,
+          "ties": 95,
+          "bothBad": 0,
+          "opponents": 7,
+          "left": 143,
+          "right": 123
+        },
+        {
+          "model": "gpt-4-0613",
+          "component": 1,
+          "rank": 3,
+          "score": 4.601212907584314,
+          "interval": [
+            -20.41025872559554,
+            29.82149298427657
+          ],
+          "rankInterval": [
+            2,
+            6
+          ],
+          "played": 476,
+          "used": 476,
+          "prompts": 464,
+          "wins": 159,
+          "losses": 192,
+          "ties": 125,
+          "bothBad": 0,
+          "opponents": 7,
+          "left": 226,
+          "right": 250
+        },
+        {
+          "model": "claude-2.1",
+          "component": 1,
+          "rank": 4,
+          "score": 2.771928408248594,
+          "interval": [
+            -21.482960599250994,
+            26.122897219815325
+          ],
+          "rankInterval": [
+            2,
+            6
+          ],
+          "played": 488,
+          "used": 488,
+          "prompts": 479,
+          "wins": 166,
+          "losses": 197,
+          "ties": 125,
+          "bothBad": 0,
+          "opponents": 7,
+          "left": 259,
+          "right": 229
+        },
+        {
+          "model": "claude-1",
+          "component": 1,
+          "rank": 5,
+          "score": -2.2297984901993093,
+          "interval": [
+            -36.21308495518913,
+            31.77651193182138
+          ],
+          "rankInterval": [
+            2,
+            7
+          ],
+          "played": 242,
+          "used": 242,
+          "prompts": 241,
+          "wins": 85,
+          "losses": 85,
+          "ties": 72,
+          "bothBad": 0,
+          "opponents": 7,
+          "left": 119,
+          "right": 123
+        },
+        {
+          "model": "claude-instant-1",
+          "component": 1,
+          "rank": 6,
+          "score": -34.59694921866702,
+          "interval": [
+            -77.37748794662164,
+            5.988881452506262
+          ],
+          "rankInterval": [
+            3,
+            8
+          ],
+          "played": 164,
+          "used": 164,
+          "prompts": 161,
+          "wins": 53,
+          "losses": 64,
+          "ties": 47,
+          "bothBad": 0,
+          "opponents": 7,
+          "left": 90,
+          "right": 74
+        },
+        {
+          "model": "vicuna-33b",
+          "component": 1,
+          "rank": 7,
+          "score": -40.32325757161532,
+          "interval": [
+            -79.90158318059446,
+            -2.3089373629668226
+          ],
+          "rankInterval": [
+            4,
+            8
+          ],
+          "played": 157,
+          "used": 157,
+          "prompts": 152,
+          "wins": 48,
+          "losses": 62,
+          "ties": 47,
+          "bothBad": 0,
+          "opponents": 7,
+          "left": 62,
+          "right": 95
+        },
+        {
+          "model": "gpt-3.5-turbo-0613",
+          "component": 1,
+          "rank": 8,
+          "score": -46.17180008682979,
+          "interval": [
+            -75.91549052442068,
+            -17.829862940087786
+          ],
+          "rankInterval": [
+            6,
+            8
+          ],
+          "played": 328,
+          "used": 328,
+          "prompts": 315,
+          "wins": 96,
+          "losses": 155,
+          "ties": 77,
+          "bothBad": 0,
+          "opponents": 7,
+          "left": 164,
+          "right": 164
+        }
+      ],
+      "pairs": [
+        {
+          "a": "claude-1",
+          "b": "claude-2.1",
+          "component": 1,
+          "played": 107,
+          "used": 107,
+          "aWins": 46,
+          "bWins": 30,
+          "ties": 31,
+          "bothBad": 0,
+          "probability": 0.49280243359911546,
+          "interval": [
+            0.4334560668305877,
+            0.5494950104757141
+          ]
+        },
+        {
+          "a": "claude-1",
+          "b": "claude-instant-1",
+          "component": 1,
+          "played": 18,
+          "used": 18,
+          "aWins": 4,
+          "bWins": 7,
+          "ties": 7,
+          "bothBad": 0,
+          "probability": 0.5464457871377516,
+          "interval": [
+            0.4668872321451464,
+            0.627902543007029
+          ]
+        },
+        {
+          "a": "claude-1",
+          "b": "gpt-3.5-turbo-0613",
+          "component": 1,
+          "played": 39,
+          "used": 39,
+          "aWins": 15,
+          "bWins": 18,
+          "ties": 6,
+          "bothBad": 0,
+          "probability": 0.5629025844355098,
+          "interval": [
+            0.4968210714003029,
+            0.6318356841455052
+          ]
+        },
+        {
+          "a": "claude-1",
+          "b": "gpt-4-0314",
+          "component": 1,
+          "played": 24,
+          "used": 24,
+          "aWins": 7,
+          "bWins": 7,
+          "ties": 10,
+          "bothBad": 0,
+          "probability": 0.4735862303614252,
+          "interval": [
+            0.40493771278123536,
+            0.5397986127194776
+          ]
+        },
+        {
+          "a": "claude-1",
+          "b": "gpt-4-0613",
+          "component": 1,
+          "played": 35,
+          "used": 35,
+          "aWins": 11,
+          "bWins": 17,
+          "ties": 7,
+          "bothBad": 0,
+          "probability": 0.4901706508907823,
+          "interval": [
+            0.42503819405081683,
+            0.5558337533467148
+          ]
+        },
+        {
+          "a": "claude-1",
+          "b": "gpt-4-1106-preview",
+          "component": 1,
+          "played": 13,
+          "used": 13,
+          "aWins": 1,
+          "bWins": 5,
+          "ties": 7,
+          "bothBad": 0,
+          "probability": 0.35723803471139287,
+          "interval": [
+            0.2952089195295235,
+            0.41967910960159954
+          ]
+        },
+        {
+          "a": "claude-1",
+          "b": "vicuna-33b",
+          "component": 1,
+          "played": 6,
+          "used": 6,
+          "aWins": 1,
+          "bWins": 1,
+          "ties": 4,
+          "bothBad": 0,
+          "probability": 0.5546022723733877,
+          "interval": [
+            0.47213230662901484,
+            0.6359857572948634
+          ]
+        },
+        {
+          "a": "claude-2.1",
+          "b": "claude-instant-1",
+          "component": 1,
+          "played": 42,
+          "used": 42,
+          "aWins": 22,
+          "bWins": 9,
+          "ties": 11,
+          "bothBad": 0,
+          "probability": 0.5535717181577697,
+          "interval": [
+            0.4803322872978296,
+            0.6261477452875477
+          ]
+        },
+        {
+          "a": "claude-2.1",
+          "b": "gpt-3.5-turbo-0613",
+          "component": 1,
+          "played": 12,
+          "used": 12,
+          "aWins": 7,
+          "bWins": 3,
+          "ties": 2,
+          "bothBad": 0,
+          "probability": 0.5699734302059029,
+          "interval": [
+            0.5088937410450257,
+            0.6279354582848189
+          ]
+        },
+        {
+          "a": "claude-2.1",
+          "b": "gpt-4-0314",
+          "component": 1,
+          "played": 56,
+          "used": 56,
+          "aWins": 15,
+          "bWins": 21,
+          "ties": 20,
+          "bothBad": 0,
+          "probability": 0.4807691724979298,
+          "interval": [
+            0.4233332025626907,
+            0.5383853715019229
+          ]
+        },
+        {
+          "a": "claude-2.1",
+          "b": "gpt-4-0613",
+          "component": 1,
+          "played": 120,
+          "used": 120,
+          "aWins": 53,
+          "bWins": 43,
+          "ties": 24,
+          "bothBad": 0,
+          "probability": 0.49736747231378486,
+          "interval": [
+            0.44869666041873546,
+            0.5459822468448281
+          ]
+        },
+        {
+          "a": "claude-2.1",
+          "b": "gpt-4-1106-preview",
+          "component": 1,
+          "played": 138,
+          "used": 138,
+          "aWins": 33,
+          "bWins": 72,
+          "ties": 33,
+          "bothBad": 0,
+          "probability": 0.3638761108424206,
+          "interval": [
+            0.3172287611340772,
+            0.4095764739742582
+          ]
+        },
+        {
+          "a": "claude-2.1",
+          "b": "vicuna-33b",
+          "component": 1,
+          "played": 13,
+          "used": 13,
+          "aWins": 6,
+          "bWins": 3,
+          "ties": 4,
+          "bothBad": 0,
+          "probability": 0.5617028410489814,
+          "interval": [
+            0.484972477834571,
+            0.6329676289076521
+          ]
+        },
+        {
+          "a": "claude-instant-1",
+          "b": "gpt-3.5-turbo-0613",
+          "component": 1,
+          "played": 40,
+          "used": 40,
+          "aWins": 11,
+          "bWins": 17,
+          "ties": 12,
+          "bothBad": 0,
+          "probability": 0.5166513894341567,
+          "interval": [
+            0.4384152771394943,
+            0.588488774616867
+          ]
+        },
+        {
+          "a": "claude-instant-1",
+          "b": "gpt-4-0314",
+          "component": 1,
+          "played": 8,
+          "used": 8,
+          "aWins": 2,
+          "bWins": 4,
+          "ties": 2,
+          "bothBad": 0,
+          "probability": 0.427496236107393,
+          "interval": [
+            0.34644945130474897,
+            0.5110699260340871
+          ]
+        },
+        {
+          "a": "claude-instant-1",
+          "b": "gpt-4-0613",
+          "component": 1,
+          "played": 10,
+          "used": 10,
+          "aWins": 4,
+          "bWins": 5,
+          "ties": 1,
+          "bothBad": 0,
+          "probability": 0.44382744200176394,
+          "interval": [
+            0.3669830679763982,
+            0.5208640603446486
+          ]
+        },
+        {
+          "a": "claude-instant-1",
+          "b": "gpt-4-1106-preview",
+          "component": 1,
+          "played": 11,
+          "used": 11,
+          "aWins": 5,
+          "bWins": 2,
+          "ties": 4,
+          "bothBad": 0,
+          "probability": 0.3156809001862357,
+          "interval": [
+            0.24986857786587813,
+            0.38741932935412565
+          ]
+        },
+        {
+          "a": "claude-instant-1",
+          "b": "vicuna-33b",
+          "component": 1,
+          "played": 35,
+          "used": 35,
+          "aWins": 15,
+          "bWins": 10,
+          "ties": 10,
+          "bothBad": 0,
+          "probability": 0.5082400740471192,
+          "interval": [
+            0.4263314927808617,
+            0.5905300032811088
+          ]
+        },
+        {
+          "a": "gpt-3.5-turbo-0613",
+          "b": "gpt-4-0314",
+          "component": 1,
+          "played": 44,
+          "used": 44,
+          "aWins": 13,
+          "bWins": 20,
+          "ties": 11,
+          "bothBad": 0,
+          "probability": 0.41127332143528866,
+          "interval": [
+            0.35010447381962845,
+            0.47280564005555575
+          ]
+        },
+        {
+          "a": "gpt-3.5-turbo-0613",
+          "b": "gpt-4-0613",
+          "component": 1,
+          "played": 50,
+          "used": 50,
+          "aWins": 16,
+          "bWins": 22,
+          "ties": 12,
+          "bothBad": 0,
+          "probability": 0.427447500818519,
+          "interval": [
+            0.3679019706776713,
+            0.48577298954611003
+          ]
+        },
+        {
+          "a": "gpt-3.5-turbo-0613",
+          "b": "gpt-4-1106-preview",
+          "component": 1,
+          "played": 87,
+          "used": 87,
+          "aWins": 15,
+          "bWins": 55,
+          "ties": 17,
+          "bothBad": 0,
+          "probability": 0.3014668381437137,
+          "interval": [
+            0.25413003078395024,
+            0.352438258648488
+          ]
+        },
+        {
+          "a": "gpt-3.5-turbo-0613",
+          "b": "vicuna-33b",
+          "component": 1,
+          "played": 56,
+          "used": 56,
+          "aWins": 14,
+          "bWins": 25,
+          "ties": 17,
+          "bothBad": 0,
+          "probability": 0.4915840656559285,
+          "interval": [
+            0.42113498840599345,
+            0.5590034833567856
+          ]
+        },
+        {
+          "a": "gpt-4-0314",
+          "b": "gpt-4-0613",
+          "component": 1,
+          "played": 85,
+          "used": 85,
+          "aWins": 25,
+          "bWins": 24,
+          "ties": 36,
+          "bothBad": 0,
+          "probability": 0.5166016616978923,
+          "interval": [
+            0.46472246365425346,
+            0.5707668850514044
+          ]
+        },
+        {
+          "a": "gpt-4-0314",
+          "b": "gpt-4-1106-preview",
+          "component": 1,
+          "played": 41,
+          "used": 41,
+          "aWins": 6,
+          "bWins": 21,
+          "ties": 14,
+          "bothBad": 0,
+          "probability": 0.38186998715216985,
+          "interval": [
+            0.3305986341130803,
+            0.43885199104056133
+          ]
+        },
+        {
+          "a": "gpt-4-0314",
+          "b": "vicuna-33b",
+          "component": 1,
+          "played": 8,
+          "used": 8,
+          "aWins": 6,
+          "bWins": 0,
+          "ties": 2,
+          "bothBad": 0,
+          "probability": 0.580551340733058,
+          "interval": [
+            0.4997891211301794,
+            0.6528555580839589
+          ]
+        },
+        {
+          "a": "gpt-4-0613",
+          "b": "gpt-4-1106-preview",
+          "component": 1,
+          "played": 158,
+          "used": 158,
+          "aWins": 41,
+          "bWins": 76,
+          "ties": 41,
+          "bothBad": 0,
+          "probability": 0.3663170173911143,
+          "interval": [
+            0.32381587267445106,
+            0.41260077479186036
+          ]
+        },
+        {
+          "a": "gpt-4-0613",
+          "b": "vicuna-33b",
+          "component": 1,
+          "played": 18,
+          "used": 18,
+          "aWins": 7,
+          "bWins": 7,
+          "ties": 4,
+          "bothBad": 0,
+          "probability": 0.564293594759629,
+          "interval": [
+            0.4906075223013032,
+            0.6379739608938367
+          ]
+        },
+        {
+          "a": "gpt-4-1106-preview",
+          "b": "vicuna-33b",
+          "component": 1,
+          "played": 21,
+          "used": 21,
+          "aWins": 13,
+          "bWins": 2,
+          "ties": 6,
+          "bothBad": 0,
+          "probability": 0.6913964001305016,
+          "interval": [
+            0.6269202525319617,
+            0.753513373364126
+          ]
+        }
+      ],
+      "components": [
+        {
+          "id": 1,
+          "models": [
+            "claude-1",
+            "claude-2.1",
+            "claude-instant-1",
+            "gpt-3.5-turbo-0613",
+            "gpt-4-0314",
+            "gpt-4-0613",
+            "gpt-4-1106-preview",
+            "vicuna-33b"
+          ],
+          "used": 1295,
+          "prompts": 1254,
+          "validDraws": 2000,
+          "disconnectedDraws": 0
+        }
+      ],
+      "excludedPairs": [],
+      "warnings": []
+    }
+  },
+  "validation": {
+    "metrics": {
+      "flat": {
+        "voteMSE": 0.17342890393567498,
+        "pairMSE": 0.01400720091582354,
+        "pairMAE": 0.09548099701614375
+      },
+      "pooled": {
+        "voteMSE": 0.16110736159400407,
+        "pairMSE": 0.0048281313204877555,
+        "pairMAE": 0.054969360925846096
+      },
+      "fitted": {
+        "voteMSE": 0.16009700062579157,
+        "pairMSE": 0.0028924130547861504,
+        "pairMAE": 0.045071346480557835
+      }
+    },
+    "folds": [
+      {
+        "a": "claude-1",
+        "b": "claude-2.1",
+        "held": 763,
+        "purged": 143,
+        "train": 8546,
+        "observed": 0.5530799475753604,
+        "predictions": {
+          "flat": 0.5,
+          "pooled": 0.5718549086041816,
+          "fitted": 0.5174318177560102
+        },
+        "mse": {
+          "flat": 0.15432503276539974,
+          "pooled": 0.1518600510924288,
+          "fitted": 0.15277834109041477
+        }
+      },
+      {
+        "a": "claude-1",
+        "b": "claude-instant-1",
+        "held": 100,
+        "purged": 12,
+        "train": 9340,
+        "observed": 0.505,
+        "predictions": {
+          "flat": 0.5,
+          "pooled": 0.5539018040956993,
+          "fitted": 0.5685545391944268
+        },
+        "mse": {
+          "flat": 0.1725,
+          "pooled": 0.1748663864438141,
+          "fitted": 0.17651417945221598
+        }
+      },
+      {
+        "a": "claude-1",
+        "b": "gpt-3.5-turbo-0613",
+        "held": 325,
+        "purged": 97,
+        "train": 9030,
+        "observed": 0.5184615384615384,
+        "predictions": {
+          "flat": 0.5,
+          "pooled": 0.5958165666995673,
+          "fitted": 0.5574749724386826
+        },
+        "mse": {
+          "flat": 0.19076923076923077,
+          "pooled": 0.19641220276056925,
+          "fitted": 0.1919504503975527
+        }
+      },
+      {
+        "a": "claude-1",
+        "b": "gpt-4-0314",
+        "held": 236,
+        "purged": 61,
+        "train": 9155,
+        "observed": 0.4194915254237288,
+        "predictions": {
+          "flat": 0.5,
+          "pooled": 0.4858760063123433,
+          "fitted": 0.44595087017139845
+        },
+        "mse": {
+          "flat": 0.1694915254237288,
+          "pooled": 0.16741681024798144,
+          "fitted": 0.16371000786960696
+        }
+      },
+      {
+        "a": "claude-1",
+        "b": "gpt-4-0613",
+        "held": 231,
+        "purged": 70,
+        "train": 9151,
+        "observed": 0.43073593073593075,
+        "predictions": {
+          "flat": 0.5,
+          "pooled": 0.5201991344096479,
+          "fitted": 0.4625019873199735
+        },
+        "mse": {
+          "flat": 0.17316017316017315,
+          "pooled": 0.17636632668072053,
+          "fitted": 0.16937174422005596
+        }
+      },
+      {
+        "a": "claude-1",
+        "b": "gpt-4-1106-preview",
+        "held": 144,
+        "purged": 61,
+        "train": 9247,
+        "observed": 0.3715277777777778,
+        "predictions": {
+          "flat": 0.5,
+          "pooled": 0.33623698624049814,
+          "fitted": 0.3258860399211942
+        },
+        "mse": {
+          "flat": 0.1753472222222222,
+          "pooled": 0.1600875503068336,
+          "fitted": 0.1609252785740756
+        }
+      },
+      {
+        "a": "claude-1",
+        "b": "vicuna-33b",
+        "held": 61,
+        "purged": 8,
+        "train": 9383,
+        "observed": 0.639344262295082,
+        "predictions": {
+          "flat": 0.5,
+          "pooled": 0.5310272102650546,
+          "fitted": 0.5390057514523333
+        },
+        "mse": {
+          "flat": 0.1598360655737705,
+          "pooled": 0.15215182589968562,
+          "fitted": 0.1504870588973503
+        }
+      },
+      {
+        "a": "claude-2.1",
+        "b": "claude-instant-1",
+        "held": 286,
+        "purged": 120,
+        "train": 9046,
+        "observed": 0.5384615384615384,
+        "predictions": {
+          "flat": 0.5,
+          "pooled": 0.4439984547601,
+          "fitted": 0.5173405645770929
+        },
+        "mse": {
+          "flat": 0.1486013986013986,
+          "pooled": 0.15604538284295574,
+          "fitted": 0.14756820419839783
+        }
+      },
+      {
+        "a": "claude-2.1",
+        "b": "gpt-3.5-turbo-0613",
+        "held": 127,
+        "purged": 54,
+        "train": 9271,
+        "observed": 0.5393700787401575,
+        "predictions": {
+          "flat": 0.5,
+          "pooled": 0.4921767072748845,
+          "fitted": 0.5086971214488591
+        },
+        "mse": {
+          "flat": 0.1968503937007874,
+          "pooled": 0.19752760491104077,
+          "fitted": 0.1962412209097752
+        }
+      },
+      {
+        "a": "claude-2.1",
+        "b": "gpt-4-0314",
+        "held": 462,
+        "purged": 178,
+        "train": 8812,
+        "observed": 0.3906926406926407,
+        "predictions": {
+          "flat": 0.5,
+          "pooled": 0.40079849173782855,
+          "fitted": 0.4154491080576748
+        },
+        "mse": {
+          "flat": 0.1791125541125541,
+          "pooled": 0.16726658353915286,
+          "fitted": 0.16777733799020297
+        }
+      },
+      {
+        "a": "claude-2.1",
+        "b": "gpt-4-0613",
+        "held": 758,
+        "purged": 150,
+        "train": 8544,
+        "observed": 0.4162269129287599,
+        "predictions": {
+          "flat": 0.5,
+          "pooled": 0.43377999376752885,
+          "fitted": 0.42582297022771154
+        },
+        "mse": {
+          "flat": 0.18766490765171503,
+          "pooled": 0.18095508818119918,
+          "fitted": 0.1807390618499534
+        }
+      },
+      {
+        "a": "claude-2.1",
+        "b": "gpt-4-1106-preview",
+        "held": 1073,
+        "purged": 206,
+        "train": 8173,
+        "observed": 0.3066169617893756,
+        "predictions": {
+          "flat": 0.5,
+          "pooled": 0.2902818219713338,
+          "fitted": 0.2937503678845084
+        },
+        "mse": {
+          "flat": 0.19175209692451073,
+          "pooled": 0.15462193424981413,
+          "fitted": 0.1545206466956503
+        }
+      },
+      {
+        "a": "claude-2.1",
+        "b": "vicuna-33b",
+        "held": 103,
+        "purged": 52,
+        "train": 9297,
+        "observed": 0.558252427184466,
+        "predictions": {
+          "flat": 0.5,
+          "pooled": 0.43908606246066073,
+          "fitted": 0.50600842826374
+        },
+        "mse": {
+          "flat": 0.14563106796116504,
+          "pooled": 0.15643834516977076,
+          "fitted": 0.14496715811151242
+        }
+      },
+      {
+        "a": "claude-instant-1",
+        "b": "gpt-3.5-turbo-0613",
+        "held": 272,
+        "purged": 114,
+        "train": 9066,
+        "observed": 0.4411764705882353,
+        "predictions": {
+          "flat": 0.5,
+          "pooled": 0.5630314694261347,
+          "fitted": 0.5071444820755621
+        },
+        "mse": {
+          "flat": 0.18198529411764705,
+          "pooled": 0.19337372724697433,
+          "fitted": 0.18287686504478232
+        }
+      },
+      {
+        "a": "claude-instant-1",
+        "b": "gpt-4-0314",
+        "held": 75,
+        "purged": 52,
+        "train": 9325,
+        "observed": 0.30666666666666664,
+        "predictions": {
+          "flat": 0.5,
+          "pooled": 0.43364774589302973,
+          "fitted": 0.38948046098618694
+        },
+        "mse": {
+          "flat": 0.17666666666666667,
+          "pooled": 0.15541308337038062,
+          "fitted": 0.14614701341848454
+        }
+      },
+      {
+        "a": "claude-instant-1",
+        "b": "gpt-4-0613",
+        "held": 97,
+        "purged": 6,
+        "train": 9349,
+        "observed": 0.4587628865979381,
+        "predictions": {
+          "flat": 0.5,
+          "pooled": 0.45432988158920845,
+          "fitted": 0.38907376936250854
+        },
+        "mse": {
+          "flat": 0.18041237113402062,
+          "pooled": 0.17873152314569354,
+          "fitted": 0.18356844467333958
+        }
+      },
+      {
+        "a": "claude-instant-1",
+        "b": "gpt-4-1106-preview",
+        "held": 84,
+        "purged": 44,
+        "train": 9324,
+        "observed": 0.34523809523809523,
+        "predictions": {
+          "flat": 0.5,
+          "pooled": 0.29140216520157236,
+          "fitted": 0.2731948523333229
+        },
+        "mse": {
+          "flat": 0.18452380952380953,
+          "pooled": 0.1634708697211741,
+          "fitted": 0.16576279120651274
+        }
+      },
+      {
+        "a": "claude-instant-1",
+        "b": "vicuna-33b",
+        "held": 265,
+        "purged": 98,
+        "train": 9089,
+        "observed": 0.5018867924528302,
+        "predictions": {
+          "flat": 0.5,
+          "pooled": 0.4870049504950495,
+          "fitted": 0.4802580775513143
+        },
+        "mse": {
+          "flat": 0.17641509433962263,
+          "pooled": 0.1766330035739192,
+          "fitted": 0.17687933566215328
+        }
+      },
+      {
+        "a": "gpt-3.5-turbo-0613",
+        "b": "gpt-4-0314",
+        "held": 248,
+        "purged": 122,
+        "train": 9082,
+        "observed": 0.38911290322580644,
+        "predictions": {
+          "flat": 0.5,
+          "pooled": 0.39455622820309116,
+          "fitted": 0.3985314872869071
+        },
+        "mse": {
+          "flat": 0.16028225806451613,
+          "pooled": 0.14801593962031517,
+          "fitted": 0.1480750195592226
+        }
+      },
+      {
+        "a": "gpt-3.5-turbo-0613",
+        "b": "gpt-4-0613",
+        "held": 365,
+        "purged": 77,
+        "train": 9010,
+        "observed": 0.4575342465753425,
+        "predictions": {
+          "flat": 0.5,
+          "pooled": 0.4125554821245735,
+          "fitted": 0.3960306698856559
+        },
+        "mse": {
+          "flat": 0.16643835616438357,
+          "pooled": 0.1666581052019765,
+          "fitted": 0.16841770589608399
+        }
+      },
+      {
+        "a": "gpt-3.5-turbo-0613",
+        "b": "gpt-4-1106-preview",
+        "held": 707,
+        "purged": 121,
+        "train": 8624,
+        "observed": 0.2666195190947666,
+        "predictions": {
+          "flat": 0.5,
+          "pooled": 0.31582919650602,
+          "fitted": 0.30678779234498554
+        },
+        "mse": {
+          "flat": 0.1867043847241867,
+          "pooled": 0.1346595282075476,
+          "fitted": 0.1338514260325332
+        }
+      },
+      {
+        "a": "gpt-3.5-turbo-0613",
+        "b": "vicuna-33b",
+        "held": 433,
+        "purged": 85,
+        "train": 8934,
+        "observed": 0.46882217090069284,
+        "predictions": {
+          "flat": 0.5,
+          "pooled": 0.48252374621085453,
+          "fitted": 0.532999859372367
+        },
+        "mse": {
+          "flat": 0.16570438799076212,
+          "pooled": 0.1649200641293969,
+          "fitted": 0.1688511066609829
+        }
+      },
+      {
+        "a": "gpt-4-0314",
+        "b": "gpt-4-0613",
+        "held": 560,
+        "purged": 118,
+        "train": 8774,
+        "observed": 0.5053571428571428,
+        "predictions": {
+          "flat": 0.5,
+          "pooled": 0.5447049060146821,
+          "fitted": 0.5212818917593536
+        },
+        "mse": {
+          "flat": 0.14464285714285716,
+          "pooled": 0.14616240462876726,
+          "fitted": 0.14486775579086417
+        }
+      },
+      {
+        "a": "gpt-4-0314",
+        "b": "gpt-4-1106-preview",
+        "held": 359,
+        "purged": 132,
+        "train": 8961,
+        "observed": 0.3370473537604457,
+        "predictions": {
+          "flat": 0.5,
+          "pooled": 0.3968143308776861,
+          "fitted": 0.4024192506685739
+        },
+        "mse": {
+          "flat": 0.16225626740947074,
+          "pooled": 0.13927479404673074,
+          "fitted": 0.13997618739836443
+        }
+      },
+      {
+        "a": "gpt-4-0314",
+        "b": "vicuna-33b",
+        "held": 52,
+        "purged": 13,
+        "train": 9387,
+        "observed": 0.7307692307692307,
+        "predictions": {
+          "flat": 0.5,
+          "pooled": 0.5617274010810256,
+          "fitted": 0.5997683817509262
+        },
+        "mse": {
+          "flat": 0.17307692307692307,
+          "pooled": 0.14839762539143683,
+          "fitted": 0.13698370765061713
+        }
+      },
+      {
+        "a": "gpt-4-0613",
+        "b": "gpt-4-1106-preview",
+        "held": 982,
+        "purged": 194,
+        "train": 8276,
+        "observed": 0.3834012219959267,
+        "predictions": {
+          "flat": 0.5,
+          "pooled": 0.34710502501718293,
+          "fitted": 0.3583150791490242
+        },
+        "mse": {
+          "flat": 0.17133401221995925,
+          "pooled": 0.15905615110303578,
+          "fitted": 0.1583680517508515
+        }
+      },
+      {
+        "a": "gpt-4-0613",
+        "b": "vicuna-33b",
+        "held": 163,
+        "purged": 44,
+        "train": 9245,
+        "observed": 0.558282208588957,
+        "predictions": {
+          "flat": 0.5,
+          "pooled": 0.5320733222256893,
+          "fitted": 0.5989590835553184
+        },
+        "mse": {
+          "flat": 0.17331288343558282,
+          "pooled": 0.17060297332197838,
+          "fitted": 0.17157067575460547
+        }
+      },
+      {
+        "a": "gpt-4-1106-preview",
+        "b": "vicuna-33b",
+        "held": 121,
+        "purged": 8,
+        "train": 9323,
+        "observed": 0.7148760330578512,
+        "predictions": {
+          "flat": 0.5,
+          "pooled": 0.6910199907406244,
+          "fitted": 0.7120286492526732
+        },
+        "mse": {
+          "flat": 0.1859504132231405,
+          "pooled": 0.14034781439550323,
+          "fitted": 0.13978681123499556
+        }
+      }
+    ]
+  }
+}

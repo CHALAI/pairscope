@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>PairScope · Human preference study</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#15213a;--ink2:#465572;--line:#d7ddea;--accent:#2541bf;--light:#edf1ff;--orange:#a54409;--bg:#f3f5fa}
+body{margin:0;font:16px/1.5 system-ui,sans-serif;color:var(--ink);background:var(--bg);font-variant-numeric:tabular-nums}
+main,header>div{width:min(1180px,94%);margin:auto}
+header{background:white;border-bottom:1px solid var(--line)}
+header>div,.row,.band,.numbers,footer{display:flex;gap:1em;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header>div{padding:15px 0}header strong{font-size:21px;letter-spacing:-.03em}
+header strong::before{content:"";display:inline-block;margin-right:12px;width:10px;height:15px;transform:skewY(-28deg);border-left:7px solid var(--accent);border-right:7px solid #e3814a}
+a{color:var(--accent);text-underline-offset:4px;font-weight:600}
+main{padding-block:24px 40px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,3.3vw,43px);letter-spacing:-.035em;line-height:1.17;margin-bottom:9px}
+h2{font-size:22px;letter-spacing:-.03em;line-height:1.3}h3{font-size:16px}
+p,.sub{color:var(--ink2)}.sub,.small,footer{font-size:14px}.lead{max-width:890px;line-height:1.65}
+button,select{font:inherit;color:inherit;cursor:pointer}
+button{background:white;border:none}
+select{color:var(--ink);background:white;border:1px solid #9aaacb;padding:7px 8px;border-radius:7px;min-height:42px;max-width:100%}
+:focus-visible{outline:3px solid #956609;outline-offset:2px}
+.band{margin:20px 0 14px;padding:13px 18px;border:1px solid var(--line);background:white;border-radius:13px}
+.band label{font-weight:600}.band select{font-weight:500;margin-left:10px}
+.numbers{gap:10px 24px}.numbers strong{font-size:19px;letter-spacing:-.02em}
+.numbers small{font-size:14px;color:var(--ink2);margin-left:4px}
+.panels{display:grid;grid-template-columns:1.04fr 1fr;gap:14px}
+section{border:1px solid var(--line);border-radius:13px;background:white;padding:22px;min-width:0}
+section>p{margin:5px 0 12px}
+.ranks{display:grid;gap:1px}.model{display:grid;grid-template-columns:26px 1fr 62px 72px;gap:5px;align-items:center;padding:10px 9px;text-align:left;border-radius:7px;line-height:1.4}
+button.model{min-height:46px;border-bottom:1px solid #e9ecf3}
+.model span:nth-child(n+3){text-align:right}
+.model span:first-child,.model span:last-child{color:var(--ink2)}
+button.model span:nth-child(2){font-weight:600;overflow-wrap:anywhere}
+button.model:hover{background:var(--bg)}
+button.model[aria-pressed=true]{background:var(--light);color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
+.model.sub{font-weight:600;background:var(--bg);color:var(--ink2);padding-block:7px}
+.ranks+.sub{margin:15px 0 0}
+.tag{display:inline-block;color:var(--accent);font:700 12px/1.5 system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase}
+#first{font-size:22px;overflow-wrap:anywhere;margin:3px 0 10px;line-height:1.3;letter-spacing:-.02em}
+#detail{background:#fff}.compare{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.compare select{flex:auto;font-weight:600}
+#flip{border-radius:8px;min-height:42px;padding:8px 12px;background:var(--light);color:var(--accent);font-size:14px;font-weight:600}
+.points{border-top:1px solid var(--line);padding-top:13px}
+.points strong{font-size:24px;color:var(--accent)}.row{gap:6px}
+.bar{height:10px;background:#e6eaf5;border-radius:5px;position:relative;margin:6px 0 8px}
+.bar span{height:100%;border-radius:5px;display:block;background:var(--accent)}
+.bar::after{position:absolute;top:-3px;bottom:-3px;left:50%;content:'';border-left:1px solid var(--ink)}
+.direct .bar span{background:#c36024}.direct strong{color:var(--orange)}
+.direct{margin-top:16px;border-top:none;padding-top:0}
+aside{margin-top:16px;background:var(--bg);border-radius:9px;padding:13px 15px}
+aside p{font-size:14px;margin-top:4px;line-height:1.55}
+.footnote{font-size:14px;color:var(--ink2);padding:16px 1px}
+.bottom{margin-top:0}table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}
+th,td{padding:8px;text-align:right;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--ink2)}th:first-child,td:first-child{text-align:left}
+footer{margin-top:20px;gap:12px}
+@media(max-width:950px){
+.panels{grid-template-columns:1fr}
+.band{gap:10px}.band label{display:flex;flex-wrap:wrap;align-items:center;gap:7px}.band select{margin-left:0}
+}
+@media(max-width:600px){
+header>div{gap:4px 14px;font-size:13px}header .sub{display:none}header strong{font-size:18px}main{padding-block:18px}section,.band{padding:15px 13px}
+.model{grid-template-columns:20px 1fr 50px 52px;padding:9px 5px;gap:2px;font-size:14px}
+.model.sub{font-size:12px}.numbers{gap:5px 13px}.numbers small{display:block;margin:0;font-size:12px}.numbers strong{font-size:17px}
+th,td{font-size:13px;padding:6px 3px}table{table-layout:fixed}th:first-child{width:36%}h2{font-size:19px}
+.compare select{width:70%;font-size:14px}#flip{padding:7px 9px}
+}
+@media(max-width:365px){.model{grid-template-columns:15px 1fr 46px 48px;font-size:13px}th,td{font-size:12px}}
+</style>
+</head>
+<body>
+<header><div><strong>PairScope</strong><span class="sub">Historical preference study</span><a href="#holdout">Held-out results ↓</a></div></header>
+<main>
+<h1>Which rankings survive a change of sample?</h1>
+<p class="lead">Removing all 2,895 ties left the eight models in the same order. Restricting the data to longer conversations made the order harder to resolve. Select a sample, then compare any two models.</p>
+<noscript>Enable JavaScript to explore the results. The experiment guide below includes a static table.</noscript>
+<div class="band">
+<label>Sample<select id="group">
+<option value="overall">All votes</option><option value="decisive">Decisive votes only</option>
+<option value="single">One turn</option><option value="multi">Two or more turns</option></select></label>
+<div class="numbers">
+<div><strong id="votes"></strong><small>votes used</small></div>
+<div><strong id="questions"></strong><small>questions</small></div>
+<div><strong id="ambiguous"></strong><small>intervals include 50%</small></div>
+</div>
+</div>
+<div class="panels">
+<section>
+<h2>Rank by fitted rating</h2>
+<p class="sub">Select a model to see its results against another.</p>
+<div class="model sub"><span>#</span><span>Model</span><span>Rating</span><span>Range¹</span></div>
+<div class="ranks" id="ranks"></div>
+<p class="sub">¹ Middle 95% of ranks from 2,000 bootstrap draws grouped by opening question. Each sample has its own zero-centered rating scale. Compare models within a sample.</p>
+</section>
+<section id="detail">
+<span class="tag">Selected model</span>
+<h2 id="first"></h2>
+<div class="compare"><label for="other">vs.</label><select id="other"></select><button id="flip" type="button">Swap</button></div>
+<div aria-live="polite">
+<div class="points">
+<div class="row"><h3>Fitted share</h3><strong id="estimate"></strong></div>
+<div class="bar"><span id="eBar"></span></div>
+<p class="sub" id="interval"></p>
+</div>
+<div class="points direct">
+<div class="row"><h3>Direct share</h3><strong id="observed"></strong></div>
+<div class="bar"><span id="oBar"></span></div>
+<p class="sub" id="counts"></p>
+</div>
+<aside><h3 id="diagnosis"></h3><p id="explanation"></p></aside>
+</div>
+</section>
+</div>
+<p class="footnote">Shares refer to the selected model. A win earns one point. Each tie earns half a point unless you choose decisive votes only. A fitted share uses the entire comparison graph. A direct share uses only this pair’s votes. All bars run from 0% to 100% with a midpoint at 50%.</p>
+<section id="holdout" class="bottom">
+<h2>Can the other matchups predict this one?</h2>
+<p>We held out each of 28 model pairs in turn across the full sample, removing other votes that shared their opening questions. Here are the errors across all folds. Lower values are better.</p>
+<table><thead><tr><th>Method</th><th>Vote MSE</th><th>Pair MSE</th><th>Pair MAE</th></tr></thead><tbody id="errors"></tbody></table>
+<p class="sub">Vote MSE averages squared errors on individual outcomes. Pair MSE and MAE average squared and absolute errors on each pair’s direct share with equal weight per pair. MAE is in percentage points.</p>
+<p class="sub">Historical votes from the eight most frequently shown models in the Arena 55k file. The comparison reflects the questions and judging conditions in that subset. Distinct questions may still come from the same person. Pointwise bootstrap intervals leave selection and model misspecification unmeasured.</p>
+</section>
+<footer><span>Offline study · No prompts or answers included</span>
+<a href="https://github.com/CHALAI/pairscope/tree/v1.2.0/experiments/arena">Experiment guide ↗</a>
+<a href="https://huggingface.co/datasets/lmarena-ai/arena-human-preference-55k/tree/18c298340948c0e7f7727399fd459cca6ce0ca6f">Source data ↗</a>
+</footer>
+</main>
+<script id="aggregate" type="application/json"><!-- aggregate --></script>
+<script>
+'use strict';
+/* comparison */
+const data = JSON.parse(document.getElementById('aggregate').textContent);
+const el = id => document.getElementById(id);
+const write = (id,value) => { el(id).textContent = value; };
+const pct = value => value === null ? 'No evidence' : (100*value).toFixed(2)+'%';
+const n = x => x.toLocaleString('en-US');
+let a = 'gpt-4-0314', b = 'gpt-4-0613';
+function detail() {
+  const group = el('group').value;
+  const pair = comparison(data,group,a,b);
+  write('first',a);
+  el('other').replaceChildren(...data.analyses[group].models
+    .filter(m => m.model !== a).map(m => new Option(m.model,m.model,false,m.model === b)));
+  for (const btn of el('ranks').children) btn.setAttribute('aria-pressed',String(btn.dataset.model === a));
+  write('estimate',pct(pair.estimate));
+  write('observed',pct(pair.observed));
+  el('eBar').style.width = pct(pair.estimate);
+  el('oBar').style.width = pair.observed === null ? '0%' : pct(pair.observed);
+  write('interval','95% interval '+pct(pair.interval[0])+' to '+pct(pair.interval[1])+' across bootstrap fits.');
+  write('counts',n(pair.wins)+' wins · '+n(pair.losses)+' losses · '+n(pair.ties)+' ties'+
+    (pair.dropped ? ' excluded' : '')+' · '+n(pair.count)+' votes used');
+  if (pair.validation) {
+    const v = pair.validation;
+    write('diagnosis','With this pair held out');
+    write('explanation','The fitted share moves to '+pct(v.fitted)+'. Pooled odds predict '+pct(v.pooled)+
+      '. The refit uses '+n(v.train)+' votes after also removing '+n(v.purged)+' with overlapping opening questions.');
+  } else {
+    write('diagnosis',pair.interval[0] <= .5 && pair.interval[1] >= .5 ?
+      'The interval includes an even split' : 'The interval excludes an even split');
+    write('explanation','These are separate intervals for each pair. Turn count can depend on the answers. Switch to All votes for the held-out prediction.');
+  }
+}
+function change(first,second) {
+  a = first;
+  b = second;
+  detail();
+}
+function sample() {
+  const analysis = data.analyses[el('group').value];
+  write('votes',n(analysis.summary.used));
+  write('questions',n(analysis.summary.prompts));
+  const count = analysis.pairs.filter(p => p.interval[0] <= .5 && p.interval[1] >= .5).length;
+  write('ambiguous',count+' / '+analysis.pairs.length);
+  el('ranks').replaceChildren(...analysis.models.map(m => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'model';
+    btn.dataset.model = m.model;
+    const [lo,hi] = m.rankInterval;
+    for (const text of [m.rank,m.model,m.score.toFixed(1),lo === hi ? lo : lo+'–'+hi]) {
+      const span = document.createElement('span');
+      span.textContent = text;
+      btn.append(span);
+    }
+    btn.addEventListener('click',() => change(m.model,m.model === b ? a : b));
+    return btn;
+  }));
+  detail();
+}
+for (const [key,label] of [['flat','Even split'],['pooled','Pooled odds'],['fitted','Bradley–Terry']]) {
+  const v = data.validation.metrics[key];
+  const tr = document.createElement('tr');
+  for (const text of [label,v.voteMSE.toFixed(5),v.pairMSE.toFixed(5),(100*v.pairMAE).toFixed(2)+' pp']) {
+    const td = document.createElement('td');
+    td.textContent = text;
+    tr.append(td);
+  }
+  el('errors').append(tr);
+}
+el('group').addEventListener('change', sample);
+el('other').addEventListener('change', () => change(a,el('other').value));
+el('flip').addEventListener('click', () => change(b,a));
+sample();
+</script>
+</body>
+</html>
