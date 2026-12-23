@@ -6,6 +6,7 @@
   const labels = { left: 'A', right: 'B', tie: 'Tie', skip: 'Skip' };
   const randomSeed = () => crypto.getRandomValues(new Uint32Array(1))[0];
   const demo = () => PairScope.start(demoPairs, randomSeed(), 'Everyday reasoning');
+  const quantity = (n, noun) => n + ' ' + noun + (n === 1 ? '' : 's');
   const pad = n => String(n).padStart(2, '0');
   const buttons = document.querySelectorAll('[data-choice]');
   let session = demo();
@@ -129,7 +130,7 @@
     const body = $('resultBody');
     const headline = revealed ? 'Model preferences' : 'Preferences by position';
     body.replaceChildren(element('h2', headline),
-      element('p', `${stats.judged} judgments · ${stats.skip} skipped · ${stats.open} unanswered`));
+      element('p', `${quantity(stats.judged, 'judgment')} · ${stats.skip} skipped · ${stats.open} unanswered`));
     chart(revealed ? pairs[0].model_a : 'Response A', revealed ? stats.a : stats.left, stats.judged);
     chart('Tie', stats.tie, stats.judged, 'tie');
     chart(revealed ? pairs[0].model_b : 'Response B', revealed ? stats.b : stats.right, stats.judged, 'other');
@@ -137,7 +138,7 @@
     if (!revealed) {
       body.append(element('p', 'A and B are randomized for each prompt. Reveal model names to see the breakdown by model.'));
     } else {
-      body.append(element('p', `Position check · A preferred ${stats.left} times, B preferred ${stats.right} times. ${stats.afterReveal} reviews recorded after reveal.`));
+      body.append(element('p', `Position check · A preferred ${quantity(stats.left, 'time')}, B preferred ${quantity(stats.right, 'time')}. ${quantity(stats.afterReveal, 'review')} recorded after reveal.`));
     }
     $('resume').textContent = stats.open ? 'Continue review' : 'Review pairs';
     $('reveal').hidden = revealed;
@@ -154,7 +155,7 @@
       session.pairs.every((row, i) => row.id === demoPairs[i].id && row.prompt === demoPairs[i].prompt)
       ? 'Demo set' : 'Custom set';
     const n = session.pairs.length;
-    $('setType').textContent = showResults ? session.title : `${setType}  /  ${n} ${n === 1 ? 'pair' : 'pairs'}`;
+    $('setType').textContent = showResults ? session.title : `${setType}  /  ${quantity(n, 'pair')}`;
     $('title').textContent = showResults ? 'Results' : session.title;
     $('mode').querySelector('span').textContent = session.revealed ? 'Models revealed' : 'Models hidden';
     $('mode').querySelector('svg').toggleAttribute('hidden', session.revealed);
@@ -273,7 +274,7 @@
       pending = PairScope.parse(text, randomSeed());
       const count = PairScope.summarize(pending);
       const n = pending.pairs.length;
-      $('fileStatus').textContent = `${n} ${n === 1 ? 'pair' : 'pairs'} · ${count.reviewed} reviewed${pending.revealed ? ' · Models revealed' : ''}`;
+      $('fileStatus').textContent = `${quantity(n, 'pair')} · ${count.reviewed} reviewed${pending.revealed ? ' · Models revealed' : ''}`;
       $('openFile').disabled = false;
     } catch (error) {
       $('fileStatus').textContent = error.message;
