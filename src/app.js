@@ -12,7 +12,8 @@
   let session = demo();
   let showResults = false;
   let timer;
-  let inPanel = false;
+  let workspace = 'solo';
+  const arena = arenaView({ $, element, download, confirmAction, activeSession: () => session });
   const panel = panelView({ $, element, download, confirmAction, activeSession: () => session });
 
   function notify(text) {
@@ -166,25 +167,27 @@
     else renderPair();
   }
 
-  function showPanel(active) {
-    inPanel = active;
-    $('panel').hidden = !active;
-    $('solo').hidden = $('import').hidden = $('shortcuts').hidden = active;
-    $('panelOpen').hidden = !active;
-    $('panelClear').hidden = !active || $('panelOutput').hidden;
-    if (active) {
-      $('compareTab').removeAttribute('aria-current');
-      $('resultsTab').removeAttribute('aria-current');
-      $('panelTab').setAttribute('aria-current', 'page');
-      $('panelTitle').focus({ preventScroll: true });
+  function showWorkspace(next) {
+    workspace = next;
+    const multi = next !== 'solo';
+    $('panel').hidden = $('panelOpen').hidden = next !== 'panel';
+    $('panelClear').hidden = next !== 'panel' || $('panelOutput').hidden;
+    $('arena').hidden = $('arenaOpen').hidden = next !== 'arena';
+    $('solo').hidden = $('import').hidden = $('shortcuts').hidden = multi;
+    for (const id of ['compareTab', 'resultsTab', 'panelTab', 'arenaTab']) $(id).removeAttribute('aria-current');
+    if (multi) {
+      $(next + 'Tab').setAttribute('aria-current', 'page');
+      $(next + 'Title').focus({ preventScroll: true });
+      if (next === 'arena') arena.enter();
       window.scrollTo(0, 0);
-    } else $('panelTab').removeAttribute('aria-current');
+    }
   }
-  $('panelTab').onclick = () => showPanel(true);
+  $('panelTab').onclick = () => showWorkspace('panel');
+  $('arenaTab').onclick = () => showWorkspace('arena');
 
   function navigate(index, results = false) {
     if (index < 0 || index >= session.pairs.length) return;
-    if (inPanel) showPanel(false);
+    if (workspace !== 'solo') showWorkspace('solo');
     session.index = index;
     showResults = results;
     persist();
@@ -228,6 +231,7 @@
     'Reset reviews', () => {
       session = PairScope.start(session.pairs, randomSeed(), session.title);
       panel.guard();
+      arena.guard();
       navigate(0);
     });
 
@@ -304,6 +308,7 @@
     $('importBox').close();
     session = data;
     panel.guard();
+    arena.guard();
     navigate(data.index);
   }
   $('openFile').onclick = () => replace(pending);
@@ -332,7 +337,7 @@
     button.onclick = () => button.closest('dialog').close();
   }
   document.addEventListener('keydown', event => {
-    if (inPanel || event.ctrlKey || event.altKey || event.metaKey || event.repeat || event.isComposing ||
+    if (workspace !== 'solo' || event.ctrlKey || event.altKey || event.metaKey || event.repeat || event.isComposing ||
       document.querySelector('dialog[open]') || event.target.matches('textarea,input,select,[contenteditable]')) return;
     const key = event.key.toLowerCase();
     if (key.length === 1 && !$('enableKeys').checked) return;

@@ -318,3 +318,147 @@ button.panelRow:last-child { border-radius: 0 0 13px 13px }
   #inspect article:first-child { border-radius: 13px 13px 0 0 }
   #inspect article:last-child { border-radius: 0 0 13px 13px }
 }
+
+/* Offline model comparison workspace */
+#arena { --green: #066951; --ink2: #1d3058; --grey: #535867; overflow-wrap: anywhere; font-variant-numeric: tabular-nums }
+#arenaTitle:focus { outline: none }
+#arenaOpen { color: white; background: var(--ink); border-color: var(--ink) }
+#arenaOpen:hover { background: #393e4d }
+#arenaTools {
+  display: grid; grid-template-columns: minmax(160px, 1fr) minmax(220px, .9fr) 1fr .68fr;
+  padding: 18px 22px; gap: 16px; border-radius: 12px; background: #eceeea;
+}
+#arenaTools label { min-width: 0; color: var(--grey); font-size: 13px; font-weight: 550; display: grid; gap: 5px }
+#arenaTools select, #arenaTools input, .rankChooser select {
+  width: 100%; min-width: 0; color: var(--ink); padding-inline: 11px;
+  text-overflow: ellipsis; font: 500 14px Inter, "Segoe UI", Arial, sans-serif;
+}
+#arenaTools input { background: white; border: 1px solid #d3d4da; border-radius: 8px; height: 40px; cursor: text }
+#arenaTools input:invalid { border-color: #a32130 }
+#arenaTools select:disabled { opacity: .76; cursor: default }
+.rankState { display: flex; align-items: center; gap: 12px; margin: 16px 0; min-height: 23px; font-size: 14px; color: var(--grey) }
+#arenaStatus { flex: 1; white-space: pre-line }
+#arenaCancel, #arenaRun { min-height: 32px; padding: 4px 9px }
+#arenaWarnings:not(:empty) {
+  padding: 12px 16px; margin-bottom: 16px; color: #75460e; background: #fff4dd; border-radius: 10px; font-size: 14px;
+}
+.rankGrid { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(355px, 1fr); gap: 18px; align-items: start }
+.rankBoard, .rankDuel { border-radius: 14px; padding: 22px 23px; min-width: 0 }
+.rankBoard { border: 1px solid var(--edge); background: white }
+.rankDuel { color: white; background: var(--ink2); position: sticky; top: 15px }
+.rankLead { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px }
+.rankLead h2 { font-size: 29px; line-height: 1.1; letter-spacing: -.03em }
+.rankTag { background: var(--mist); color: var(--deep); font-weight: 550; font-size: 12px; padding: 4px 8px; border-radius: 5px }
+#arenaExplanation, #arenaFoot, #arenaDuel p { font-size: 13px; color: var(--grey); line-height: 1.5 }
+#arenaFoot { margin-top: 10px }
+#arenaRows section { margin-top: 16px }
+#arenaRows h3 { margin: 14px 0 2px; font-size: 14px }
+.rankRow {
+  display: grid; width: 100%; grid-template-columns: 22px minmax(85px, .78fr) minmax(105px, 1.28fr) 108px;
+  align-items: center; gap: 13px; text-align: left; font-size: 15px; line-height: 1.3; padding: 0 12px;
+}
+button.rankRow {
+  background: transparent; padding-block: 10px; border: none; border-top: 1px solid #e6e8ec;
+  border-radius: 0; cursor: pointer; position: relative; min-height: 62px;
+}
+button.rankRow:hover { background: #f4f6fc }
+button.rankRow[aria-pressed=true] { background: #edf1ff; box-shadow: inset 3px 0 var(--blue) }
+button.rankRow[aria-pressed=true] .rankName { color: var(--deep) }
+button.rankRow.matchPeer { background: #eaf8f4; box-shadow: inset 3px 0 var(--green) }
+button.rankRow.matchPeer .rankName { color: var(--green) }
+button.rankRow:disabled { opacity: 1 }
+.rankNo { font: 13px var(--mono); color: var(--grey) }
+.rankName, .rankScore { min-width: 0; font-weight: 650; overflow-wrap: anywhere }
+.rankName small, .rankScore small { display: block; margin-top: 4px; color: var(--grey); font: 12px/1.2 Inter, "Segoe UI", Arial, sans-serif }
+.rankScore { text-align: right; font-size: 17px }
+.rankHeader { font-size: 12px; color: var(--grey); margin-bottom: 8px }
+.rankHeader > span:last-child { text-align: right }
+.rankAxis { display: flex; justify-content: space-between; font-variant-numeric: tabular-nums }
+.rankScale { display: block; height: 20px; position: relative; color: #636b7d }
+.rankScale::before, .rankScale::after { position: absolute; content: ""; background: #d7dbe4 }
+.rankScale::before { width: 100%; top: 50%; height: 1px }
+.rankScale::after { left: 50%; width: 1px; height: 100%; background: #9aa0af }
+.rankScale i, .rankScale b { position: absolute; z-index: 1; top: 50%; border-radius: 5px; background: currentColor; transform: translateY(-50%) }
+.rankScale i { height: 5px; min-width: 1px; opacity: .63 }
+.rankScale b { width: 12px; height: 12px; transform: translate(-50%, -50%); border: 1.6px solid white; border-radius: 50% }
+.rankRow[aria-pressed=true] .rankScale { color: var(--blue) }
+.rankRow.matchPeer .rankScale { color: var(--green) }
+.rankDuel button.quiet { color: #d7e5ff; min-height: 32px }
+.rankDuel button.quiet:hover { color: white }
+.rankChooser { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 10px; align-items: center; font-size: 13px; margin: 18px 0 }
+.rankChooser select { background: #f8faff; font-weight: 600; border-color: transparent }
+#arenaDuel p { color: #dde6fe; margin: 8px 0 }
+#arenaDuel p:last-child { margin-bottom: 0 }
+#arenaDuel h3 { font-size: 14px; font-weight: 600; margin: 18px 0 4px }
+.rankEstimate { font: 500 44px/1.12 var(--serif); letter-spacing: -.04em; color: white }
+.rankEstimate small { display: block; margin-top: 8px; font: 14px/1.4 Inter, "Segoe UI", Arial, sans-serif; letter-spacing: normal; color: #cbd8ff }
+.rankOdds { margin: 21px 5px 23px; height: 5px; background: #51648a; border-radius: 8px; position: relative }
+.rankOdds::before { content: ""; position: absolute; left: 50%; width: 2px; top: -5px; height: 15px; background: #c6d5f4 }
+.rankOdds i, .rankOdds b { position: absolute; border-radius: 7px; background: #85edca; height: 5px }
+.rankOdds b { width: 13px; height: 13px; border: 2px solid #152b58; background: white; top: -4px; transform: translateX(-50%) }
+.rankObserved { border-top: 1px solid #475b81; margin-top: 18px }
+.rankSegments { margin: 14px 0 10px; border-radius: 5px; display: flex; height: 11px; overflow: hidden }
+.rankLegend { display: flex; align-items: center; font-size: 14px; gap: 9px; padding: 3px 0 }
+.rankLegend i { width: 9px; height: 9px; border-radius: 2px; flex-shrink: 0 }
+.rankLegend span { margin-right: auto }
+.rankLegend small { color: #d0def9; min-width: 55px; text-align: right }
+.rankWinA { background: #9baeff }
+.rankWinB { background: #67d8b9 }
+.rankTie { background: #f9d28b }
+.rankBad { background: #8793a9 }
+.rankNotes { border-top: 1px solid var(--edge); margin: 16px 0 0; padding: 15px 0 0 }
+.rankNotes p { max-width: 90ch; margin: 10px 0 }
+.rankBottom { display: flex; flex-wrap: wrap; gap: 5px 22px; margin-top: 18px; border-top: 1px solid var(--edge); padding-top: 10px }
+.rankBottom button { font-size: 13px }
+#arenaClear { margin-left: auto }
+#arenaSupport { display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
+#arenaSupport div { background: white; padding: 12px 15px; border-radius: 9px; font-size: 14px }
+#arenaSupport strong { color: var(--ink); display: block; margin-bottom: 3px }
+#arenaImport { overflow-wrap: anywhere }
+#arenaImport pre { white-space: pre-wrap }
+@media (max-width: 1140px) {
+  .bar { gap: 16px }
+  nav { gap: 17px; margin-left: 8px }
+  #shortcuts span { display: none }
+  .rankRow { gap: 8px; padding-inline: 7px; grid-template-columns: 19px minmax(84px, .9fr) minmax(90px, 1fr) 103px }
+  .rankBoard, .rankDuel { padding: 19px 18px }
+}
+@media (max-width: 990px) {
+  nav button svg { display: none }
+  nav { margin-left: 0; gap: 10px }
+  .rankGrid { grid-template-columns: minmax(0,1fr) }
+  .rankDuel { position: static }
+  #arenaTools { grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 12px }
+  .rankRow { grid-template-columns: 18px minmax(80px, .75fr) minmax(90px, 1.25fr) 105px }
+}
+@media (max-width: 780px) {
+  .bar { gap: 3px 13px }
+  nav { gap: 0; margin: 0 }
+  #arenaOpen { font-size: 13px; padding: 0 9px }
+  #arenaExport { width: max-content; max-width: 100% }
+}
+@media (max-width: 535px) {
+  #arena .mast { flex-direction: row; flex-wrap: wrap; align-items: flex-start }
+  #arenaTitle { font-size: 31px }
+  #arenaTools { font-size: 13px; padding: 12px; gap: 10px }
+  #arenaTools label, #arenaTools select, #arenaTools input { font-size: 13px; padding-inline: 3px }
+  .rankBoard, .rankDuel { padding: 16px 12px }
+  .rankLead h2 { font-size: 24px }
+  .rankTag { font-size: 11px }
+  .rankRow { grid-template-columns: 14px minmax(68px,1fr) minmax(58px,1fr) 82px; font-size: 13px; gap: 5px; padding-inline: 2px }
+  .rankRow[aria-pressed=true], .rankRow.matchPeer { padding-left: 6px }
+  .rankName small, .rankScore small { font-size: 11px }
+  .rankScore { font-size: 14px }
+  .rankHeader { font-size: 10px }
+  #arenaSupport { grid-template-columns: 1fr }
+  #arenaClear { margin: 0 }
+  #arenaOpen svg { display: none }
+  #arena .rankBottom { gap: 2px 12px }
+}
+@media (max-width: 370px) {
+  .rankRow { grid-template-columns: 12px minmax(55px,1fr) minmax(48px,1fr) 75px; gap: 4px }
+  .rankAxis span:nth-child(2) { display: none }
+  nav button { font-size: 13px; padding-inline: 1px }
+  .brand { font-size: 18px }
+  #arenaOpen { font-size: 12px }
+}

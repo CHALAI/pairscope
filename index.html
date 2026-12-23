@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'; worker-src blob:">
   <title>PairScope · Blind comparison</title>
   <link rel="icon" href="src/mark.svg">
   <link rel="stylesheet" href="src/app.css">
@@ -12,6 +12,10 @@
   <script defer src="src/panel.js"></script>
   <script defer src="src/panel-demo.js"></script>
   <script defer src="src/panel-view.js"></script>
+  <script defer src="src/arena.js"></script>
+  <script defer src="src/conversations.js"></script>
+  <script defer src="src/arena-demo.js"></script>
+  <script defer src="src/arena-view.js"></script>
   <script defer src="src/app.js"></script>
 </head>
 <body>
@@ -20,6 +24,7 @@
     <symbol id="keys" viewBox="0 0 24 24"><rect x="1.5" y="5" width="21" height="14" rx="2"/><path d="M5 9h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1M5 12h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1M8 15h8"/></symbol>
     <symbol id="grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z"/></symbol>
     <symbol id="charts" viewBox="0 0 24 24"><path d="M5 20V10m7 10V4m7 16v-6" stroke-width="3"/></symbol>
+    <symbol id="rank" viewBox="0 0 24 24"><path d="M4 5h16M4 12h11M4 19h6" stroke-width="3"/></symbol>
     <symbol id="cols" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/></symbol>
     <symbol id="back" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol>
     <symbol id="forward" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></symbol>
@@ -35,7 +40,9 @@
         <button id="compareTab" aria-current="page"><svg><use href="#cols"/></svg>Compare</button>
         <button id="resultsTab"><svg><use href="#charts"/></svg>Results</button>
         <button id="panelTab"><svg><use href="#grid"/></svg>Panel</button>
+        <button id="arenaTab"><svg><use href="#rank"/></svg>Rankings</button>
       </nav>
+      <button id="arenaOpen" hidden><svg><use href="#upload"/></svg>Load judgments</button>
       <button id="panelClear" class="quiet" hidden>Clear panel</button>
       <button id="panelOpen" hidden><svg><use href="#upload"/></svg>Load sessions</button>
       <button id="shortcuts" class="quiet" aria-label="Keyboard shortcuts"><svg><use href="#keys"/></svg><span>Shortcuts</span></button>
@@ -177,7 +184,92 @@
       </div>
       <input type="file" id="sessions" accept=".json,application/json" multiple hidden>
     </section>
+    <section id="arena" aria-label="Model rankings" hidden>
+      <div class="mast">
+        <div>
+          <div class="eyebrow" id="arenaSource">Multi-model analysis</div>
+          <h1 id="arenaTitle" tabindex="-1">Model rankings</h1>
+        </div>
+        <button id="arenaExport" hidden>Export analysis</button>
+      </div>
+      <div id="arenaTools">
+        <label>Group<select id="arenaGroup"></select></label>
+        <label>Tie policy<select id="arenaTies">
+          <option value="half">Split ties and both bad</option>
+          <option value="drop_bad">Skip both bad</option>
+          <option value="decisive">Wins only</option>
+        </select></label>
+        <label>Prompt resamples<select id="arenaSamples">
+          <option value="0">Off</option>
+          <option value="200">200</option>
+          <option value="500" selected>500</option>
+          <option value="2000">2,000</option>
+        </select></label>
+        <label>Seed<input type="number" id="arenaSeed" value="73129" min="1" max="2147483646" required autocomplete="off"></label>
+      </div>
+      <div class="rankState">
+        <span id="arenaStatus" role="status"></span>
+        <button id="arenaCancel" hidden>Cancel fit</button>
+        <button id="arenaRun" hidden>Run analysis</button>
+      </div>
+      <div id="arenaOutput" hidden>
+        <div id="arenaWarnings"></div>
+        <div class="rankGrid">
+          <div class="rankBoard">
+            <div class="rankLead">
+              <h2>Relative scores</h2>
+              <span class="rankTag">Bradley–Terry</span>
+            </div>
+            <p id="arenaExplanation"></p>
+            <div id="arenaRows"></div>
+            <p id="arenaFoot"></p>
+          </div>
+          <div class="rankDuel" id="arenaDuel">
+            <div class="rankLead"><h2>Head to head</h2><button class="quiet" id="arenaSwap" aria-label="Swap selected models">⇄ Swap</button></div>
+            <div class="rankChooser">
+              <select id="arenaFirst" aria-label="First model"></select>
+              <span>vs</span>
+              <select id="arenaSecond" aria-label="Second model"></select>
+            </div>
+            <div id="arenaDetail" aria-live="polite"></div>
+          </div>
+        </div>
+        <details class="rankNotes">
+          <summary>Position checks and model coverage</summary>
+          <p id="arenaPosition"></p>
+          <div id="arenaSupport"></div>
+        </details>
+        <details class="rankNotes">
+          <summary>How to read the estimates</summary>
+          <p>Each row contributes one judgment. The model fits the relative strength of each competitor against all the others it is connected to. A penalty shrinks extreme estimates toward the group center. Scores use Elo units centered at zero within each connected set. Changing filters can move the center.</p>
+          <p>Each retained draw contributes half a win to each model. <b>Skip both bad</b> still splits ordinary ties. <b>Wins only</b> drops both kinds of draw. A model’s fitted share includes the applicable tie credit. Indirect estimates depend on which other opponents connected the two models.</p>
+          <p>Resampling puts all judgments with the same prompt ID in the same draw. The intervals show the middle 95% of eligible resampled fits. The procedure assumes prompts are independent. Overlapping intervals do not settle a comparison. Check the paired estimate and direct evidence for the matchup you care about.</p>
+          <p>Reviewers, task mix, repeated votes and selective pairing can affect the results. The intervals do not correct for choosing the best-looking model or group after inspecting the data.</p>
+        </details>
+      </div>
+      <div class="rankBottom">
+        <button class="quiet" id="arenaDemo">Restore example</button>
+        <button class="quiet" id="arenaSample">Download sample JSONL</button>
+        <button class="quiet" id="arenaClear">Clear data</button>
+      </div>
+    </section>
   </main>
+  <dialog id="arenaImport" aria-labelledby="arenaImportTitle">
+    <button class="close" aria-label="Close">×</button>
+    <h2 id="arenaImportTitle">Load judgments</h2>
+    <p>Open one JSONL file of pairwise judgments or select 2–100 downloaded PairScope session files together (32 MiB combined). Work stays on this device. Rankings show model names, so finish any overlapping blind reviews first.</p>
+    <label class="file">Choose files<input type="file" id="arenaFile" accept=".jsonl,.json,application/json,application/x-ndjson" multiple></label>
+    <p id="arenaMessage" role="status"></p>
+    <details>
+      <summary>JSONL format and limits</summary>
+      <p>Use unique judgment IDs and stable prompt IDs. Reuse a prompt ID for votes on the same question. Keep text and notes out of this file. Only <code>group</code> is optional.</p>
+      <pre>{"id":"j1","prompt":"p01",
+ "left":"Cedar","right":"Elm",
+ "winner":"left","group":"Code"}</pre>
+      <p>Winners are <code>left</code>, <code>right</code>, <code>tie</code> or <code>both_bad</code>. Use one object per line. Maximum 64 MiB, 200,000 judgments and 50 models.</p>
+    </details>
+    <div class="actions"><button class="cancel">Cancel</button><button id="arenaLoad" class="primary" disabled>Open rankings</button></div>
+  </dialog>
   <dialog id="panelImport" aria-labelledby="panelImportTitle">
     <button class="close" aria-label="Close">×</button>
     <h2 id="panelImportTitle">Load sessions</h2>

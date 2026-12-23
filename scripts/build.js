@@ -5,7 +5,7 @@ const { createHash } = require('node:crypto');
 const { mkdirSync, readFileSync, writeFileSync } = require('node:fs');
 const path = require('node:path');
 
-const version = '1.1.0';
+const version = '1.2.0';
 const root = path.resolve(__dirname, '..');
 const source = file => readFileSync(path.join(root, file), 'utf8').replace(/\r\n?/g, '\n');
 const dataURI = (file, mime) => `data:${mime};base64,${Buffer.from(source(file)).toString('base64')}`;
@@ -27,7 +27,7 @@ function build() {
       return '';
     });
 
-  if (scripts.length !== 6 || scripts.some(text => /<\/script/i.test(text)) ||
+  if (scripts.length !== 10 || scripts.some(text => /<\/script/i.test(text)) ||
       /<\/style/i.test(styles) || license.includes('-->')) {
     throw new Error('Check source markup before embedding scripts, styles and attribution.');
   }
@@ -42,6 +42,7 @@ function build() {
     "base-uri 'none'",
     "form-action 'none'",
     "connect-src 'none'",
+    "worker-src blob:",
   ].join('; ');
   html = html
     .replace(/(http-equiv="Content-Security-Policy" content=")[^"]+"/, (_, prefix) => prefix + policy + '"')
