@@ -7,3 +7,9 @@ The page reads selected files in the browser. It has no analytics, remote depend
 Storage access and quota depend on the browser, especially in private browsing or when opening a file directly. If a save fails, a previous copy may remain. Download a session before leaving and clear site data if needed. Browser storage is accessible to scripts on the same origin and other users of the profile. For sensitive data, use an isolated browser profile and a trusted local copy.
 
 Blinding hides names in the interface. Someone reading the input, a session snapshot, browser storage or developer tools can recover identities. A judgment export includes model names and notes. Protect downloaded files separately. Resetting reviews or clearing browser data does not delete downloads.
+
+## Multi-reviewer files
+
+A panel opens two or more session snapshots. Each includes model identities and may include private answers, reviewer comments and sensitive identifiers. Collect them only after reviewers have agreed to share their work. Use **Clear panel** or close the tab when finished. The save-in-browser control applies to the individual comparison only. Panel files are kept in memory, separate from the individual review.
+
+The panel JSON export includes model names, prompt IDs and per-reviewer decisions. Filenames, individual session seeds, notes, prompt text and answer bodies are omitted. R1, R2 and subsequent labels reflect the chosen file order. A pattern of decisions or identifying prompt IDs may still reveal a person. Treat even this smaller report as sensitive when necessary.
