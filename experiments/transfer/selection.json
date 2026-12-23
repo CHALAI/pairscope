@@ -1,0 +1,27 @@
+{
+  "source": "https://huggingface.co/datasets/lmarena-ai/arena-human-preference-100k",
+  "revision": "72e85b3ddc9c81bf7b659d6b03d4126dfd8fb34a",
+  "sha256": "d4c95e481b42920a19ff10eeaf1d81310b7feefb69433dffdb3af39c2c9291df",
+  "unicode": "14.0.0",
+  "cutoff": "2024-08-01T00:00:00Z",
+  "counts": {
+    "train_source": 73477,
+    "test_source": 32657,
+    "test_selected": 1530,
+    "train_selected": 11124,
+    "train_written": 11124,
+    "test_written": 1530
+  },
+  "train_appearances": {
+    "claude-3-5-sonnet-20240620": 12135,
+    "gpt-4o-2024-05-13": 7931,
+    "gemini-1.5-pro-api-0514": 7682,
+    "gemma-2-27b-it": 6595,
+    "gemma-2-9b-it": 6500,
+    "llama-3-70b-instruct": 6481,
+    "claude-3-opus-20240229": 4839,
+    "gemini-1.5-flash-api-0514": 4809
+  },
+  "next_train_count": 3938,
+  "clusters": 11889
+}
