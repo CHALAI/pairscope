@@ -1,8 +1,38 @@
 # PairScope
 
-Run a blind comparison of two language models, then see **where your reviewers disagree**. PairScope shuffles the two answers for every prompt and reconciles independently shuffled sessions by model identity. Everything runs on your device.
+**Compare model answers blind, resolve disagreements and check whether the ranking predicts new votes.** PairScope runs offline in one HTML file. No account, server or model API is needed.
 
-**[Download the offline app](https://github.com/CHALAI/pairscope/releases/latest/download/pairscope-1.1.0.html)** · [Sample prompts](examples/sample.jsonl) · [Three sample sessions](examples/panel) · [Analysis guide](docs/panel.md)
+**[Download PairScope 1.2.0](https://github.com/CHALAI/pairscope/releases/download/v1.2.0/pairscope-1.2.0.html)** · [Rankings guide](docs/ranking-guide.md) · [Team reviews](docs/panel.md) · [Held-out validation](docs/validation.md)
+
+![Six fictional models and a selected head-to-head comparison](docs/ranking.png)
+
+## What changes when you filter by task?
+
+Open **Rankings** in the downloaded app. The fictional example gives Aster an estimated 57.5% share against Orchid, with a 95% interval of about 49.0–65.8%. Switch the group to **Code** and Aster’s estimate falls to 29.1%. For **Writing** it rises to 67.4%. The mix of tasks matters.
+
+- **Compare** shuffles answers for a blind review. Start with [eight prompts](examples/sample.jsonl).
+- **Panel** aligns [independently shuffled sessions](examples/panel/) and shows where the reviewers disagree.
+- **Rankings** accepts [a JSONL file](examples/ranking.jsonl) or 2–100 sessions. Fit up to 50 models, inspect each matchup, change the tie policy and export the estimates. Disconnected sets of opponents get separate rankings.
+
+## Check predictions with your own data
+
+Run these commands in a source checkout with Node.js 22 or newer. The first fits the example judgments. The second reserves whole prompts, fits on the remaining votes and compares predictions against three baselines. Open `validation.html` locally.
+
+```sh
+node scripts/rank.js examples/ranking.jsonl --seed 73129 --resamples 2000 > ranking.json
+node scripts/validate.js examples/ranking.jsonl --fraction 0.2 --html > validation.html
+```
+
+[Convert session files](docs/conversations.md) · [Input format and estimation](docs/ranking.md) · [Test on later votes](docs/validation.md) · [Data handling](docs/privacy.md)
+
+## Two tests on historical Arena votes
+
+| Question | Result | Explore offline |
+| --- | --- | --- |
+| [Can we infer a missing matchup?](experiments/arena/) | With each pair held out in turn, mean absolute share error was 4.51 percentage points for the ranking and 5.50 for pooled odds. | [Compare 28 pairs](https://github.com/CHALAI/pairscope/releases/download/v1.2.0/arena-study.html) |
+| [Can we predict next month’s votes?](experiments/transfer/) | On 1,479 August ballots, the ranking beat an even split. Its advantage over two empirical baselines remained uncertain. | [Inspect the forecast](https://github.com/CHALAI/pairscope/releases/download/v1.2.0/august-validation.html) |
+
+These use different historical model sets, holdout designs and metrics. Each study includes data preparation, aggregate results, limitations and reproduction commands.
 
 ![Comparing the votes of three fictional reviewers in the PairScope panel](docs/panel.png)
 
@@ -108,7 +138,7 @@ The page uses classic scripts so it can open from disk. [src/session.js](src/ses
 Run the tests from the project root with Node.js 22 or newer.
 
 ```sh
-node --test tests/*.test.js experiments/*.test.js
+node --test tests/*.test.js experiments/*.test.js experiments/arena/*.test.js experiments/transfer/*.test.js
 ```
 
 For a manual smoke test, import [the two-pair sample](examples/tiny.json). Vote for A once, download a session and reload the page. Import the downloaded session, verify the first answer stayed on the same side, then tie the second pair. The results should show 50% for A and 50% for ties. Reveal and check that the first exported winner equals the first row’s `left_model`.
@@ -121,7 +151,7 @@ Run the following command from the project root with Node.js 22 or newer.
 node scripts/build.js
 ```
 
-Open `dist/pairscope-1.1.0.html` directly in a browser. This one file includes all scripts, styles, SVG artwork, demo data, the downloadable sample and the MIT license. Its content security policy allows the exact embedded script and style hashes. Rebuild after editing the source. To choose an output path, supply it as the first argument to the script.
+Open `dist/pairscope-1.2.0.html` directly in a browser. This one file includes all scripts, styles, SVG artwork, demo data, the downloadable sample and the MIT license. Its content security policy allows the exact embedded script and style hashes. Rebuild after editing the source. To choose an output path, supply it as the first argument to the script.
 
 ## License
 
