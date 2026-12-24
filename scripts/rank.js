@@ -17,9 +17,11 @@ const usage = [
   'The report includes model names and the selected group. Record your input version privately.',
 ].join('\n');
 
-function load(argv) {
+function readInput(argv, allowHtml = false) {
   let path = null;
   const flags = new Map();
+  const allowed = new Set(['--resamples', '--seed', '--ties', '--group', '--ungrouped']);
+  if (allowHtml) allowed.add('--html');
   for (let i = 0; i < argv.length; i++) {
     const key = argv[i];
     if (!key.startsWith('-')) {
@@ -27,10 +29,9 @@ function load(argv) {
       path = key;
       continue;
     }
-    if (!['--resamples', '--seed', '--ties', '--group', '--ungrouped'].includes(key))
-      throw new Error('Unknown flag. See --help.');
+    if (!allowed.has(key)) throw new Error('Unknown flag. See --help.');
     if (flags.has(key)) throw new Error('Supply ' + key + ' only once.');
-    if (key === '--ungrouped') {
+    if (key === '--ungrouped' || key === '--html') {
       flags.set(key, true);
       continue;
     }
@@ -57,7 +58,13 @@ function load(argv) {
     flags.delete('--group');
     flags.delete('--ungrouped');
   }
+  const html = flags.delete('--html');
   const options = Object.fromEntries([...flags].map(([key, value]) => [key.slice(2), value]));
+  return { rows, options, source, html };
+}
+
+function load(argv) {
+  const { rows, options, source } = readInput(argv);
   return { ...arena.analyze(rows, options), source };
 }
 
@@ -73,4 +80,4 @@ if (require.main === module) {
     }
   }
 }
-module.exports = { load };
+module.exports = { load, readInput };

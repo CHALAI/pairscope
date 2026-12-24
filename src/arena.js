@@ -347,8 +347,12 @@ const PairArena = (function arenaEngine() {
     return { format: 'pairscope-rank/v1', settings, summary, models, pairs, components: groups, excludedPairs, warnings };
   }
 
+  function engineSource() {
+    return '(' + arenaEngine.toString() + ')()';
+  }
+
   function workerSource() {
-    return 'const engine = (' + arenaEngine.toString() + ')();\n' +
+    return 'const engine = ' + engineSource() + ';\n' +
       'self.onmessage = ({data}) => {\n' +
       '  try { self.postMessage(Object.hasOwn(data,"text") ? {rows: engine.parse(data.text)} :\n' +
       '    {result: engine.analyze(data.rows, data.options)}); }\n' +
@@ -356,7 +360,9 @@ const PairArena = (function arenaEngine() {
       '};';
   }
 
-  return { MAX_BYTES, MAX_ROWS, MAX_MODELS, parse, validate, analyze, workerSource };
+  // The order diagnostic uses the same solver, score scale and interval rule.
+  const estimation = { options, fit, rank, solve, interval, sigmoid, SCALE };
+  return { MAX_BYTES, MAX_ROWS, MAX_MODELS, parse, validate, analyze, workerSource, engineSource, estimation };
 })();
 
 if (typeof module !== 'undefined') module.exports = PairArena;
