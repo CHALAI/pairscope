@@ -7,6 +7,7 @@
   <title>PairScope · Blind comparison</title>
   <link rel="icon" href="src/mark.svg">
   <link rel="stylesheet" href="src/app.css">
+  <link rel="stylesheet" href="src/order.css">
   <script defer src="src/session.js"></script>
   <script defer src="src/demo.js"></script>
   <script defer src="src/panel.js"></script>
@@ -15,6 +16,8 @@
   <script defer src="src/arena.js"></script>
   <script defer src="src/conversations.js"></script>
   <script defer src="src/arena-demo.js"></script>
+  <script defer src="src/order.js"></script>
+  <script defer src="src/order-view.js"></script>
   <script defer src="src/arena-view.js"></script>
   <script defer src="src/app.js"></script>
 </head>
@@ -190,7 +193,13 @@
           <div class="eyebrow" id="arenaSource">Multi-model analysis</div>
           <h1 id="arenaTitle" tabindex="-1">Model rankings</h1>
         </div>
-        <button id="arenaExport" hidden>Export analysis</button>
+        <div class="rankActions">
+          <div id="arenaModes" role="group" aria-label="Ranking analysis">
+            <button id="arenaScores" aria-pressed="true" aria-controls="arenaOutput">Scores</button>
+            <button id="arenaOrder" aria-pressed="false" aria-controls="orderOutput">Position check</button>
+          </div>
+          <button id="arenaExport" hidden>Export analysis</button>
+        </div>
       </div>
       <div id="arenaTools">
         <label>Group<select id="arenaGroup"></select></label>
@@ -212,6 +221,7 @@
         <button id="arenaCancel" hidden>Cancel fit</button>
         <button id="arenaRun" hidden>Run analysis</button>
       </div>
+      <div id="orderOutput" class="orderReport" hidden></div>
       <div id="arenaOutput" hidden>
         <div id="arenaWarnings"></div>
         <div class="rankGrid">

@@ -1,0 +1,101 @@
+/* Position diagnostics for the rankings workspace and the script-free report. */
+.rankActions, #arenaModes { display: flex; align-items: center; gap: 12px }
+.rankActions { flex-wrap: wrap; justify-content: flex-end }
+#arenaModes:not([hidden]) + #arenaExport[hidden] { display: inline-flex !important; visibility: hidden }
+.rankActions #arenaExport { min-width: 140px }
+#arenaModes { border-radius: 10px; background: #e9eae7; padding: 3px; gap: 0 }
+#arenaModes button { background: transparent; border: 0; color: var(--grey); min-height: 37px }
+#arenaModes button[aria-pressed=true] { color: var(--deep); background: white; box-shadow: 0 1px 4px #1d2f511c }
+#arenaModes button:hover { color: var(--deep) }
+.orderReport { font-size: 14px; overflow-wrap: anywhere; font-variant-numeric: tabular-nums }
+.orderReport h2 { font: 500 clamp(23px, 2.3vw, 29px)/1.1 var(--serif); letter-spacing: -.03em; margin: 0 }
+.orderReport p, .orderReport small { color: var(--grey); line-height: 1.5; margin: 0 }
+.orderReport small { display: block; font-size: 13px }
+.orderWarnings { padding: 12px 16px; background: #fff4dd; border-radius: 10px; margin-bottom: 16px }
+.orderWarnings p { color: #75460e }
+.orderCard { min-width: 0; padding: 22px 24px; border-radius: 14px; background: white; border: 1px solid var(--edge) }
+.orderTop { display: grid; grid-template-columns: minmax(0, .84fr) minmax(0, 1fr); gap: 18px }
+.orderParity { background: var(--ink2); color: white; border-color: var(--ink2) }
+.orderFigure { margin: 13px 0 6px; display: flex; gap: 4px 18px; align-items: baseline; flex-wrap: wrap; font: 500 48px/1.15 var(--serif); letter-spacing: -.04em }
+.orderParity small, .orderParity .orderAxis { color: #cbd8ff }
+.orderFigure small { font: 14px/1.4 Inter, "Segoe UI", Arial, sans-serif; letter-spacing: normal }
+.orderParity p { color: white; margin: 12px 0 4px }
+.orderUnavailable { font-size: 17px; font-weight: 600; margin-top: 18px }
+.orderOdds, .orderShift { display: block; width: 100%; height: 24px; overflow: visible; stroke: none }
+.orderOdds { width: calc(100% - 18px); margin: 8px 9px 0 }
+.orderBase { stroke: #52668e; stroke-width: 5; stroke-linecap: round }
+.orderCenter { stroke: #c8d8fb; stroke-width: 1.5 }
+.orderBand { stroke: #79ebcf; stroke-width: 5; stroke-linecap: round }
+.orderOdds circle { fill: white; stroke: var(--ink2); stroke-width: 2 }
+.orderAxis { display: grid; grid-template-columns: 1fr auto 1fr; font-size: 12px; text-align: left }
+.orderAxis span:last-child { text-align: right }
+.orderSolo .orderParity { max-width: 100% }
+.orderSolo .orderOdds, .orderSolo .orderAxis { max-width: 500px }
+.orderSolo .orderAxis { margin-left: 9px }
+.orderObservation { display: grid; grid-template-columns: 98px minmax(0, 1fr); gap: 12px; align-items: center; margin-top: 12px }
+.orderObservation + .orderObservation { border-top: 1px solid #e6e8ec; padding-top: 9px; margin-top: 9px }
+.orderObservation strong { color: var(--deep); font: 500 33px/1.1 var(--serif); letter-spacing: -.04em }
+.orderObservation p { font-size: 13px; margin-top: 2px }
+.orderEvidence .orderNotes { margin: 12px 0 0; font-size: 13px }
+.orderHeading { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 8px }
+.orderGroup > .orderHeading { margin-top: 26px }
+.orderPairs { margin-top: 18px }
+.orderPairs label { font-size: 13px; font-weight: 550; gap: 8px; min-width: 0; color: var(--grey) }
+.orderPairs select { min-width: 0; max-width: 218px; color: var(--ink); font-weight: 500; text-overflow: ellipsis; padding-inline: 10px }
+.orderPair { margin: 0; border-top: 1px solid #e6e8ec }
+.orderColumns { display: grid; grid-template-columns: minmax(160px,1fr) 90px 90px minmax(80px,1.1fr) 95px; gap: 22px; align-items: center; padding: 12px; text-align: right }
+.orderColumns > :first-child { text-align: left }
+.orderLabels { color: var(--grey); font-size: 12px; margin-top: 10px; padding-bottom: 6px }
+.orderReport .orderPair summary { cursor: pointer; list-style: none; color: var(--ink); font-size: 15px; font-weight: 500 }
+.orderPair summary::-webkit-details-marker { display: none }
+.orderPair summary:hover, .orderPair[open] { background: #f4f6fc }
+.orderIndirect { display: inline-block; color: #71511a; background: #fff4dd; padding: 2px 5px; font-size: 12px; margin-left: 8px; border-radius: 4px }
+.orderName::before { content: ""; display: inline-block; width: 6px; height: 6px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translate(-2px,-2px) rotate(-45deg); margin-right: 9px; color: var(--grey) }
+.orderPair[open] .orderName::before { transform: translate(-1px,-3px) rotate(45deg) }
+.orderName bdi:first-child, .orderBalanced, .orderRoster bdi { font-weight: 650 }
+.orderPair small { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
+.orderShift .orderBase { stroke: #e1e5ed; stroke-width: 1 }
+.orderShift .orderCenter { stroke: #9099ac }
+.orderShift .orderBand { stroke: #93a8ff; stroke-width: 5 }
+.orderShift circle { fill: var(--blue); stroke: white; stroke-width: 1 }
+.orderDelta { color: var(--deep) }
+.orderDetail { padding: 0 12px 14px 28px; font-size: 13px }
+.orderRows + small { margin-top: 9px }
+.orderNotes { margin-top: 16px }
+.orderReport .orderNotes summary { color: var(--deep); cursor: pointer; font-size: inherit; font-weight: 550 }
+.orderNotes p { margin: 8px 0; max-width: 90ch }
+.orderCoverage { margin: 12px 0 0; font-size: 14px }
+.orderRoster { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--edge) }
+@media (max-width: 990px) {
+  #arena .mast { flex-wrap: wrap; gap: 16px }
+  .orderTop { gap: 12px }
+  .orderCard { padding: 18px }
+  .orderObservation { grid-template-columns: 76px minmax(0,1fr) }
+  .orderObservation strong { font-size: 28px }
+  .orderColumns { grid-template-columns: minmax(110px,1fr) 72px 72px minmax(65px,1fr) 82px; gap: 14px }
+}
+@media (max-width: 760px) {
+  #arena .mast { align-items: flex-start; flex-direction: column }
+  .rankActions { justify-content: flex-start; gap: 8px }
+  .rankActions #arenaExport { min-width: 118px }
+  .rankActions button { font-size: 13px; padding-inline: 10px }
+  .orderTop { grid-template-columns: minmax(0, 1fr) }
+  .orderCard { padding: 16px }
+  .orderRoster { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px 8px; font-size: 13px }
+  .orderPairs > p { font-size: 13px; margin: 12px 0 }
+  .orderColumns { padding: 12px 2px; gap: 8px }
+  .orderReport .orderPair summary { font-size: 14px }
+  .orderDetail { padding-left: 2px }
+  .orderFigure { font-size: 39px }
+  .orderFigure small { font-size: 13px }
+}
+@media (max-width: 600px) {
+  .orderColumns { grid-template-columns: 1fr 1fr 1fr }
+  .orderName { grid-column: 1 / -1 }
+  .orderLabels, .orderShift { display: none }
+  .orderStandard { text-align: left }
+  .orderBalanced { text-align: center }
+  .orderPair small { position: static; clip-path: none; width: auto; height: auto; font-weight: 400; font-size: 12px }
+  .orderPairs label { display: grid; grid-template-columns: auto minmax(0,1fr); width: 100% }
+  .orderPairs select { max-width: none }
+}

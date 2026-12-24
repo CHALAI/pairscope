@@ -9,8 +9,9 @@ function arenaView({ $, element, download, confirmAction, activeSession }) {
   const range = (v, format) => v ? v.map(format).join(' to ') : 'Unavailable';
   const groupPicker = $('arenaGroup');
   const first = $('arenaFirst'), second = $('arenaSecond');
-  let initial = true, data, pending, fit, request = 0;
+  let initial = true, positionCheck = false, data, pending, fit, request = 0;
   let groups = [], selection = [];
+  const orderSelection = new Map();
 
   // A parser and a fit can be active independently. Cancelling one never
   // changes the other, and a replaced job cannot publish stale results.
@@ -22,7 +23,7 @@ function arenaView({ $, element, download, confirmAction, activeSession }) {
       if (active.url) URL.revokeObjectURL(active.url);
       active = null;
     }
-    function run(payload, success, failure) {
+    function run(payload, success, failure, engine = PairArena) {
       stop();
       const job = active = {};
       function finish(next, value) {
@@ -31,7 +32,7 @@ function arenaView({ $, element, download, confirmAction, activeSession }) {
         next(value);
       }
       try {
-        job.url = URL.createObjectURL(new Blob([PairArena.workerSource()], { type: 'text/javascript' }));
+        job.url = URL.createObjectURL(new Blob([engine.workerSource()], { type: 'text/javascript' }));
         const worker = job.worker = new Worker(job.url);
         worker.onmessage = ({ data }) => {
           if (data.error) finish(failure, data.error);
@@ -191,7 +192,9 @@ function arenaView({ $, element, download, confirmAction, activeSession }) {
     }
   }
   function show(result) {
-    fit = result;
+    const slice = groupPicker.selectedIndex ? { group: groups[groupPicker.selectedIndex - 1] ?? null } : {};
+    const source = { type: data.example ? 'example' : data.summary ? 'sessions' : 'jsonl', ...slice, ...data.summary };
+    fit = { ...result, source };
     const s = fit.summary;
     const lines = [count(s.used) + ' of ' + count(s.rows) + ' judgments used   ·   ' +
       count(s.prompts) + ' prompts   ·   ' + s.models + ' models   ·   ' + count(s.ties) + ' ties   ·   ' + count(s.bothBad) + ' both bad'];
@@ -200,6 +203,13 @@ function arenaView({ $, element, download, confirmAction, activeSession }) {
       lines.push('Left out of the session import · ' + c.skipped + ' skips, ' + c.open + ' unanswered, ' + c.afterReveal + ' after reveal.');
     }
     $('arenaStatus').textContent = lines.join('\n');
+    $('arenaCancel').hidden = true;
+    $('arenaExport').hidden = false;
+    if (positionCheck) {
+      PairOrderView.show($('orderOutput'), fit, orderSelection);
+      $('orderOutput').hidden = false;
+      return;
+    }
     $('arenaWarnings').replaceChildren(...fit.warnings.map(warning => element('p', warning)));
     $('arenaExplanation').textContent = 'Points show fitted scores in Elo units.' +
       (fit.models.some(m => m.interval) ? ' Lines show 95% prompt bootstrap intervals.' : '');
@@ -207,19 +217,19 @@ function arenaView({ $, element, download, confirmAction, activeSession }) {
     board();
     select(...selection);
     support();
-    $('arenaCancel').hidden = true;
-    $('arenaOutput').hidden = $('arenaExport').hidden = false;
+    $('arenaOutput').hidden = false;
   }
 
   function interrupt(reason) {
     calculation.stop();
     fit = null;
-    $('arenaOutput').hidden = $('arenaExport').hidden = $('arenaCancel').hidden = true;
+    $('orderOutput').replaceChildren();
+    $('orderOutput').hidden = $('arenaOutput').hidden = $('arenaExport').hidden = $('arenaCancel').hidden = true;
     $('arenaStatus').textContent = reason;
     $('arenaRun').hidden = !data;
   }
   function run() {
-    interrupt('Fitting comparisons…');
+    interrupt(positionCheck ? 'Checking display positions…' : 'Fitting comparisons…');
     if (!$('arenaSeed').checkValidity()) {
       $('arenaStatus').textContent = 'Choose a whole seed between 1 and 2147483646.';
       return;
@@ -228,17 +238,35 @@ function arenaView({ $, element, download, confirmAction, activeSession }) {
     const rows = groupPicker.selectedIndex ? data.rows.filter(row => row.group === groups[groupPicker.selectedIndex - 1]) : data.rows;
     $('arenaRun').hidden = true;
     $('arenaCancel').hidden = false;
-    calculation.run({ rows, options }, ({ result }) => show(result), interrupt);
+    calculation.run({ rows, options }, ({ result }) => show(result), interrupt, positionCheck ? PairOrder : PairArena);
+  }
+  function setMode(check) {
+    if (positionCheck === check) return;
+    positionCheck = check;
+    $('arenaScores').setAttribute('aria-pressed', String(!check));
+    $('arenaOrder').setAttribute('aria-pressed', String(check));
+    $('arenaExport').textContent = check ? 'Export check' : 'Export analysis';
+    if (data) run();
   }
   for (const id of ['arenaSamples','arenaTies','arenaGroup','arenaSeed']) $(id).onchange = run;
   $('arenaSeed').oninput = () => interrupt('Apply the new seed to update the fit.');
   $('arenaCancel').onclick = () => interrupt('Analysis cancelled. Run again or choose fewer resamples.');
   $('arenaRun').onclick = run;
+  $('arenaScores').onclick = () => setMode(false);
+  $('arenaOrder').onclick = () => setMode(true);
 
+  function resetResults() {
+    orderSelection.clear();
+    selection = [];
+    for (const id of ['arenaRows','arenaDetail','arenaWarnings','arenaPosition','arenaSupport','arenaGroup','arenaFirst','arenaSecond']) {
+      $(id).replaceChildren();
+    }
+    first.title = second.title = '';
+  }
   function load(input) {
     initial = false;
     data = input;
-    selection = [];
+    resetResults();
     $('arenaSource').textContent = data.label;
     const all = [...new Set(data.rows.map(row => row.group))].sort();
     // Bound the size of the native selector for high-cardinality labels.
@@ -249,7 +277,7 @@ function arenaView({ $, element, download, confirmAction, activeSession }) {
     $('arenaTies').value = 'half';
     $('arenaSamples').value = '500';
     $('arenaSeed').value = '73129';
-    $('arenaTools').hidden = false;
+    $('arenaModes').hidden = $('arenaTools').hidden = false;
     $('arenaClear').hidden = false;
     $('arenaDemo').hidden = input.example;
     run();
@@ -260,13 +288,11 @@ function arenaView({ $, element, download, confirmAction, activeSession }) {
   function clear() {
     initial = false;
     data = null;
-    groups = selection = [];
+    groups = [];
     interrupt('Load judgments or restore the fictional example.');
-    for (const id of ['arenaRows','arenaDetail','arenaWarnings','arenaPosition','arenaSupport','arenaGroup','arenaFirst','arenaSecond']) {
-      $(id).replaceChildren();
-    }
-    first.title = second.title = '';
-    $('arenaClear').hidden = $('arenaTools').hidden = true;
+    resetResults();
+    $('arenaClear').hidden = $('arenaModes').hidden = $('arenaTools').hidden = true;
+    setMode(false);
     $('arenaDemo').hidden = false;
     $('arenaSource').textContent = 'Multi-model analysis';
   }
@@ -275,11 +301,10 @@ function arenaView({ $, element, download, confirmAction, activeSession }) {
   $('arenaClear').onclick = clear;
   $('arenaExport').onclick = () => {
     if (!fit) return;
-    const slice = groupPicker.selectedIndex ? { group: groups[groupPicker.selectedIndex - 1] ?? null } : {};
-    const report = { ...fit, source: { type: data.example ? 'example' : data.summary ? 'sessions' : 'jsonl', ...slice, ...data.summary } };
-    confirmAction('Export this analysis?', 'Includes model names, selected group, settings and aggregate results. ' +
+    const file = positionCheck ? 'order.json' : 'ranking.json';
+    confirmAction(positionCheck ? 'Export this position check?' : 'Export this analysis?', 'Includes model names, selected group, settings and aggregate results. ' +
       'Individual votes, prompt IDs and file names stay out of the file.', 'Export JSON',
-    () => download('ranking.json', JSON.stringify(report, null, 2) + '\n', 'application/json'));
+    () => download(file, JSON.stringify(fit, null, 2) + '\n', 'application/json'));
   };
 
   function resetInput() {
