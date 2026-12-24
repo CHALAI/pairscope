@@ -190,3 +190,14 @@ test('the normalized 8 MiB limit applies before and after generating IDs', () =>
   input[0].answer_b += 'y'.repeat(2000);
   assert.throws(() => create(input), /8 MiB/);
 });
+
+test('the practice round can be reconciled while the default blind demo is open', () => {
+  const defaults = new Set(require('../src/demo.js').map(row => row.prompt));
+  const data = fs.readFileSync(join(__dirname, '../examples/review-round.jsonl'), 'utf8')
+    .trim().split('\n').map(line => JSON.parse(line));
+  const {sessions, manifest} = create(data, 73129);
+  assert.deepEqual(manifest.reviewers.map(r => r.modelALeft), [4, 4]);
+  const report = panel.analyze(sessions.map(s => JSON.stringify(s)));
+  assert.equal(report.rows.length, 8);
+  for (const row of report.rows) assert.equal(defaults.has(row.prompt), false);
+});

@@ -4,10 +4,14 @@ Use this when two people will independently judge the same two models. On every 
 
 ## Prepare a round
 
+[Reviewer 1](https://github.com/CHALAI/pairscope/releases/download/v1.3.1/reviewer-1.json) · [Reviewer 2](https://github.com/CHALAI/pairscope/releases/download/v1.3.1/reviewer-2.json)
+
+Try these two ready-to-import sessions with eight original practice questions. They use different prompts from the built-in blind review. Open the returned files together in a fresh copy of PairScope using **Panel → Load sessions → Open panel**. If a real assignment overlaps a blind review still in progress, finish that review before opening the panel.
+
 From the checkout with Node.js 22 or newer, choose a **new directory** in a private location. The parent directory must already exist. This command uses the eight fictional prompts.
 
 ```sh
-node scripts/counterbalance.js examples/sample.jsonl review-round --seed 73129
+node scripts/counterbalance.js examples/review-round.jsonl review-round --seed 73129
 ```
 
 | File in `review-round` | Who gets it |

@@ -5,7 +5,7 @@ const { createHash } = require('node:crypto');
 const { mkdirSync, readFileSync, writeFileSync } = require('node:fs');
 const path = require('node:path');
 
-const version = '1.3.0';
+const version = '1.3.1';
 const root = path.resolve(__dirname, '..');
 const source = file => readFileSync(path.join(root, file), 'utf8').replace(/\r\n?/g, '\n');
 const dataURI = (file, mime) => `data:${mime};base64,${Buffer.from(source(file)).toString('base64')}`;

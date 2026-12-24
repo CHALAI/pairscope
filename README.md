@@ -2,7 +2,7 @@
 
 **Compare model answers blind, resolve disagreements and check whether switching sides changes a ranking.** PairScope runs offline in one HTML file. No account, server or model API is needed.
 
-**[Download PairScope 1.3.0](https://github.com/CHALAI/pairscope/releases/download/v1.3.0/pairscope-1.3.0.html)** · [Position check](docs/order-guide.md) · [Rankings](docs/ranking-guide.md) · [Team reviews](docs/panel.md) · [Held-out validation](docs/validation.md)
+**[Download PairScope 1.3.1](https://github.com/CHALAI/pairscope/releases/download/v1.3.1/pairscope-1.3.1.html)** · [Position check](docs/order-guide.md) · [Rankings](docs/ranking-guide.md) · [Team reviews](docs/panel.md) · [Held-out validation](docs/validation.md)
 
 ## Does showing an answer first matter?
 
@@ -40,7 +40,7 @@ In a [reanalysis of 4,796 historical MT-Bench comparisons](experiments/position/
 
 Across 2,396 comparisons with valid results on both turns, first-position credit fell by 3.10 percentage points (95% interval 1.70–4.49). The follow-up changes the task, answer text and context. With one historical judge and no repeats in the same order, we cannot separate the effect of position from ordinary variation in judgments.
 
-[First-turn report](https://github.com/CHALAI/pairscope/releases/download/v1.3.0/turn1.html) · [Follow-up report](https://github.com/CHALAI/pairscope/releases/download/v1.3.0/turn2.html) · [Aggregate results](experiments/position/results.json)
+[First-turn report](https://github.com/CHALAI/pairscope/releases/download/v1.3.1/turn1.html) · [Follow-up report](https://github.com/CHALAI/pairscope/releases/download/v1.3.1/turn2.html) · [Aggregate results](experiments/position/results.json)
 
 ## Two tests on historical Arena votes
 
@@ -78,10 +78,14 @@ See [how sessions are reconciled](docs/panel.md) for partial assignments, duplic
 
 ### Give two reviewers opposite answer positions
 
+[Reviewer 1](https://github.com/CHALAI/pairscope/releases/download/v1.3.1/reviewer-1.json) · [Reviewer 2](https://github.com/CHALAI/pairscope/releases/download/v1.3.1/reviewer-2.json)
+
+Try these two ready-to-import sessions with eight original practice questions. They use different prompts from the built-in blind review. Open the returned files together in a fresh copy of PairScope using **Panel → Load sessions → Open panel**. If a real assignment overlaps a blind review still in progress, finish that review before opening the panel.
+
 To generate [two counterbalanced sessions](docs/counterbalance.md), run this command from a checkout with Node.js 22 or newer. Choose a new directory in a private location.
 
 ```sh
-node scripts/counterbalance.js examples/sample.jsonl review-round --seed 73129
+node scripts/counterbalance.js examples/review-round.jsonl review-round --seed 73129
 ```
 
 Give each reviewer only their own `reviewer-1.json` or `reviewer-2.json`. Keep `manifest.private.json` with the organizer. Each reviewer sees each model on the left four times in this eight-prompt example. The two reviewers see opposite orders on every prompt.
@@ -182,7 +186,7 @@ Run the following command from the project root with Node.js 22 or newer.
 node scripts/build.js
 ```
 
-Open `dist/pairscope-1.3.0.html` directly in a browser. This one file includes all scripts, styles, SVG artwork, demo data, the downloadable sample and the MIT license. Its content security policy allows the exact embedded script and style hashes. Rebuild after editing the source. To choose an output path, supply it as the first argument to the script.
+Open `dist/pairscope-1.3.1.html` directly in a browser. This one file includes all scripts, styles, SVG artwork, demo data, the downloadable sample and the MIT license. Its content security policy allows the exact embedded script and style hashes. Rebuild after editing the source. To choose an output path, supply it as the first argument to the script.
 
 ## License
 
