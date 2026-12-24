@@ -6,7 +6,11 @@ const { build } = require('../scripts/build.js');
 test('portable page embeds its assets, attribution, and exact script and style hashes', () => {
   const page = build();
   assert.equal(page, build());
-  assert.match(page, /PairScope 1\.3\.0\nMIT License/);
+  const readme = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'README.md'), 'utf8');
+  const release = readme.match(/Download PairScope (\d+\.\d+\.\d+)/);
+  assert.ok(release, 'the download link must identify a release');
+  assert.ok(readme.includes('/download/v' + release[1] + '/pairscope-' + release[1] + '.html'));
+  assert.ok(page.includes('PairScope ' + release[1] + '\nMIT License'));
   assert.match(page, /data:image\/svg\+xml;base64,/);
   assert.match(page, /data:application\/x-ndjson;base64,/);
   assert.doesNotMatch(page, /unsafe-inline|unsafe-eval|<script [^>]*src=/);
