@@ -1,29 +1,46 @@
 # PairScope
 
-**Compare model answers blind, resolve disagreements and check whether the ranking predicts new votes.** PairScope runs offline in one HTML file. No account, server or model API is needed.
+**Compare model answers blind, resolve disagreements and check whether switching sides changes a ranking.** PairScope runs offline in one HTML file. No account, server or model API is needed.
 
-**[Download PairScope 1.2.0](https://github.com/CHALAI/pairscope/releases/download/v1.2.0/pairscope-1.2.0.html)** · [Rankings guide](docs/ranking-guide.md) · [Team reviews](docs/panel.md) · [Held-out validation](docs/validation.md)
+**[Download PairScope 1.3.0](https://github.com/CHALAI/pairscope/releases/download/v1.3.0/pairscope-1.3.0.html)** · [Position check](docs/order-guide.md) · [Rankings](docs/ranking-guide.md) · [Team reviews](docs/panel.md) · [Held-out validation](docs/validation.md)
 
-![Six fictional models and a selected head-to-head comparison](docs/ranking.png)
+## Does showing an answer first matter?
+
+Open the downloaded file and select **Rankings → Position check**. In the fictional example, the left answer won 44.2% of decisive votes. After accounting for which models appeared on each side, the fitted left share for equally strong models is 45.2%. The [example generator](src/arena-demo.js) gives neither side an advantage. A sample can still suggest one by chance.
+
+Open **Orchid vs Vela**. Giving each display order equal weight moves Orchid’s estimated share from 51.19% to 51.88%. This is the largest change among the 15 matchups. Its 95% interval runs from −0.15 to +2.05 percentage points, so the direction remains uncertain.
+
+![PairScope compares standard and balanced shares for Orchid against Vela](docs/order.png)
+
+For a direct check, the same two models must appear in both orders **on the same prompt**. The ranking example has no such repeats. Use **Load judgments** to open the [three sample sessions](examples/panel/) together and see four repeated matchups. Follow the [position check guide](docs/order-guide.md) to try a different group, reverse a matchup or export the results.
 
 ## What changes when you filter by task?
 
-Open **Rankings** in the downloaded app. The fictional example gives Aster an estimated 57.5% share against Orchid, with a 95% interval of about 49.0–65.8%. Switch the group to **Code** and Aster’s estimate falls to 29.1%. For **Writing** it rises to 67.4%. The mix of tasks matters.
+In **Rankings → Scores**, choose **Restore example** if you loaded your own files. Under **All groups**, Aster has an estimated 57.5% share against Orchid, with a 95% interval of about 49.0–65.8%. Switch the group to **Code** and Aster’s estimate falls to 29.1%. For **Writing** it rises to 67.4%. The mix of tasks matters. [View the score chart](docs/ranking.png).
 
 - **Compare** shuffles answers for a blind review. Start with [eight prompts](examples/sample.jsonl).
 - **Panel** aligns [independently shuffled sessions](examples/panel/) and shows where the reviewers disagree.
 - **Rankings** accepts [a JSONL file](examples/ranking.jsonl) or 2–100 sessions. Fit up to 50 models, inspect each matchup, change the tie policy and export the estimates. Disconnected sets of opponents get separate rankings.
 
-## Check predictions with your own data
+## Check position and test predictions from the command line
 
-Run these commands in a source checkout with Node.js 22 or newer. The first fits the example judgments. The second reserves whole prompts, fits on the remaining votes and compares predictions against three baselines. Open `validation.html` locally.
+Run these commands in a source checkout with Node.js 22 or newer. They fit the example judgments, check display order and test predictions on held-out prompts. Open `order.html` and `validation.html` locally. The validation compares the ranking against three baselines.
 
 ```sh
 node scripts/rank.js examples/ranking.jsonl --seed 73129 --resamples 2000 > ranking.json
+node scripts/order.js examples/ranking.jsonl --html > order.html
 node scripts/validate.js examples/ranking.jsonl --fraction 0.2 --html > validation.html
 ```
 
-[Convert session files](docs/conversations.md) · [Input format and estimation](docs/ranking.md) · [Test on later votes](docs/validation.md) · [Data handling](docs/privacy.md)
+[Convert session files](docs/conversations.md) · [Input format and estimation](docs/ranking.md) · [Order estimates and limitations](docs/order.md) · [Test on later votes](docs/validation.md) · [Data handling](docs/privacy.md)
+
+## What happened when MT-Bench answers switched places?
+
+In a [reanalysis of 4,796 historical MT-Bench comparisons](experiments/position/), a GPT-4 judge saw each pair of answers in both orders. The first position received **52.62%** of the credit on the first turn and **49.52%** on the follow-up, counting ties as half. Despite the near-even split, the judge picked different models after the swap in 206 of 2,399 follow-up comparisons. The first position won twice in 105 of them and the second position won twice in 101.
+
+Across 2,396 comparisons with valid results on both turns, first-position credit fell by 3.10 percentage points (95% interval 1.70–4.49). The follow-up changes the task, answer text and context. With one historical judge and no repeats in the same order, we cannot separate the effect of position from ordinary variation in judgments.
+
+[First-turn report](https://github.com/CHALAI/pairscope/releases/download/v1.3.0/turn1.html) · [Follow-up report](https://github.com/CHALAI/pairscope/releases/download/v1.3.0/turn2.html) · [Aggregate results](experiments/position/results.json)
 
 ## Two tests on historical Arena votes
 
@@ -44,6 +61,8 @@ The example includes 20 blind judgments, one skip, one decision after reveal, on
 
 ## Run a team review
 
+For independent shuffles, follow these steps. To guarantee both orders for every prompt, [prepare two opposite assignments](docs/counterbalance.md) before distributing files.
+
 1. Give each person the same [prompt file](examples/sample.jsonl). Have them start independently via **Import set**. Ask reviewers to agree on a criterion before judging.
 2. Collect one **Download session** JSON file from each reviewer. A session contains model identities, prompts, answers and notes. Use a private channel to share it.
 3. After blind judging is complete, select **Panel → Load sessions**. Choose 2–20 files together, check the file order and open the panel. You can inspect each disagreement and filter by prompt or ID.
@@ -56,6 +75,18 @@ node scripts/panel.js examples/panel/*.json > panel-report.json
 ```
 
 See [how sessions are reconciled](docs/panel.md) for partial assignments, duplicate checks, ties, blind voting and the output schema.
+
+### Give two reviewers opposite answer positions
+
+To generate [two counterbalanced sessions](docs/counterbalance.md), run this command from a checkout with Node.js 22 or newer. Choose a new directory in a private location.
+
+```sh
+node scripts/counterbalance.js examples/sample.jsonl review-round --seed 73129
+```
+
+Give each reviewer only their own `reviewer-1.json` or `reviewer-2.json`. Keep `manifest.private.json` with the organizer. Each reviewer sees each model on the left four times in this eight-prompt example. The two reviewers see opposite orders on every prompt.
+
+Have reviewers use **Import set** to open their assigned files and **Download session** to return their work privately. **Reset** reshuffles positions. Open both returned files together in **Panel** to compare decisions or **Rankings → Position check** to inspect repeats. A disagreement between two people cannot tell you whether either person would switch their own vote.
 
 ## Why resample prompts?
 
@@ -73,7 +104,7 @@ Open the downloaded HTML, or open [index.html](index.html) from a local checkout
 2. Press **1** or **2** to choose an answer, **T** for a tie or **S** to skip. Each decision advances to the next unanswered pair.
 3. Use **Browse** to revisit a pair, filter skips or find your notes. Choosing again replaces your previous vote.
 4. Open **Results** to inspect position preferences. Finish any remaining blind judgments before you select **Reveal models**.
-5. Select **Export judgments** to download JSONL. The export identifies each model and records the displayed order, winner and note.
+5. Select **Export judgments** to download JSONL. The export identifies each model and records the displayed order, winner and note. To load a review into Panel or Rankings, use **Download session** instead.
 
 For a consistent browser storage location, serve this directory on loopback with Python 3.
 
@@ -98,7 +129,7 @@ Choose **Import set**, select a local UTF-8 file and review the validation resul
 }
 ```
 
-- Keep the same two distinct model names in the same order across the file. PairScope randomizes the displayed order of each pair independently.
+- Keep the same two distinct model names in the same order across the file. When you import raw comparisons, PairScope randomizes the display positions. Importing a saved session preserves its assignments.
 - Use nonempty strings. The optional `id` must be unique. Without one, PairScope uses the one-based row number as a string. Supply IDs if you will reorder the data or join exports back to it.
 - Limits are 2,000 rows, 16 MiB per file and 8 MiB of normalized pair data. Prompts and answers allow 100,000 UTF-16 code units each. IDs allow 128 and model names 100. Extra fields are ignored.
 - Text appears literally with line breaks preserved. Remove model signatures or identifying phrases before importing if blinding matters.
@@ -125,20 +156,20 @@ Session files contain model names even during a blind review. Read the [privacy 
 | **N**, **G** | Write a note or browse pairs |
 | **?**, **Esc** | Show shortcuts or dismiss a dialog |
 
-Turn off single-key shortcuts from the shortcuts dialog. Shortcuts are suspended in the reviewer panel and while any dialog is open.
+You can turn off single-key shortcuts in the shortcuts dialog. They are suspended in Panel, Rankings and open dialogs.
 
 ## Interpreting results
 
-A and B are display positions. Model shares use all preferences and ties as the denominator. Skips count toward review progress only. A single person's preferences on a selected prompt set do not establish general model quality. Reviewers exchange files manually. PairScope reports descriptive agreement and an exploratory interval. It cannot establish whether a particular model is better for every audience. See [method and export fields](docs/method.md) for a worked example.
+A and B are display positions. On narrow screens A appears first. In **Results**, model shares use all preferences and ties as the denominator. Skips count toward review progress only. A single person's preferences on a selected prompt set do not establish general model quality. Reviewers exchange files manually. PairScope reports descriptive agreement and an exploratory interval. It cannot establish whether a particular model is better for every audience. See [method and export fields](docs/method.md) for a worked example.
 
 ## Development
 
-The page uses classic scripts so it can open from disk. [src/session.js](src/session.js) contains parsing, validation, assignment and aggregation. [src/app.js](src/app.js) handles individual reviews. The browser and CLI share [src/panel.js](src/panel.js) for session reconciliation and statistics. The [demo pairs](src/demo.js) are also available as the downloadable JSONL fixture.
+The page uses classic scripts so it can open from disk. [src/session.js](src/session.js) contains parsing, validation, assignment and aggregation. [src/app.js](src/app.js) handles individual reviews. The browser and CLI share the engines for [session reconciliation](src/panel.js), [ranking](src/arena.js) and [position checks](src/order.js). The [demo pairs](src/demo.js) are also available as the downloadable JSONL fixture.
 
 Run the tests from the project root with Node.js 22 or newer.
 
 ```sh
-node --test tests/*.test.js experiments/*.test.js experiments/arena/*.test.js experiments/transfer/*.test.js
+node --test tests/*.test.js experiments/*.test.js experiments/*/*.test.js
 ```
 
 For a manual smoke test, import [the two-pair sample](examples/tiny.json). Vote for A once, download a session and reload the page. Import the downloaded session, verify the first answer stayed on the same side, then tie the second pair. The results should show 50% for A and 50% for ties. Reveal and check that the first exported winner equals the first row’s `left_model`.
@@ -151,7 +182,7 @@ Run the following command from the project root with Node.js 22 or newer.
 node scripts/build.js
 ```
 
-Open `dist/pairscope-1.2.0.html` directly in a browser. This one file includes all scripts, styles, SVG artwork, demo data, the downloadable sample and the MIT license. Its content security policy allows the exact embedded script and style hashes. Rebuild after editing the source. To choose an output path, supply it as the first argument to the script.
+Open `dist/pairscope-1.3.0.html` directly in a browser. This one file includes all scripts, styles, SVG artwork, demo data, the downloadable sample and the MIT license. Its content security policy allows the exact embedded script and style hashes. Rebuild after editing the source. To choose an output path, supply it as the first argument to the script.
 
 ## License
 
