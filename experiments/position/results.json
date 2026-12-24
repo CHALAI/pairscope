@@ -1,0 +1,110 @@
+{
+  "sha256": "d662c0b7d1d297f0494fcb4cc09fe8f054fa22d75deb4754a483a921984bc585",
+  "fit": {
+    "resamples": 2000,
+    "seed": 73129
+  },
+  "compare": {
+    "resamples": 10000,
+    "seed": 73931
+  },
+  "rows": 4800,
+  "errors": 4,
+  "ambiguous": 1,
+  "turns": [
+    {
+      "turn": 1,
+      "matched": {
+        "observedCells": 2397,
+        "cells": 2397,
+        "prompts": 80,
+        "used": 4794,
+        "leftShare": 0.5261785565289946,
+        "leftShareInterval": [
+          0.5133444537114262,
+          0.5389678228165483
+        ],
+        "validDraws": 2000,
+        "single": {
+          "cells": 2397,
+          "sameModel": 1774,
+          "bothLeft": 170,
+          "bothRight": 37,
+          "bothSplit": 223,
+          "oneSplit": 193
+        }
+      },
+      "parity": 0.536204767419589,
+      "parityInterval": [
+        0.5188482401223065,
+        0.5541064080278161
+      ],
+      "maxShift": 0.0005339243526208959,
+      "reversed": 30,
+      "distinctModels": 31,
+      "decisiveOnly": 0.5335689045936396,
+      "withoutAmbiguous": 0.5261785565289946
+    },
+    {
+      "turn": 2,
+      "matched": {
+        "observedCells": 2399,
+        "cells": 2399,
+        "prompts": 80,
+        "used": 4798,
+        "leftShare": 0.4952063359733222,
+        "leftShareInterval": [
+          0.4855147978324302,
+          0.5051084236864053
+        ],
+        "validDraws": 2000,
+        "single": {
+          "cells": 2399,
+          "sameModel": 1851,
+          "bothLeft": 105,
+          "bothRight": 101,
+          "bothSplit": 166,
+          "oneSplit": 176
+        }
+      },
+      "parity": 0.4919293995902873,
+      "parityInterval": [
+        0.4757600843905622,
+        0.5088445754707519
+      ],
+      "maxShift": 0.00003525024025752277,
+      "reversed": 30,
+      "distinctModels": 31,
+      "decisiveOnly": 0.5009722897423432,
+      "withoutAmbiguous": 0.4952043369474562
+    }
+  ],
+  "difference": {
+    "cells": 2396,
+    "questions": 80,
+    "delta": 0.03098914858096828,
+    "interval": [
+      0.016993327773144287,
+      0.04494147157190635
+    ]
+  },
+  "withoutAmbiguous": {
+    "cells": 2395,
+    "questions": 80,
+    "delta": 0.031002087682672232,
+    "interval": [
+      0.017000417188151856,
+      0.044960267670430785
+    ]
+  },
+  "omitOneQuestion": {
+    "groups": 80,
+    "min": 0.028846153846153848,
+    "max": 0.03286136939983094
+  },
+  "omitOneOpponent": {
+    "groups": 30,
+    "min": 0.028605354058721933,
+    "max": 0.03238341968911917
+  }
+}
