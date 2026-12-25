@@ -80,9 +80,63 @@ The 95% percentile intervals resample whole eligible prompt IDs with replacement
 
 Intervals assume independent prompts. They can be narrow with few prompts, duplicated material, similar questions or highly selected samples. They describe the observed judge configurations. They do not address generalization to new judges, answer quality, shared state or shifts in the task mix. Inspect missing cases, run fresh controls and [see how cached votes and selective refusals affect the result](../experiments/reliability/).
 
+## Could missing votes hide a change?
+
+Consider a fictional support desk with 16 tickets. In the [complete file](../examples/reliability/complete.jsonl) the judge picks Aspen on eight tickets, the left answer on four and the right answer on four. The judge repeats each verdict in the same order. The gap between swapped and same-order disagreement is **+50 percentage points**.
+
+The [selective file](../examples/reliability/selective.jsonl) replaces the second BA judgment with a refusal on just the eight side-sensitive tickets. That leaves **56 of 64 usable votes**. Only 32 contribute to the rates. The other 24 belong to eight tickets with just one usable BA vote each. Every remaining ticket has a gap of zero. Resampling these eight tickets always gives zero, too.
+
+```sh
+node scripts/reliability.js --demo selective --coverage --priority coverage
+node scripts/reliability.js --demo complete --coverage
+```
+
+### Read the denominators
+
+The `coverage` object uses the distinct prompt IDs present in the selected input. A prompt is **covered** if at least one case has two usable votes in each order. It is **fully covered** when all its cases qualify, **partial** if some qualify, and **missing** when none qualify. Every case records its `promptCoverage`. A prompt with no rows anywhere is invisible. Keep rows with pending or refused votes so the analysis can count them.
+
+- `promptRate` is the fraction of prompt IDs covered. `usableRate` is the fraction of rows with a usable verdict. `includedVotes` counts usable judgments in qualifying cases and `excludedUsable` counts the rest.
+- `ab` and `ba` show rows, usable judgments, refusals, skips, pending tasks and the remaining vote deficit by order. They pool across cases, using the lexicographically first model as A in each case. An order with no rows has a `null` usable rate.
+- `needed` sums the additional usable votes required across **all** cases. `unassigned` counts slots with no recorded trial even if every refusal, skip and pending task had been usable. `missingWithRefusals` counts missing prompts with at least one refusal. A missing prompt can have several reasons for exclusion.
+- `minimumToCover` sums the smallest deficit per **missing** prompt. It assumes all new judgments are usable and ignores file limits.
+
+### Two sensitivity checks
+
+The ranges below answer different questions about the **recorded prompt set**. Neither range carries a confidence level. The bootstrap interval describes sampling variability among covered prompts only.
+
+| Question | How PairScope calculates the range | Selective example |
+| --- | --- | ---: |
+| How far could the overall gap move if wholly missing prompts had arbitrary results? | `extraRange` keeps the current mean for each covered prompt, including partial prompts. Each missing prompt can contribute any gap between −50 and +100 percentage points. | −25 to +50 pp |
+| What gaps are possible if we retain every usable vote and fill each case just to the required counts? | `completionRange` enumerates the possible new verdicts in each deficient order. It averages the resulting case bounds within each prompt, then averages the prompt bounds equally. | 0 to +50 pp |
+
+For the first check, if the sum of current prompt gaps is S and m of N prompts are missing, the endpoints in fractions are `(S − 0.5m) / N` and `(S + m) / N`. This deliberately discards any partial evidence on wholly missing prompts.
+
+The lower limit follows from comparing distinct trials within each order. Let p and q be the proportions of the four verdicts in the two orders, with counts n and k of usable votes respectively. The gap equals
+
+```text
+½ Σᵢ (pᵢ − qᵢ)² − ½ [(1 − Σᵢ pᵢ²)/(n − 1) + (1 − Σᵢ qᵢ²)/(k − 1)].
+```
+
+With n votes, the sum of the squared proportions is at least 1/n because the integer counts each have square at least as large as the count. Each term in brackets is therefore at most 1/2 for at least two votes. Splitting two votes between the same two verdicts in each order achieves the lower limit of −1/2. Consistent but opposite winners achieve +1.
+
+For the second check, the added verdicts can be A, B, tie or both bad. PairScope adds exactly the deficit in each order, holds existing verdicts fixed and leaves any excess repeats in place. For example, with A and A in AB and only B in BA, adding A in BA gives a gap of zero. Adding B gives +100 pp. The range covers both possibilities. Completing a partial prompt can change its mean, so the two checks need not nest. Neither predicts whether a new trial will also be refused. Extra retries on complete cases, changes to judge settings or newly added prompts change the question.
+
+### Verify a recovery round
+
+The next three commands schedule eight new BA trials, merge [synthetic returns](../examples/reliability/recovery.jsonl) matching that plan and inspect the updated coverage. The merged file keeps the original eight refusals. It contains 72 rows, 64 usable votes, all 16 tickets and a +50 pp gap. These returns demonstrate one possible outcome.
+
+```sh
+node scripts/reliability.js --demo selective --priority coverage --budget 8 --plan > desk-next.jsonl
+node scripts/reliability.js examples/reliability/selective.jsonl --priority coverage --budget 8 \
+  --returns examples/reliability/recovery.jsonl > desk-combined.jsonl
+node scripts/reliability.js desk-combined.jsonl --coverage --budget 0
+```
+
+Generate the three example files independently with `--demo selective --rows`, `--demo complete --rows` and `--demo recovery --rows`. The first two represent alternative versions of the same trials and share IDs. The recovery file contains new IDs.
+
 ## Spend a follow-up budget
 
-Use **Vote budget → Update → Download tasks**, or issue a plan from the original vote file. Each vote costs one unit. Reuse the same source, seed and budget to verify a return.
+Use **Vote budget → Update → Download tasks**, or issue a plan from the original vote file. Each vote costs one unit. Reuse the same source, seed, budget and priority to verify a return.
 
 ```sh
 node scripts/reliability.js votes.jsonl --budget 8 --plan > next.jsonl
@@ -91,7 +145,8 @@ node scripts/reliability.js combined.jsonl --budget 0 > updated.json
 node scripts/reliability.js combined.jsonl --cases > private-review.jsonl
 ```
 
-- Complete sparse cases first, cheapest first. A case with two AB judgments and one BA needs one BA. A case with no usable votes needs four trials.
+- The default `--priority cases` completes sparse cases first, cheapest first. A case with two AB judgments and one BA needs one BA. A case with no usable votes needs four trials.
+- With `--priority coverage`, the planner first chooses the cheapest case for each wholly missing prompt, smallest deficit first. It then spends any remaining budget on the ordinary case queue. `plan.newPrompts` counts distinct newly covered prompt IDs if every scheduled task returns a usable verdict. The planner makes no assumption about which judges will refuse again.
 - For remaining conflicts, issue one fresh trial in each order. Prioritize the larger of the two observed disagreement rates, highest first. Prompt and case IDs break ties. Consistent complete cases receive no new votes. Unspent units remain when no complete bundle fits. The budget ranges from 0 to 10,000 and defaults to 8.
 - Reuse pending tasks in the needed orientation before creating new IDs. Shuffling affects only the order of the selected tasks. A zero-task plan produces an empty file.
 - The planner reserves room for the longest allowed verdict on each task. If the combined rows would exceed the import limits, the planner skips that bundle and sets `plan.capacityLimited`. Split large files by whole prompt IDs before planning. With a browser judge filter, leave room for the other judges in the combined file.
@@ -102,10 +157,12 @@ node scripts/reliability.js combined.jsonl --cases > private-review.jsonl
 
 The default `pairscope-reliability/v1` JSON report includes settings, summary rates and intervals, warnings, case-level counts, vote IDs and planned counts. Case IDs refer to the current report. Track individual decisions by their original trial IDs. States are `sparse`, `stable`, `order` (changes only across orders) and `unstable` (at least one within-order change).
 
+Use `--coverage` to write a smaller `pairscope-coverage/v1` report with aggregate statistics, sensitivity ranges, planning counts and warnings. It omits individual cases, judge names and IDs.
+
 **Export report** omits question and answer texts. IDs, version labels, model names, judge names and lengths can still reveal sensitive information. **Export review list** includes all matching cases across pages with full text and votes. The CLI `--cases` writes all cases to JSONL. Task, return and review files contain private material. Check exports before sharing.
 
 ```sh
-node --test tests/reliability.test.js tests/reliability-oracle.test.js
+node --test tests/reliability.test.js tests/reliability-oracle.test.js tests/reliability-coverage.test.js
 ```
 
-The tests compare against direct enumeration of all 2,401 four-trial combinations, exercise unequal repeat counts and multiple judges, and verify prompt resampling, offline worker behavior and the CLI round trip.
+The tests compare against direct enumeration of all 2,401 four-trial combinations, check completion bounds on 529 configurations, exercise unequal repeat counts and multiple judges, and verify prompt resampling, offline worker behavior and the CLI round trip.

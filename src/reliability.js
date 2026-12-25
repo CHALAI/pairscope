@@ -95,7 +95,7 @@ const PairReliability = (function reliabilityEngine() {
   const parsePairs = text => read(text, true);
 
   function options(raw, pairs = false) {
-    const allowed = pairs ? ['judge', 'judge_version', 'rubric_version', 'seed'] : ['budget', 'resamples', 'seed'];
+    const allowed = pairs ? ['judge', 'judge_version', 'rubric_version', 'seed'] : ['budget', 'resamples', 'seed', 'priority'];
     check(raw && typeof raw === 'object' && !Array.isArray(raw) &&
       Object.keys(raw).every(key => allowed.includes(key)), 'Unknown reliability option.');
     const { seed = 73129, budget = 8, resamples = 500 } = raw;
@@ -110,7 +110,9 @@ const PairReliability = (function reliabilityEngine() {
       if (Object.hasOwn(raw, 'rubric_version')) label(raw.rubric_version, 'rubric_version');
       return { ...raw, seed };
     }
-    return { seed, budget, resamples, unit: 'prompt', level: .95 };
+    const { priority = 'cases' } = raw;
+    check(['cases', 'coverage'].includes(priority), 'Choose cases or coverage for priority.');
+    return { seed, budget, resamples, priority, unit: 'prompt', level: .95 };
   }
 
   function random(seed) {
@@ -196,12 +198,40 @@ const PairReliability = (function reliabilityEngine() {
   const outcomesUsed = ['a', 'b', 'tie', 'both_bad'];
   const empty = () => ({ a: 0, b: 0, tie: 0, both_bad: 0 });
   const length = text => Array.from(text).length;
+  const change = (counts, n) => sum(outcomesUsed.map(k => counts[k] * (n - counts[k]))) / (n * (n - 1));
+  const swapped = (x, y, ab, ba) => sum(outcomesUsed.map(k => x[k] * (ba - y[k]))) / (ab * ba);
+
+  // Complete only deficient orientations, without replacing any usable vote.
+  // Two blanks have ten unordered fillings across the four verdict types.
+  function fillings(counts, need) {
+    if (!need) return [counts];
+    const result = [];
+    for (const [i, first] of outcomesUsed.entries()) {
+      const once = { ...counts, [first]: counts[first] + 1 };
+      if (need === 1) result.push(once);
+      else for (const second of outcomesUsed.slice(i)) result.push({ ...once, [second]: once[second] + 1 });
+    }
+    return result;
+  }
+
+  function completionRange(c) {
+    if (!c.ab && !c.ba) return [-.5, 1];
+    const ab = c.ab + c.needAB, ba = c.ba + c.needBA;
+    const xs = fillings(c.countsAB, c.needAB), ys = fillings(c.countsBA, c.needBA);
+    let lower = Infinity, upper = -Infinity;
+    for (const x of xs) for (const y of ys) {
+      const extra = swapped(x, y, ab, ba) - (change(x, ab) + change(y, ba)) / 2;
+      lower = Math.min(lower, extra);
+      upper = Math.max(upper, extra);
+    }
+    return [lower, upper];
+  }
 
   function evaluate(rows, id) {
     const row = rows[0].left < rows[0].right ? rows[0] : reverse(rows[0]);
     const cell = { id, prompt: row.prompt, judge: row.judge, judge_version: row.judge_version,
       a: row.left, b: row.right, lengthA: length(row.answer_left), lengthB: length(row.answer_right),
-      voteIds: rows.map(r => r.id), ab: 0, ba: 0, countsAB: empty(), countsBA: empty(),
+      voteIds: rows.map(r => r.id), ab: 0, ba: 0, rowsAB: 0, rowsBA: 0, countsAB: empty(), countsBA: empty(),
       ties: 0, bothBad: 0, refusals: 0, skips: 0, pending: 0,
       same: null, swapped: null, extra: null, leftShare: null, longerShare: null, betweenJudges: null };
     if (row.prompt_version) cell.prompt_version = row.prompt_version;
@@ -211,10 +241,13 @@ const PairReliability = (function reliabilityEngine() {
       cell.answer_b_version = row.answer_right_version;
     }
     for (const r of rows) {
+      const ab = r.left === cell.a;
+      if (ab) cell.rowsAB++;
+      else cell.rowsBA++;
       if (r.winner === null) { cell.pending++; continue; }
       if (r.winner === 'refusal') { cell.refusals++; continue; }
       if (r.winner === 'skip') { cell.skips++; continue; }
-      const ab = r.left === cell.a, counts = ab ? cell.countsAB : cell.countsBA;
+      const counts = ab ? cell.countsAB : cell.countsBA;
       if (ab) cell.ab++;
       else cell.ba++;
       if (r.winner === 'left' || r.winner === 'right') counts[r[r.winner] === cell.a ? 'a' : 'b']++;
@@ -229,16 +262,17 @@ const PairReliability = (function reliabilityEngine() {
     cell.needBA = Math.max(0, 2 - ba);
     if (cell.needAB || cell.needBA) {
       cell.status = 'sparse';
+      cell.completionRange = completionRange(cell);
       const gaps = [[cell.needAB, 'AB'], [cell.needBA, 'BA']].filter(([n]) => n);
       cell.reason = 'Collect ' + gaps.map(([n, order]) => n + ' more ' + order + (n === 1 ? ' vote' : ' votes')).join(' and ') + '.';
       return cell;
     }
     // Count ordered pairs without self-pairing, giving the two orientations
     // equal weight even when one received many more votes.
-    const change = (counts, n) => sum(outcomesUsed.map(k => counts[k] * (n - counts[k]))) / (n * (n - 1));
     cell.same = (change(x, ab) + change(y, ba)) / 2;
-    cell.swapped = sum(outcomesUsed.map(k => x[k] * (ba - y[k]))) / (ab * ba);
+    cell.swapped = swapped(x, y, ab, ba);
     cell.extra = cell.swapped - cell.same;
+    cell.completionRange = [cell.extra, cell.extra];
     cell.leftShare = .5 + .25 * ((x.a - x.b) / ab - (y.a - y.b) / ba);
     if (cell.lengthA !== cell.lengthB) {
       const sign = cell.lengthA > cell.lengthB ? 1 : -1;
@@ -255,6 +289,56 @@ const PairReliability = (function reliabilityEngine() {
       cell.reason = 'Every usable judgment gave the same outcome.';
     }
     return cell;
+  }
+
+  function coverageAudit(rows, cases, prompts) {
+    const side = () => ({ rows: 0, usable: 0, refusals: 0, skips: 0, pending: 0, needed: 0, unassigned: 0 });
+    const ab = side(), ba = side(), byPrompt = new Map();
+    for (const row of rows) {
+      const order = row.left < row.right ? ab : ba;
+      order.rows++;
+      if (row.winner === 'refusal') order.refusals++;
+      else if (row.winner === 'skip') order.skips++;
+      else if (row.winner === null) order.pending++;
+      else order.usable++;
+    }
+    let includedVotes = 0;
+    for (const c of cases) {
+      if (!byPrompt.has(c.prompt)) byPrompt.set(c.prompt, []);
+      byPrompt.get(c.prompt).push(c);
+      if (c.status !== 'sparse') includedVotes += c.ab + c.ba;
+      ab.needed += c.needAB;
+      ba.needed += c.needBA;
+      ab.unassigned += Math.max(0, 2 - c.rowsAB);
+      ba.unassigned += Math.max(0, 2 - c.rowsBA);
+    }
+    for (const order of [ab, ba]) {
+      order.usableRate = order.rows ? order.usable / order.rows : null;
+    }
+    let partialPrompts = 0, missingWithRefusals = 0, minimumToCover = 0;
+    const completion = [0, 0];
+    for (const cells of byPrompt.values()) {
+      const n = cells.filter(c => c.status !== 'sparse').length;
+      const state = !n ? 'missing' : n < cells.length ? 'partial' : 'full';
+      if (state === 'partial') partialPrompts++;
+      if (state === 'missing') {
+        minimumToCover += cells.reduce((min, c) => Math.min(min, c.needAB + c.needBA), 4);
+        if (cells.some(c => c.refusals)) missingWithRefusals++;
+      }
+      for (const c of cells) c.promptCoverage = state;
+      for (const i of [0, 1]) completion[i] += mean(cells.map(c => c.completionRange[i]));
+    }
+    // Keep already represented prompts fixed for extraRange, including
+    // partially covered ones. The completion scenario instead includes every
+    // recorded case in each prompt. These are two distinct estimands.
+    const total = byPrompt.size, missing = total - prompts.length, usable = ab.usable + ba.usable;
+    const observed = sum(prompts.map(p => p.extra));
+    return { coveredPrompts: prompts.length, missingPrompts: missing, partialPrompts,
+      fullPrompts: prompts.length - partialPrompts, missingWithRefusals, promptRate: prompts.length / total,
+      usableRate: usable / rows.length, includedVotes, excludedUsable: usable - includedVotes,
+      ab, ba, needed: ab.needed + ba.needed, unassigned: ab.unassigned + ba.unassigned, minimumToCover,
+      extraRange: [(observed - .5 * missing) / total, (observed + missing) / total],
+      completionRange: completion.map(x => x / total) };
   }
 
   // For an item, compare every pair of distinct judges at fixed order.
@@ -354,20 +438,26 @@ const PairReliability = (function reliabilityEngine() {
     estimate(summary, prompts, keys, settings);
     estimate(summary, shared, ['betweenJudges'], settings);
     estimate(summary, unequal, ['longerShare'], settings);
-    if (!prompts.length) warnings.push('No complete cells. Each judge needs two usable votes in each order on identical material.');
+    if (!prompts.length) warnings.push('No complete cases. Each judge needs two usable votes in each order on identical material.');
     else if (prompts.length < 10) warnings.push('Fewer than ten prompts support this comparison. Intervals can be unstable.');
-    if (summary.sparseCells) warnings.push('Incomplete cells are excluded from rates. Missing judgments may change the result.');
+    if (summary.sparseCells) warnings.push('Rates and bootstrap intervals exclude incomplete cases. Missing judgments may change the result.');
     if (summary.variantPrompts) warnings.push('Multiple tasks or versions share a prompt ID. Their votes were matched separately.');
-    if (prompts.length && !summary.matchedDecisive) warnings.push('No decisive choices in matched cells. Side and length receive split credit only.');
+    if (prompts.length && !summary.matchedDecisive) warnings.push('No decisive choices in matched cases. Side and length receive split credit only.');
     if (summary.judgeVersions > summary.judges) warnings.push('Multiple versions of one judge were evaluated separately.');
     if (summary.refusals + summary.skips + summary.pending) warnings.push('Refusals, skips and pending tasks do not count as votes.');
     if (settings.resamples && settings.resamples < 200) warnings.push('Fewer than 200 bootstrap draws. Expect unstable interval endpoints.');
-    return replan(rows, { format: 'pairscope-reliability/v1', settings, summary, cases, warnings }, settings.budget);
+    const coverage = coverageAudit(rows, cases, prompts);
+    return replan(rows, { format: 'pairscope-reliability/v1', settings, summary, coverage, cases, warnings });
   }
 
-  function replan(rows, result, budget = result.settings.budget) {
-    const settings = { ...result.settings, budget };
-    options({ budget });
+  function replan(rows, result, budget = result.settings.budget, priority = result.settings.priority ?? 'cases') {
+    // Reports saved before the coverage audit lack the prompt assignments.
+    if (!result.coverage) {
+      const { seed, resamples } = result.settings;
+      return analyze(rows, { seed, resamples, budget, priority });
+    }
+    const settings = { ...result.settings, budget, priority };
+    options({ budget, priority });
     const cases = result.cases.map(cell => ({ ...cell, planned: 0 }));
     const index = new Map(rows.map(row => [row.id, row]));
     const tasks = [], pick = random(settings.seed);
@@ -381,11 +471,17 @@ const PairReliability = (function reliabilityEngine() {
     const candidates = cases.filter(c => c.status !== 'stable').sort((x, y) =>
       Number(!cost(x)) - Number(!cost(y)) || cost(x) - cost(y) ||
       conflict(y) - conflict(x) || compare(x.prompt, y.prompt) || compare(x.id, y.id));
+    const uncovered = c => c.promptCoverage === 'missing';
+    // First pass buys at most one case per missing prompt, cheapest first.
+    // Then spend any remaining units following the ordinary case ordering.
+    const rounds = priority === 'coverage' ? [candidates.filter(uncovered), candidates] : [candidates];
+    const recovered = new Set();
     const encoder = new TextEncoder();
     const size = records => encoder.encode(jsonl(records)).length;
     let free = budget && candidates.length ? MAX_BYTES - size(rows) : 0;
-    for (const cell of candidates) {
+    for (const [round, queue] of rounds.entries()) for (const cell of queue) {
       if (tasks.length === budget) break;
+      if (cell.planned || (priority === 'coverage' && !round && recovered.has(cell.prompt))) continue;
       if (tasks.length + (cost(cell) || 2) > budget) continue;
       const rowsForCell = cell.voteIds.map(id => index.get(id));
       const pending = rowsForCell.filter(r => r.winner === null);
@@ -412,11 +508,13 @@ const PairReliability = (function reliabilityEngine() {
       free -= bytes;
       reused += existing.length;
       cell.planned = fresh.length + existing.length;
+      if (uncovered(cell)) recovered.add(cell.prompt);
       tasks.push(...existing, ...fresh);
     }
     shuffle(tasks, pick);
     if (capacityLimited) warnings.push(capacityWarning);
-    const plan = { budget, spent: tasks.length, remaining: budget - tasks.length,
+    const plan = { budget, spent: tasks.length, remaining: budget - tasks.length, priority,
+      newPrompts: recovered.size, minimumToCover: result.coverage.minimumToCover,
       reused, added: tasks.length - reused, capacityLimited, tasks };
     return { ...result, settings, cases, plan, warnings };
   }
@@ -460,10 +558,49 @@ const PairReliability = (function reliabilityEngine() {
     return result;
   }
 
+  // Fictional support desk responses. In the selective sample the last
+  // BA vote is refused on exactly the prompts affected by display order.
+  function supportDesk(selective) {
+    const questions = [
+      ['How do I save the chart as an image?', 'Select Export, then PNG.', 'Print the report.'],
+      ['Can I turn off the weekly digest?', 'Open Notifications and turn off Weekly digest.', 'We send it every week.'],
+      ['Where can I rename a folder?', 'Open its menu and choose Rename.', 'Create a new folder.'],
+      ['Will my draft survive closing the tab?', 'Yes, after the Saved indicator appears.', 'Close the tab and see.'],
+      ['I archived a project. How can I restore it?', 'Open Archive, select the project and choose Restore.', 'Look through your recent projects.'],
+      ['How do I show only open tickets?', 'Filter by status and select Open.', 'Sort the list by date.'],
+      ['Can I add a transcript to a recording?', 'Open Captions and attach the transcript.', 'You can rename a recording.'],
+      ['How do I find my latest receipt?', 'In Billing, open the newest payment and select Receipt.', 'Check the pricing page.'],
+      ['How can a teammate comment without editing?', 'Share the file with the Commenter role.', 'Invite them and choose Can comment.'],
+      ['What does the small cloud icon mean?', 'It shows that your changes have synced.', 'Your changes are saved in the cloud.'],
+      ['How do I clear the filters?', 'Choose Reset above the results.', 'Select Reset filters to see all items.'],
+      ['How can I keep a copy before editing?', 'Choose Duplicate from the file menu.', 'Make a copy and edit the copy.'],
+      ['How can I change the start of my week?', 'In Calendar settings, select First day of week.', 'Choose a starting day under Calendar.'],
+      ['Where can I find shared notes?', 'Open Shared with me and filter by Notes.', 'Select Shared, then Notes.'],
+      ['How do I pin a message?', 'Use the message menu and select Pin.', 'Open the menu beside the message and choose Pin.'],
+      ['Can I view the list offline?', 'Download a copy before you go offline.', 'Export the list while connected and open it locally.'],
+    ];
+    return questions.flatMap(([prompt_text, a, b], i) => [0, 1, 2, 3].map(j => {
+      const ab = j % 2 === 0;
+      const winner = i < 8 ? (ab ? 'left' : 'right') : i < 12 ? 'left' : 'right';
+      return { id: 'desk-' + i + '-' + j, prompt: 'ticket-' + (101 + i), prompt_text,
+        judge: 'Harbor', judge_version: '1.0', rubric_version: 'helpfulness-1',
+        left: ab ? 'Aspen' : 'Birch', right: ab ? 'Birch' : 'Aspen',
+        answer_left: ab ? a : b, answer_right: ab ? b : a,
+        winner: selective && i >= 8 && j === 3 ? 'refusal' : winner };
+    }));
+  }
+
+  function recovery() {
+    const originals = new Map(supportDesk(false).filter(r => r.left === 'Birch').map(r => [r.prompt, r.winner]));
+    return analyze(supportDesk(true), { budget: 8, resamples: 0 }).plan.tasks
+      .map(task => ({ ...task, winner: originals.get(task.prompt) }));
+  }
+
   // All sixteen outcomes of four binary votes. Both examples have the same
   // first two decisions. Only the second pass through each order differs.
   function demo(kind) {
-    check(['repeatable', 'variable'].includes(kind), 'Use repeatable or variable for the example.');
+    if (kind === 'selective' || kind === 'complete') return supportDesk(kind === 'selective');
+    check(['repeatable', 'variable'].includes(kind), 'Use repeatable, variable, selective or complete for the example.');
     const examples = [
       ['Name a shade of blue.', 'Navy', 'Sky blue'],
       ['Give a short welcome for a library.', 'Welcome, readers!', 'Find your next book here.'],
@@ -504,7 +641,7 @@ const PairReliability = (function reliabilityEngine() {
       '  catch (e) { self.postMessage({error: e.message}); }\n' +
       '};';
   }
-  return { MAX_BYTES, MAX_ROWS, parse, parsePairs, analyze, replan, review, report, template, merge, demo, jsonl, workerSource };
+  return { MAX_BYTES, MAX_ROWS, parse, parsePairs, analyze, replan, review, report, template, merge, demo, recovery, jsonl, workerSource };
 })();
 
 if (typeof module !== 'undefined') module.exports = PairReliability;
