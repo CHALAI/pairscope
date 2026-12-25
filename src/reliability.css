@@ -41,7 +41,9 @@
 #judgeGap strong { font:600 19px/1.35 Inter, "Segoe UI", Arial, sans-serif; letter-spacing:normal; margin:6px 0 }
 #judge #judgeInterval { color:#c7d7ff; font-size:14px }
 #judge #judgeExplanation { color:white; margin-top:13px; font-size:15px }
-#judgeWarnings:not(:empty) { margin-top:14px; background:#fff4dd; border-radius:10px; padding:11px 16px }
+.judgeCaution { margin:12px 0; background:#fff4dd; border-radius:10px; padding:10px 16px; font-size:14px }
+.judgeCaution summary { color:#75460e; font-weight:550 }
+#judgeWarnings:not(:empty) { margin-top:6px }
 #judgeWarnings p { color:#75460e }
 .judgeMore { font-size:14px; margin:15px 0 18px }
 .judgeMore summary { font-weight:550; color:var(--deep) }
@@ -190,4 +192,97 @@ button.judgeRow { min-width:0; width:100%; border-radius:0; border:0; border-top
   .judgeRound button { font-size:13px }
   #judgeSource { letter-spacing:.4px }
   .judgeQueue .panelPager { font-size:12px }
+}
+
+/* Show how many prompts survive the repeat requirement, separately from the
+   bootstrap interval on those prompts. */
+#judgeExamples button { gap:0 }
+#judgeExamples button > span { white-space:pre }
+#judgeReach { margin-bottom:16px; padding-block:17px 12px }
+#judgeDesk { display:flex; gap:0; border-radius:9px; background:#eef0f4; padding:3px }
+#judgeDesk button { color:var(--slate); background:none; min-height:32px; border:0; border-radius:7px; padding-inline:15px }
+#judgeDesk [aria-pressed=true] { color:white; background:var(--blue) }
+#judgeDesk [aria-pressed=false]:hover { color:var(--deep); background:#e3e8fc }
+.reachGrid { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:32px; margin-top:12px; align-items:center }
+.reachBar { display:grid; grid-template-columns:122px minmax(40px,1fr) auto 56px; align-items:center; gap:12px; margin:0 0 11px }
+.reachBar > b { font-weight:550 }
+.reachBar > span:not(.reachTrack) { font-size:13px; color:var(--slate); min-width:58px; text-align:right }
+.reachBar strong { font-size:17px; color:var(--green); text-align:right; letter-spacing:-.025em }
+.reachTrack { display:block; border-radius:4px; overflow:hidden; height:16px; background:repeating-linear-gradient(-45deg,#f6e6c9 0 4px,#efd1a1 4px 6px) }
+.reachTrack i { display:block; height:100%; background:#12806e }
+#judgeReachReason { margin-top:13px; font-size:14px }
+.reachRange { align-self:stretch; padding:15px 20px; background:#fff5e4; border-radius:10px; color:#824605; display:flex; flex-direction:column; justify-content:center }
+.reachRange strong { display:block; font:500 clamp(31px,3.2vw,40px)/1.12 var(--serif); letter-spacing:-.045em; margin:2px 0 5px }
+#judge #judgeRangeNote { font-size:13px; color:#67451a }
+#judgeReach.complete .reachRange { background:#e7f6f2; color:var(--green) }
+#judge #judgeReach.complete #judgeRangeNote { color:#295850 }
+.reachLinks { display:flex; gap:18px; float:right }
+.reachLinks button.quiet { color:var(--deep); min-height:36px; padding:0; font-size:13px }
+.reachLinks button.quiet:hover, #judgeReachDetails summary:hover { text-decoration:underline }
+#judgeReachDetails { font-size:14px; margin:5px 0 0 }
+#judgeReachDetails summary { color:var(--deep); font-size:13px; font-weight:550; padding:8px 0; width:fit-content }
+#judgeReachDetails > p { max-width:95ch; margin:9px 0 }
+#judgeOrderCounts { clear:both; display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:8px 0 12px; color:var(--ink) }
+#judgeOrderCounts > div { background:#f4f5f8; padding:10px 14px; border-radius:8px }
+#judgeOrderCounts p { font-size:13px; margin-top:4px }
+#judge .pickMissing { background:#fff0d5; color:#854614 }
+#judge .judgePattern.sparse { color:#844a0e }
+#judgeHeading, #judgePlanTitle { scroll-margin-top:16px }
+#judgePriorityLabel { margin:8px 0 13px; font-size:13px; font-weight:550 }
+#judge #judgePriority { min-height:0; width:16px; height:16px; cursor:pointer; margin:0; padding:0 }
+#judgePractice { margin-top:12px; text-align:center }
+#judgePractice button { border:1px solid #c7d0fb; background:#f4f6ff; color:var(--deep); width:100% }
+#judgePractice button:hover { background:#e2e9ff }
+#judgePractice p { margin-top:6px }
+@media (max-width:990px) {
+  .reachGrid { gap:15px; grid-template-columns:minmax(0,1.3fr) minmax(280px,1fr) }
+  .reachBar { gap:7px; grid-template-columns:113px minmax(40px,1fr) auto 49px; font-size:13px }
+  .reachBar strong { font-size:15px }
+  .reachRange { padding:14px }
+  #judgeReachReason { font-size:13px }
+}
+@media (max-width:780px) {
+  .reachGrid { grid-template-columns:minmax(0,1fr); gap:12px }
+  .reachLinks { float:none; gap:7px 16px; margin-top:4px; flex-wrap:wrap }
+  #judgeReachDetails { margin-top:0 }
+  #judgeReachDetails summary { padding:5px 0 }
+  #judgeReach { margin-bottom:10px }
+  .reachRange strong { font-size:31px }
+  #judgeOrderCounts { grid-template-columns:minmax(0,1fr); gap:8px }
+}
+@media (max-width:585px) {
+  #judgeExamples button > span { display:none }
+  .reachBar { gap:6px; grid-template-columns:1fr auto auto; margin-bottom:9px }
+  .reachBar strong { min-width:55px }
+  .reachTrack { grid-column:1/-1; grid-row:2; height:11px }
+  #judgeDesk { width:100% }
+  #judgeDesk button { padding-inline:4px; flex:1; font-size:13px }
+  #judgeReachReason { margin-top:9px }
+  .reachRange { padding:12px 14px; font-size:13px }
+  .reachRange strong { font-size:29px }
+  #judgeExamples button { padding-inline:3px }
+}
+@media (max-width:370px) {
+  .reachLinks { gap:0 7px }
+  .reachLinks button.quiet { font-size:12px; min-height:31px }
+  #judgeExamples button { font-size:12px }
+  #judgeSource { font-size:10px }
+}
+#judgeBounds { --label:256px; --value:140px; --gap:16px; margin:14px 0 0 }
+.reachBound { display:grid; grid-template-columns:var(--label) minmax(0,1fr) var(--value); gap:var(--gap); align-items:center; padding:5px 0 }
+.reachBound b { color:var(--ink); font-size:13px; font-weight:550 }
+.reachBound strong { text-align:right; color:#824605 }
+.reachBound > span { display:block; height:10px; border-radius:5px; background:#eceef3; position:relative }
+.reachBound > span::after { position:absolute; left:33.333%; width:1px; top:-4px; bottom:-4px; background:#464d5c; content:"" }
+.reachBound i { position:absolute; display:block; height:10px; border-radius:5px; background:#d58a20; min-width:2px }
+#judgeFixedRange i { background:#12806e }
+#judgeFixedRange strong { color:var(--green) }
+.reachScale { display:flex; justify-content:space-between; position:relative; font-size:12px; color:var(--slate);
+  margin:0 calc(var(--value) + var(--gap)) 12px calc(var(--label) + var(--gap)) }
+.reachScale span:nth-child(2) { position:absolute; left:33.333%; transform:translateX(-50%) }
+#judgeBounds p { max-width:95ch }
+@media (max-width:760px) {
+  .reachBound { grid-template-columns:minmax(0,1fr) auto; padding:7px 0; gap:6px }
+  .reachBound span { grid-column:1/-1; grid-row:2 }
+  .reachScale { margin-inline:0 }
 }

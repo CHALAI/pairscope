@@ -102,3 +102,69 @@ test('a filtered plan must fit when the remaining judges return to the merged fi
   assert.equal(view.fitsOriginal(R, [...all, plan.tasks[0]], rows, plan), false);
   assert.equal(view.fitsOriginal(R, all, rows, { spent: 0, added: 0 }), true);
 });
+
+test('the support desk fixtures match the observed and complete tabs and scripted follow-ups', () => {
+  for (const demo of ['selective', 'complete', 'recovery']) {
+    const rows = demo === 'recovery' ? R.recovery() : R.demo(demo);
+    assert.equal(R.jsonl(rows), read('examples/reliability/' + demo + '.jsonl'));
+  }
+  const votes = R.demo('selective');
+  const observed = R.analyze(votes);
+  const full = R.analyze(R.demo('complete'));
+  const text = view.coverageText(observed.summary, observed.coverage, 'selective');
+  assert.equal(text.title, '8 of 16 prompts left out');
+  assert.match(text.reason, /24 usable votes/);
+  assert.equal(view.gapRange(observed.coverage.extraRange), '−25 to +50 pp');
+  assert.equal(view.gapRange(observed.coverage.completionRange), '0 to +50 pp');
+  assert.equal(view.gapRange(full.coverage.completionRange), '+50 pp');
+  assert.equal(view.coverageText(full.summary, full.coverage, 'complete').title, 'Every prompt is covered');
+  assert.match(read('index.html'), /id="judgeSelective"/);
+  assert.match(build(), /location.hash === '#coverage'/);
+});
+
+test('all supported preview budgets use exactly the issued rows and preserve original refusals', () => {
+  const rows = R.demo('selective');
+  for (const priority of ['coverage', 'cases']) {
+    for (const budget of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10000]) {
+      const { plan } = R.analyze(rows, { budget, priority });
+      const ids = new Set(plan.tasks.map(t => t.id));
+      const answers = R.recovery().filter(t => ids.has(t.id));
+      assert.equal(answers.length, plan.spent);
+      const result = R.analyze(R.merge(rows, answers, { budget, priority }));
+      assert.equal(result.summary.refusals, 8);
+      assert.equal(result.coverage.coveredPrompts, 8 + plan.newPrompts);
+      assert.equal(result.coverage.missingPrompts, 8 - plan.spent);
+      if (budget === 4) {
+        assert.equal(view.points(result.summary.extra), '+33.3');
+        assert.equal(view.gapRange(result.coverage.completionRange), '+25 to +50 pp');
+      }
+    }
+  }
+});
+
+test('coverage filters distinguish absent prompts from incomplete cases on represented prompts', () => {
+  const rows = R.demo('selective');
+  const other = R.demo('complete').slice(-4).map(r => ({ ...r, id: 'other-' + r.id, judge: 'Other' }));
+  const report = R.analyze([...rows, ...other]);
+  const matching = filter => report.cases.filter(c => view.matches(c, filter, ''));
+  assert.equal(matching('missing').length, 7);
+  assert.equal(matching('sparse').length, 8);
+  assert.equal(matching('partial').length, 2);
+  assert.equal(matching('refusal').length, 8);
+  assert.ok(matching('partial').every(c => c.prompt === 'ticket-116'));
+  const empty = R.analyze([rows.at(-1)]);
+  assert.equal(empty.summary.extra, null);
+  assert.match(view.coverageText(empty.summary, empty.coverage).note, /No estimate/);
+  assert.equal(view.gapRange(empty.coverage.completionRange), '−50 to +100 pp');
+});
+
+test('coverage notes distinguish uncertainty about the sign from a missing estimate', () => {
+  const selective = R.analyze(R.demo('selective'));
+  const text = range => view.coverageText(selective.summary,
+    { ...selective.coverage, completionRange: range });
+  assert.match(text([-.2, .4]).note, /Either direction/);
+  assert.match(text([0, .4]).note, /gap of zero/);
+  assert.match(text([.1, .2]).note, /more changes after a swap/);
+  assert.match(text([-.2, -.1]).note, /more changes in the same order/);
+  assert.match(text([0, .5]).reason, /refusal appears on 8 of 8 missing prompts/);
+});

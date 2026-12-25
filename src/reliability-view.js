@@ -14,17 +14,67 @@ const judgeDisplay = (() => {
     if (vote.winner === 'left' || vote.winner === 'right') return vote[vote.winner] === a ? 'A' : 'B';
     return { tie: 'Tie', both_bad: 'Both bad', refusal: 'Refusal', skip: 'Skip', null: 'Pending' }[vote.winner];
   };
+  const gapRange = ([low, high]) => {
+    const a = points(low), b = points(high);
+    if (low !== high && a === b) return '≈' + a + ' pp';
+    return (a === b ? a : a + ' to ' + b) + ' pp';
+  };
+  const deskDemo = demo => ['selective', 'complete', 'recovered'].includes(demo);
+  function coverageText(s, c, demo) {
+    const title = c.missingPrompts
+      ? count(c.missingPrompts) + ' of ' + quantity(s.prompts, 'prompt') + ' left out'
+      : c.partialPrompts ? quantity(c.partialPrompts, 'prompt') + ' only partly covered' : 'Every prompt is covered';
+    const measured = s.extra == null ? 'No estimate yet.' : 'The current gap is ' + points(s.extra) + ' pp.';
+    let reason = count(c.includedVotes) + ' of ' + quantity(s.usable, 'usable vote') + ' counted.';
+    if (demo === 'selective') {
+      reason = 'The judge declined the last vote on eight support tickets. That excluded 24 usable votes on those tickets.';
+    } else if (demo === 'complete') {
+      reason = 'On the eight restored tickets, the judge always picked the left answer on four and the right answer on four.';
+    } else if (demo === 'recovered') {
+      reason = quantity(s.rows - 64, 'scripted follow-up') + ' added. The eight original refusals stay in the file.';
+    } else if (c.missingWithRefusals) {
+      reason += ' A refusal appears on ' + count(c.missingWithRefusals) + ' of ' + quantity(c.missingPrompts, 'missing prompt') + '.';
+    } else if (c.partialPrompts) {
+      reason += ' On ' + quantity(c.partialPrompts, 'prompt') + ', only some judge or answer combinations qualified.';
+    } else if (c.excludedUsable) {
+      reason += ' The other ' + count(c.excludedUsable) + ' came from incomplete cases.';
+    } else if (c.missingPrompts) {
+      reason += ' Each case needs two usable votes per order.';
+    } else {
+      reason += ' Every case has two or more usable votes in each order.';
+    }
+    let note = 'All recorded prompts contribute to this difference between swapped and same-order disagreement.';
+    if (demo === 'selective') {
+      note = 'On covered tickets, swapping adds 0 percentage points of disagreement. Eight new votes could raise that gap to 50 points.';
+    } else if (c.needed) {
+      const [low, high] = c.completionRange;
+      const implication = low < 0 && high > 0 ? 'Either direction is possible.'
+        : low > 0 ? 'Every completion gives more changes after a swap.'
+        : high < 0 ? 'Every completion gives more changes in the same order.'
+        : 'A gap of zero is possible.';
+      note = measured + ' Completing every case takes ' + quantity(c.needed, 'more usable vote') + '. ' + implication;
+    } else if (deskDemo(demo)) {
+      note = 'With refusals the gap was 0 pp. With all 16 tickets, swapping changes the verdict half the time.';
+    }
+    return { title, reason, note };
+  }
   function explanation(s, demo) {
     if (s.extra == null) return 'Collect two usable votes in each order from the same judge and version on the same pair.';
     if (demo === 'repeatable') return 'This judge always repeats a pick in the same order. Swapping the answers changes the pick on 8 of 16 prompts.';
     if (demo === 'variable') return 'Still 50% after a swap. This judge changes picks just as often when the order stays the same.';
+    if (demo === 'selective') return 'The interval only uses the eight covered tickets. Select All 64 votes to reveal the pattern on the other eight.';
+    if (demo === 'complete') return 'Eight tickets still favor the same answer. On the other eight, swapping the answers changes the winner every time.';
+    if (s.sparseCells) return 'Only cases with two usable votes in each order count here. Missing verdicts could change the conclusion.';
     if (!s.extraInterval) return 'The gap is descriptive. Include more independent prompts with repeated votes in both orders.';
     if (s.extraInterval[0] <= 0 && s.extraInterval[1] >= 0) return 'The interval includes zero. Ordinary variation could explain the observed gap.';
     if (s.extraInterval[1] < 0) return 'Verdicts changed more often within the same order. Check repeatability before interpreting the swap rate.';
     return 'Verdicts changed more often across orders. Check those prompts for other differences before attributing the gap to order.';
   }
   function matches(item, filter, search) {
-    if (filter === 'planned' ? !item.planned : filter !== 'all' && item.status !== filter) return false;
+    if (filter === 'planned' && !item.planned) return false;
+    if (filter === 'refusal' && !item.refusals) return false;
+    if ((filter === 'missing' || filter === 'partial') && item.promptCoverage !== filter) return false;
+    if (Object.hasOwn(patterns, filter) && item.status !== filter) return false;
     return !search || [item.prompt, item.prompt_text, item.a, item.b, item.judge, item.judge_version]
       .some(value => value && value.toLowerCase().includes(search));
   }
@@ -51,11 +101,13 @@ const judgeDisplay = (() => {
       throw new Error('These votes overlap your blind comparison. Reveal the models in Results first.');
     }
   }
-  return { both, fitsOriginal, quantity, count, patterns, symbol, percent, points, interval, pick, explanation, matches, guard };
+  return { both, fitsOriginal, quantity, count, patterns, symbol, percent, points, gapRange, coverageText,
+    deskDemo, interval, pick, explanation, matches, guard };
 })();
 
 function reliabilityView({ $, element, download, confirmAction, activeSession }) {
-  const { both, fitsOriginal, quantity, count, patterns, symbol, percent, points, interval, pick, explanation, matches, guard } = judgeDisplay;
+  const { both, fitsOriginal, quantity, count, patterns, symbol, percent, points, gapRange, coverageText,
+    deskDemo, interval, pick, explanation, matches, guard } = judgeDisplay;
   const engine = PairReliability;
   const parser = workerTask(engine), analysis = workerTask(engine);
   const pageSize = 6;
@@ -65,7 +117,10 @@ function reliabilityView({ $, element, download, confirmAction, activeSession })
   const person = r => r.judge + ' · ' + r.judge_version;
   const key = r => JSON.stringify([r.judge, r.judge_version]);
   let initial = true, merging, demo, all, rows, report, cases, visible, pending, pairs, first, index;
-  const toggles = { repeatable: $('judgeRepeatable'), variable: $('judgeVariable') };
+  const toggles = { repeatable: $('judgeRepeatable'), variable: $('judgeVariable'), selective: $('judgeSelective') };
+  const reportButtons = [$('judgeReport'), $('judgeMobileReport'), $('judgeCoverageExport')];
+  const priority = () => $('judgePriority').checked ? 'coverage' : 'cases';
+  const link = () => deskDemo(demo) ? '#coverage' : '#reliability';
 
   function rate(label, value, limits, className) {
     const line = element('div', '', 'judgeRate ' + className);
@@ -92,7 +147,77 @@ function reliabilityView({ $, element, download, confirmAction, activeSession })
     return line;
   }
 
+  function reachBar(label, n, total) {
+    const row = element('div', '', 'reachBar');
+    const track = element('span', '', 'reachTrack');
+    track.setAttribute('aria-hidden', 'true');
+    const fill = element('i');
+    fill.style.width = (100 * n / total) + '%';
+    track.append(fill);
+    row.append(element('b', label), track, element('span', count(n) + ' / ' + count(total)),
+      element('strong', percent(n / total)));
+    return row;
+  }
+  function rangeBar(label, limits) {
+    // Both sensitivity checks use the same theoretical limits, in fractions.
+    const position = value => (value + .5) * 100 / 1.5;
+    const [lower, upper] = limits;
+    const line = element('div', '', 'reachBound');
+    const rail = element('span');
+    const band = element('i');
+    rail.setAttribute('aria-hidden', 'true');
+    band.style.left = position(lower) + '%';
+    band.style.width = (position(upper) - position(lower)) + '%';
+    rail.append(band);
+    line.append(element('b', label), rail, element('strong', gapRange(limits)));
+    return line;
+  }
+  function reach(s, c) {
+    const example = deskDemo(demo);
+    $('judgeReach').hidden = !example && !s.sparseCells && s.rows === s.usable;
+    $('judgeDesk').hidden = !example;
+    if ($('judgeReach').hidden) return;
+    $('judgeReach').classList.toggle('complete', !c.needed);
+    $('judgeObserved').setAttribute('aria-pressed', String(demo === 'selective'));
+    $('judgeComplete').setAttribute('aria-pressed', String(demo === 'complete'));
+    const text = coverageText(s, c, demo);
+    $('judgeReachTitle').textContent = text.title;
+    $('judgeReachBars').replaceChildren(reachBar('Usable votes', s.usable, s.rows),
+      reachBar('Covered prompts', c.coveredPrompts, s.prompts));
+    $('judgeReachReason').textContent = text.reason;
+    $('judgeRangeTitle').textContent = c.needed ? 'Possible extra change after a swap' : 'Extra change with full coverage';
+    $('judgeCompletion').textContent = gapRange(c.completionRange);
+    $('judgeRangeNote').textContent = text.note;
+    $('judgeMissing').hidden = $('judgePlanGaps').hidden = !c.needed;
+    $('judgeMissing').textContent = c.missingPrompts ? 'Inspect missing prompts' : 'Inspect incomplete cases';
+    $('judgeReachDetails').open = false;
+    const orders = $('judgeOrderCounts');
+    orders.replaceChildren();
+    for (const [name, o] of [['AB', c.ab], ['BA', c.ba]]) {
+      const line = element('div');
+      line.append(element('b', name + ' order · ' + count(o.usable) + ' of ' + count(o.rows) + ' usable'),
+        element('p', quantity(o.refusals, 'refusal') + ' · ' + quantity(o.skips, 'skip') + ' · ' +
+          count(o.pending) + ' pending · ' + count(o.needed) + ' needed'));
+      orders.append(line);
+    }
+    $('judgeMissingCounts').textContent = quantity(c.fullPrompts, 'fully covered prompt') + ' · ' +
+      count(c.partialPrompts) + ' partly covered · ' + count(c.missingPrompts) + ' missing. ' +
+      'AB puts answer A first. BA puts B first. A prompt counts when at least one case has two usable votes per order. ' +
+      quantity(c.includedVotes, 'vote') + ' counted.' +
+      (c.excludedUsable ? ' Incomplete cases held ' + quantity(c.excludedUsable, 'other usable vote') + '.' : '') +
+      (c.unassigned ? ' No trial was recorded for ' + quantity(c.unassigned, 'required slot') + '.' : '');
+    $('judgeBounds').hidden = !c.needed;
+    if (c.needed) {
+      $('judgeBroadRange').replaceChildren(rangeBar('Allow any result on missing prompts', c.extraRange));
+      $('judgeFixedRange').replaceChildren(rangeBar('Keep every usable vote', c.completionRange));
+    }
+    $('judgeTightRange').textContent = c.needed
+      ? 'The second check fills each case to the minimum in each order, including cases on partly covered prompts. These ranges show possible outcomes. The 95% intervals below reflect resampling covered prompts only.'
+      : 'The 95% intervals below describe resampling across prompts. All recorded cases already have enough votes.';
+  }
+
   function summary(s) {
+    reach(s, report.coverage);
     $('judgeBars').replaceChildren(rate('Same order', s.same, s.sameInterval, 'same'),
       rate('Swapped order', s.swapped, s.swappedInterval, 'swapped'));
     $('judgeGap').replaceChildren();
@@ -128,6 +253,7 @@ function reliabilityView({ $, element, download, confirmAction, activeSession })
       const value = pick(vote, item.a);
       const token = element('span', symbol[value], 'judgePick');
       if (value === 'A' || value === 'B') token.classList.add('pick' + value);
+      if (['Skip', 'Refusal', 'Pending'].includes(value)) token.classList.add('pickMissing');
       token.title = value;
       token.setAttribute('aria-label', value);
       group.append(token);
@@ -149,7 +275,8 @@ function reliabilityView({ $, element, download, confirmAction, activeSession })
       const label = element('span', '', 'judgePrompt');
       label.append(element('bdi', item.prompt_text || item.prompt),
         element('small', (item.prompt_text ? item.prompt + ' · ' : '') + person(item)));
-      const pattern = element('span', patterns[item.status], 'judgePattern ' + item.status);
+      const pattern = element('span', item.status === 'sparse' ? 'Needs ' + (item.needAB + item.needBA) : patterns[item.status],
+        'judgePattern ' + item.status);
       button.append(label, picks(item, true), picks(item, false), pattern);
       button.onclick = () => inspect(i);
       body.append(button);
@@ -180,7 +307,7 @@ function reliabilityView({ $, element, download, confirmAction, activeSession })
       block.append(label, answer);
       answers.append(block);
     }
-    const pattern = item.same == null ? '' : ' Same order ' + percent(item.same) + ' · Swapped ' + percent(item.swapped) + '.';
+    const pattern = item.same == null ? ' Possible gap in this case after completion · ' + gapRange(item.completionRange) + '.' : ' Same order ' + percent(item.same) + ' · Swapped ' + percent(item.swapped) + '.';
     const peers = item.betweenJudges == null ? '' : ' Disagreement with other judges ' + percent(item.betweenJudges) + '.';
     $('judgeReason').textContent = item.reason + pattern + peers + (item.planned && $('judgeApply').disabled ? ' Next round · ' + quantity(item.planned, 'vote') + '.' : '');
     const evidence = $('judgeEvidence');
@@ -221,47 +348,84 @@ function reliabilityView({ $, element, download, confirmAction, activeSession })
     const warnings = [...report.warnings];
     if (!fits) warnings.push('These tasks cannot be added to the full file. Split it by prompt or reduce the budget first.');
     if (report.summary.judgeVersions > 1000) warnings.push('More than 1,000 judge configurations. Showing the pooled analysis only.');
+    $('judgeCaution').hidden = !warnings.length;
+    $('judgeCaution').open = !fits || capacityLimited || !deskDemo(demo);
+    const matched = report.summary.matchedPrompts;
+    $('judgeCautionTitle').textContent = !matched ? 'More votes are needed to estimate a gap'
+      : matched < 10 ? 'Few prompts support the estimates. Check the limitations.'
+      : 'Check the limitations of these estimates';
     $('judgeWarnings').replaceChildren(...warnings.map(w => element('p', w)));
     $('judgeSpent').textContent = quantity(spent, 'vote') + ' scheduled · ' + count(remaining) + ' unused';
     const groups = cases.filter(c => c.planned);
     const n = groups.filter(c => c.status === 'sparse').length;
     const lines = [];
-    if (n) lines.push('Complete ' + quantity(n, 'incomplete case'));
+    const c = report.coverage;
+    $('judgePriorityLabel').hidden = !c.missingPrompts && !$('judgePriority').checked;
+    $('judgePlanHint').textContent = (c.missingPrompts
+      ? 'To cover all prompts, collect at least ' + quantity(c.minimumToCover, 'additional usable vote') + '. ' : '') +
+      (report.settings.priority === 'coverage' ? 'Cover distinct missing prompts first, then fill other gaps.' :
+        'Fill the smallest gaps first, then repeat both orders for conflicting verdicts.');
+    if (c.missingPrompts) lines.push('If all votes count · ' +
+      count(c.coveredPrompts + report.plan.newPrompts) + ' of ' + quantity(report.summary.prompts, 'prompt') + ' covered');
+    if (n) lines.push('Fill gaps in ' + quantity(n, 'case'));
     if (groups.length > n) lines.push('Repeat ' + quantity(groups.length - n, 'conflicting case'));
     if (spent) lines.push(quantity(reused, 'pending task') + ' reused · ' + count(added) + ' new');
     else if (capacityLimited) lines.push('Split the file by prompt before issuing repeats.');
     else lines.push(cases.every(c => c.status === 'stable') ? 'All cases are consistent.' : 'Increase the budget to cover a full set of repeats.');
     $('judgeAllocation').replaceChildren(...lines.map(line => element('div', line)));
+    $('judgePractice').hidden = demo !== 'selective' || !spent;
+    $('judgeSimulate').textContent = 'Try ' + quantity(spent, 'example result');
     $('judgePlanned').disabled = !spent;
     $('judgeDownload').disabled = !spent || !fits;
     $('judgeMerge').disabled = !spent && !report.summary.pending;
-    $('judgeScheduled').disabled = $('judgeMobileReport').disabled = $('judgeReport').disabled = false;
+    for (const button of reportButtons) button.disabled = false;
+    $('judgeScheduled').disabled = false;
     $('judgeApply').disabled = true;
   }
-  budget.oninput = () => {
+  budget.oninput = $('judgePriority').onchange = () => {
+    $('judgePractice').hidden = true;
     $('judgeMerge').disabled = $('judgePlanned').disabled = $('judgeDownload').disabled = true;
     $('judgeApply').disabled = false;
-    $('judgeScheduled').disabled = $('judgeMobileReport').disabled = $('judgeReport').disabled = $('judgeExport').disabled = true;
+    for (const button of reportButtons) button.disabled = true;
+    $('judgeScheduled').disabled = $('judgeExport').disabled = true;
     $('judgeAllocation').replaceChildren();
     if (filter.value === 'planned') {
       filter.value = 'all';
       list();
     }
-    $('judgeSpent').textContent = 'Update to apply this budget.';
+    $('judgeSpent').textContent = 'Update to apply the new plan.';
   };
   $('judgeApply').onclick = () => {
     if (!budget.reportValidity()) return;
     try {
-      report = engine.replan(rows, report, Number(budget.value));
+      report = engine.replan(rows, report, Number(budget.value), priority());
       review();
     } catch (error) { $('judgeSpent').textContent = error.message; }
   };
-  $('judgePlanned').onclick = () => {
-    filter.value = 'planned';
+  function focusCases(kind) {
+    filter.value = kind;
     query.value = '';
     list();
     filter.focus();
     $('judgeHeading').scrollIntoView({ block: 'start' });
+  }
+  $('judgePlanned').onclick = () => focusCases('planned');
+  $('judgeMissing').onclick = () => focusCases(report.coverage.missingPrompts ? 'missing' : 'sparse');
+  $('judgePlanGaps').onclick = () => {
+    budget.focus({ preventScroll: true });
+    $('judgePlanTitle').scrollIntoView({ block: 'start' });
+  };
+  $('judgeSimulate').onclick = () => {
+    if (demo !== 'selective' || !report?.plan.spent || !$('judgeApply').disabled) return;
+    try {
+      const issued = new Set(report.plan.tasks.map(r => r.id));
+      const answers = engine.recovery().filter(r => issued.has(r.id));
+      if (answers.length !== issued.size) throw new Error('The sample returns do not match this plan.');
+      const updated = engine.merge(rows, answers, { budget: report.plan.budget, priority: priority() });
+      load(updated, 'recovered', '', report.plan.budget, priority());
+      $('judgeTitle').focus({ preventScroll: true });
+      window.scrollTo(0, 0);
+    } catch (error) { $('judgeSpent').textContent = error.message; }
   };
   $('judgeDownload').onclick = () => confirmAction('Download the next round?',
     'These tasks include prompt IDs, model names, judge details and full answers. Run each task once. Set winner and use Add results with this same plan.',
@@ -269,12 +433,15 @@ function reliabilityView({ $, element, download, confirmAction, activeSession })
   $('judgeExport').onclick = () => confirmAction('Export ' + quantity(visible.length, 'case') + '?',
     'Exports all pages matching your filters, including prompts, answers, model names, judge details and individual votes. Keep this file private.',
     'Export JSON', () => json('judge-review', visible));
+  $('judgeCoverageExport').onclick = () => confirmAction('Export coverage totals?',
+    'Includes rates, coverage, ranges, settings and planned counts for the selected judges. Names, IDs, individual cases and answer text stay out of the file. Small groups may still be recognizable.',
+    'Export JSON', () => json('coverage', engine.coverageReport(report)));
   $('judgeMobileReport').onclick = $('judgeReport').onclick = () => confirmAction('Export this judge check?',
     'The report includes results, case counts, model and judge names, IDs and the current plan for the selected judges. It omits prompt text and answers. Review filters do not limit this file.',
     'Export JSON', () => json('judge-report', engine.report(report)));
 
   function review() {
-    const order = { unstable: 0, order: 1, sparse: 2, stable: 3 };
+    const order = { sparse: 0, unstable: 1, order: 2, stable: 3 };
     cases = engine.review(rows, report).sort((a, b) => order[a.status] - order[b.status]);
     plan();
     list();
@@ -282,12 +449,14 @@ function reliabilityView({ $, element, download, confirmAction, activeSession })
   function interrupt(message) {
     analysis.stop();
     report = cases = visible = null;
-    $('judgeOutput').hidden = $('judgeStop').hidden = $('judgeMobileReport').disabled = $('judgeReport').disabled = true;
+    for (const button of reportButtons) button.disabled = true;
+    $('judgeOutput').hidden = $('judgeStop').hidden = true;
     $('judgeRetry').hidden = !all;
     $('judgeStatus').className = '';
     $('judgeStatus').textContent = message;
     for (const id of ['judgeList', 'judgeBars', 'judgeWarnings', 'judgeAllocation', 'judgeMetrics',
-      'judgeGap', 'judgeInterval', 'judgeExplanation', 'judgeCoverage', 'judgeRange', 'judgeSpent']) $(id).replaceChildren();
+      'judgeOrderCounts', 'judgeMissingCounts', 'judgeBroadRange', 'judgeFixedRange', 'judgeTightRange', 'judgeReachTitle', 'judgePlanHint',
+      'judgeRangeNote', 'judgeReachBars', 'judgeReachReason', 'judgeCompletion', 'judgeGap', 'judgeInterval', 'judgeExplanation', 'judgeCoverage', 'judgeRange', 'judgeSpent']) $(id).replaceChildren();
   }
   function run() {
     interrupt('Checking repeated votes…');
@@ -297,32 +466,36 @@ function reliabilityView({ $, element, download, confirmAction, activeSession })
     filter.value = 'all';
     $('judgeMore').open = demo === 'both';
     rows = select.value ? all.filter(r => key(r) === select.value) : all;
-    const options = { resamples: 500, seed: 73129, budget: budget.checkValidity() ? Number(budget.value) : 8 };
+    const options = { resamples: 500, seed: 73129, priority: priority(), budget: budget.checkValidity() ? Number(budget.value) : 8 };
     budget.value = String(options.budget);
     analysis.run({ rows, options }, ({ result }) => {
       report = result;
       const s = report.summary;
-      $('judgeSource').textContent = (demo ? 'Synthetic example' : 'Local data') +
-        '  /  ' + quantity(s.prompts, 'prompt') + '  /  ' + quantity(s.rows, demo ? 'vote' : 'row');
-      $('judgeStatus').className = demo ? 'srOnly' : '';
-      $('judgeStatus').textContent = count(s.matchedPrompts) + ' of ' + quantity(s.prompts, 'prompt') + ' matched';
+      const source = deskDemo(demo) ? 'Synthetic tickets' : demo ? 'Synthetic example' : 'Local data';
+      $('judgeSource').textContent = source + '  /  ' + quantity(s.prompts, 'prompt') + '  /  ' +
+        quantity(s.rows, demo && !deskDemo(demo) ? 'vote' : 'row');
+      $('judgeStatus').className = demo || s.sparseCells || s.rows !== s.usable ? 'srOnly' : '';
+      $('judgeStatus').textContent = count(s.matchedPrompts) + ' of ' + quantity(s.prompts, 'prompt') + ' covered · ' + quantity(report.coverage.includedVotes, 'vote') + ' included';
       $('judgeStop').hidden = true;
       summary(s);
       review();
       $('judgeOutput').hidden = false;
     }, interrupt);
   }
-  function load(input, example, keepScope = '', limit = 8) {
+  function load(input, example, keepScope = '', limit = 8, planPriority = 'cases') {
     initial = false;
     all = input;
     demo = example;
+    $('judgePriority').checked = planPriority === 'coverage';
     budget.value = String(limit);
-    $('judgeBoth').hidden = !demo || demo === 'both';
+    if (location.hash !== link()) location.hash = link();
+    $('judgeBoth').hidden = !demo || demo === 'both' || deskDemo(demo);
     $('judgeSource').textContent = example ? 'Synthetic example' : 'Local votes';
     $('judgeExamples').hidden = $('judgeSample').hidden = !demo;
     $('judgeRestore').hidden = !!demo;
     $('judgeClear').hidden = false;
-    for (const [name, button] of Object.entries(toggles)) button.setAttribute('aria-pressed', String(name === demo));
+    const active = deskDemo(demo) ? 'selective' : demo;
+    for (const [name, button] of Object.entries(toggles)) button.setAttribute('aria-pressed', String(name === active));
     const roster = new Map(all.map(r => [key(r), person(r)]));
     select.replaceChildren(new Option('All judges', ''));
     $('judgeScope').hidden = roster.size < 2 || roster.size > 1000;
@@ -343,6 +516,11 @@ function reliabilityView({ $, element, download, confirmAction, activeSession })
     interrupt('Load votes or choose a synthetic example.');
   }
   for (const [name, button] of Object.entries(toggles)) button.onclick = () => load(engine.demo(name), name);
+  function desk(name) {
+    load(engine.demo(name), name, '', report?.plan.budget ?? 8, report?.settings.priority ?? 'cases');
+  }
+  $('judgeObserved').onclick = () => desk('selective');
+  $('judgeComplete').onclick = () => desk('complete');
   $('judgeRestore').onclick = () => {
     toggles.repeatable.onclick();
     $('judgeTitle').focus({ preventScroll: true });
@@ -351,7 +529,7 @@ function reliabilityView({ $, element, download, confirmAction, activeSession })
   $('judgeBoth').onclick = () => load(both(engine), 'both');
   $('judgeSample').onclick = $('judgeExampleFile').onclick = () => {
     const name = demo || 'repeatable';
-    jsonl('judge-' + name, name === 'both' ? both(engine) : engine.demo(name));
+    jsonl('judge-' + name, demo ? all : engine.demo(name));
   };
   $('judgeClear').onclick = clear;
   $('judgeStop').onclick = () => interrupt('Analysis cancelled.');
@@ -405,8 +583,8 @@ function reliabilityView({ $, element, download, confirmAction, activeSession })
       if (field.files[0] !== file) return;
       parser.run({ text }, ({ rows: input }) => {
         if (!merging) return ready(input);
-        const { seed, budget } = report.settings;
-        parser.run({ rows, completed: input, options: { seed, budget } }, data => ready(data.rows), fail);
+        const { seed, budget, priority } = report.settings;
+        parser.run({ rows, completed: input, options: { seed, budget, priority } }, data => ready(data.rows), fail);
       }, fail);
     } catch (error) { if (file === field.files[0]) fail(error.message); }
   };
@@ -415,7 +593,7 @@ function reliabilityView({ $, element, download, confirmAction, activeSession })
     $('judgeImport').close();
     if (merging) {
       jsonl('judge-combined', pending);
-      load(pending, null, select.value, report.plan.budget);
+      load(pending, null, select.value, report.plan.budget, report.settings.priority);
     } else load(pending);
     window.scrollTo(0, 0);
   };
@@ -468,7 +646,12 @@ function reliabilityView({ $, element, download, confirmAction, activeSession })
     } catch (error) { $('judgePairStatus').textContent = error.message; }
   };
   return {
-    enter() { if (initial) toggles.repeatable.onclick(); },
+    link,
+    enter() {
+      if (initial || (demo && location.hash !== link())) {
+        toggles[location.hash === '#coverage' ? 'selective' : 'repeatable'].onclick();
+      }
+    },
     guard() { if (all && !demo) clear(); },
   };
 }

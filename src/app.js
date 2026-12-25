@@ -168,6 +168,7 @@
     else renderPair();
   }
 
+  const judgeLink = () => location.hash === '#reliability' || location.hash === '#coverage';
   function showWorkspace(next) {
     workspace = next;
     const multi = next !== 'solo';
@@ -176,8 +177,8 @@
     $('arena').hidden = $('arenaOpen').hidden = next !== 'arena';
     $('judge').hidden = $('judgeCreate').hidden = $('judgeOpen').hidden = next !== 'judge';
     document.title = next === 'judge' ? 'PairScope · Judge reliability' : 'PairScope · Blind comparison';
-    if (next === 'judge' && location.hash !== '#reliability') location.hash = 'reliability';
-    if (next !== 'judge' && location.hash === '#reliability') location.hash = '';
+    if (next === 'judge' && !judgeLink()) location.hash = judge.link();
+    if (next !== 'judge' && judgeLink()) location.hash = '';
     $('solo').hidden = $('import').hidden = $('shortcuts').hidden = multi;
     for (const id of ['compareTab', 'resultsTab', 'panelTab', 'arenaTab', 'judgeTab']) $(id).removeAttribute('aria-current');
     if (multi) {
@@ -192,7 +193,10 @@
   $('arenaTab').onclick = () => showWorkspace('arena');
   $('judgeTab').onclick = () => showWorkspace('judge');
   window.addEventListener('hashchange', () => {
-    if (location.hash === '#reliability' && workspace !== 'judge') showWorkspace('judge');
+    if (judgeLink()) {
+      if (workspace !== 'judge') showWorkspace('judge');
+      else judge.enter();
+    }
     if (!location.hash && workspace === 'judge') navigate(session.index, showResults);
   });
 
@@ -366,5 +370,5 @@
 
   loadData();
   render();
-  if (location.hash === '#reliability') showWorkspace('judge');
+  if (judgeLink()) showWorkspace('judge');
 })();

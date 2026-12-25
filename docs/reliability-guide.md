@@ -2,9 +2,29 @@
 
 Open [Judge check](https://chalai.github.io/pairscope/#reliability) or select **Judge check** in the downloaded HTML file. On a narrow screen the tab reads **Judge**. The browser analyzes local files and synthetic examples. It makes no model calls.
 
-![The repeatable judge changes picks on 50% of comparisons across orders and never within an order. The prompt list shows the individual picks.](reliability.png)
+## See how missing votes affect the answer
+
+Open the [missing votes demo](https://chalai.github.io/pairscope/#coverage) or select **Missing votes**. In this synthetic example a judge named Harbor compares support replies by Aspen and Birch. A prompt needs two usable votes per order on at least one case to count. A case holds the judge, prompt, rubric and answers fixed.
+
+![With eight refusals the gap is zero on the covered tickets. Eight more votes could raise it to 50 percentage points.](coverage.png)
+
+1. **With refusals** shows 56 usable votes out of 64 rows. Open **Counts by order and assumptions**. All 32 votes in AB are usable. In BA, eight refusals leave 24 of 32. Each affected ticket loses one required vote. The other three votes on that ticket cannot enter the estimate, so only 32 of the 56 usable votes count.
+2. Choose **Inspect missing prompts** and open `ticket-109`. In AB, Aspen wins twice. In BA, Birch wins once and the judge refuses the second vote. If a fresh BA vote favors Aspen, this case has zero extra change. If it favors Birch, the case has 100 percentage points of extra change.
+3. Switch to **All 64 votes**. The complete synthetic file contains verdicts for the eight trials where Harbor abstained. On all eight the preferred answer changes when the order changes. The overall gap rises from 0 to +50 percentage points (pp).
+4. Return to **With refusals → Plan follow-ups**. Set **Vote budget** to 4, check **Cover missing prompts first** and select **Update → Try 4 example results**. Coverage reaches 12 of 16 prompts. The measured gap becomes +33.3 pp. The remaining four votes could move it to between +25 and +50 pp.
+
+The preview uses prewritten synthetic decisions. It retains the refusals and adds new rows. **With refusals** resets the example. To exercise the file workflow, use **Load votes** with [selective.jsonl](../examples/reliability/selective.jsonl), keep the default budget of eight and choose **Add results** with [recovery.jsonl](../examples/reliability/recovery.jsonl). The combined output contains 72 rows and 64 usable votes. [complete.jsonl](../examples/reliability/complete.jsonl) is an alternative version of the original 64 trials with the same IDs. Open it separately.
+
+### Read coverage on your own data
+
+- **Covered prompts** counts prompt IDs with at least one qualifying case. If only some cases qualify, the prompt is partly covered. Use the review filters **Missing prompts**, **Partly covered prompts** or **Has a refusal** to see the evidence. Prompts missing from the file entirely cannot be counted. Keep pending, skipped and refused rows in the input.
+- **Possible extra change after a swap** keeps the usable verdicts and varies just enough new votes to meet the repeat minimum in every case. For the initial example the range is 0 to +50 pp. The broader calculation in **Counts by order and assumptions** ignores partial evidence on wholly missing prompts and gives −25 to +50 pp. [See the assumptions](reliability.md#two-sensitivity-checks).
+- **95% intervals** resample covered prompts only. With refusals, every covered ticket has the same gap of zero. Resampling them always gives zero, even though the missing tickets could change the conclusion.
+- **Cover missing prompts first** schedules the fewest votes needed to qualify one case per missing prompt, then returns to the usual plan. The preview assumes every scheduled task returns a usable vote. A fresh refusal can leave a prompt missing.
 
 ## Try the same swap rate with two different judges
+
+![The repeatable judge changes picks on 50% of comparisons across orders and never within an order. The prompt list shows the individual picks.](reliability.png)
 
 1. Select **Repeatable judge**. In **Review prompts**, search for `q10` and open the water travel question. With A on the left and B on the right (AB), the judge picks B twice. In BA it picks A twice. Both times the judge favors the answer on the right.
 2. Select **Variable judge**. Open the library question. The BA order now has one A vote and one B vote. These picks changed without moving either answer.
@@ -41,12 +61,13 @@ Already have repeated votes? Skip to **Load votes** below. A single decision per
 
 Under **Next evaluation round**, set **Vote budget** and choose **Update**. With the repeatable example and five votes, the plan spends four votes on two conflicting cases. One unit remains because another balanced repeat needs two votes. Missing votes take priority over extra repeats. **Show planned cases** filters the review list.
 
-Choose **Download tasks** and collect fresh decisions. Save the original votes and report. Return completed rows from one plan together, changing only `winner`. Keep the same source file, judge selection and budget. Choose **Add results → Choose votes → Download & open**. PairScope verifies IDs and task contents, fills pending rows and appends new trials. The downloaded `pairscope-judge-combined.jsonl` preserves other judges even when the plan covered just one. After any partial return, generate a fresh plan.
+Choose **Download tasks** and collect fresh decisions. Save the original votes and report. Return completed rows from one plan together, changing only `winner`. Keep the same source file, judge selection, priority and budget. Choose **Add results → Choose votes → Download & open**. PairScope verifies IDs and task contents, fills pending rows and appends new trials. The downloaded `pairscope-judge-combined.jsonl` preserves other judges even when the plan covered just one. After any partial return, generate a fresh plan.
 
 Targeted repeats favor questions with gaps or conflicts. Treat the updated check as exploratory. For confirmation, collect an independent batch chosen before seeing the results.
 
 ## Save only what you need
 
+- **Export coverage** saves `pairscope-coverage.json` with aggregate counts, rates, ranges, settings and the plan totals. It omits names, IDs, text and individual cases. Small groups may still be recognizable.
 - **Export report** saves `pairscope-judge-report.json` for the chosen judges, regardless of review filters. It includes IDs, model names, versions, counts, rates and intervals. It omits prompt and answer text. On mobile this control is at the bottom of the page.
 - **Export review list** saves `pairscope-judge-review.json` with all matching cases across pages, including full prompts, answers and individual votes. Review files, tasks, returns and combined votes can contain private material.
 - **Clear data** removes the current judge check from the tab. Closing the tab also discards the working copy. Downloaded files remain on your device.

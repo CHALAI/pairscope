@@ -19,3 +19,11 @@ The panel JSON export includes model names, prompt IDs and per-reviewer decision
 Review sessions loaded into Rankings are read in memory. **Clear data** removes the ranking workspace from the current tab. Browser saving applies only to the individual review. The ranking export includes model labels, selected group and aggregate counts. Validation JSON and HTML include per-pair summaries. Small groups and rare pairings may disclose individual decisions.
 
 The session converter writes one row per blind vote, including model names, local ballot and prompt IDs and the vote. Keep intermediate files private. Give the converter all sessions together so identical prompts use one ID. Hand-prepared IDs must identify the same question across files. See [validation](validation.md) before sharing a report.
+
+## Judge check
+
+Vote files identify the judge, version and models, and contain answer text and sometimes the prompt. Judge check works in memory. **Save in browser** applies only to Compare. Use **Clear data** or close the tab when finished. PairScope never sends a task to a model. Use an approved judging workflow and keep private task files separate from public reports.
+
+**Export coverage** saves aggregate counts, rates, bounds, settings and the size of the proposed follow-up round. It omits IDs, names, individual cases, prompts and answers. **Export report** includes case counts, trial IDs, prompt IDs, judge and model names, versions and answer lengths. Both can reveal information about small groups.
+
+**Export review list**, **Download tasks** and **Download & open** for combined votes include private material. The combined file retains the original refusals and other judges’ votes, including those outside the current judge selection. Changing the on-screen review filter only limits the review list export.

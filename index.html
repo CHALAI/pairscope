@@ -278,8 +278,9 @@
         </div>
         <div class="judgeActions">
           <div id="judgeExamples" role="group" aria-label="Synthetic examples">
-            <button id="judgeRepeatable" aria-pressed="false">Repeatable judge</button>
-            <button id="judgeVariable" aria-pressed="false">Variable judge</button>
+            <button id="judgeRepeatable" aria-pressed="false" aria-label="Repeatable judge">Repeatable<span> judge</span></button>
+            <button id="judgeVariable" aria-pressed="false" aria-label="Variable judge">Variable<span> judge</span></button>
+            <button id="judgeSelective" aria-pressed="false">Missing votes</button>
           </div>
           <label id="judgeScope" hidden>Judge<select id="judgeSelect"></select></label>
           <button id="judgeReport" disabled>Export report</button>
@@ -291,6 +292,42 @@
         <button id="judgeRetry" hidden>Retry</button>
       </div>
       <div id="judgeOutput" hidden>
+        <section class="judgeCard" id="judgeReach" aria-labelledby="judgeReachTitle" hidden>
+          <div class="judgeHeading">
+            <h2 id="judgeReachTitle"></h2>
+            <div id="judgeDesk" role="group" aria-label="Synthetic support desk votes">
+              <button id="judgeObserved" aria-pressed="true">With refusals</button>
+              <button id="judgeComplete" aria-pressed="false">All 64 votes</button>
+            </div>
+          </div>
+          <div class="reachGrid">
+            <div>
+              <div id="judgeReachBars"></div>
+              <p id="judgeReachReason"></p>
+            </div>
+            <div class="reachRange">
+              <b id="judgeRangeTitle"></b>
+              <strong id="judgeCompletion"></strong>
+              <p id="judgeRangeNote"></p>
+            </div>
+          </div>
+          <div class="reachLinks">
+            <button id="judgeMissing" class="quiet">Inspect missing prompts</button>
+            <button id="judgePlanGaps" class="quiet">Plan follow-ups</button>
+          </div>
+          <details id="judgeReachDetails">
+            <summary>Counts by order and assumptions</summary>
+            <div id="judgeOrderCounts"></div>
+            <p id="judgeMissingCounts"></p>
+            <div id="judgeBounds" hidden>
+              <div id="judgeBroadRange"></div>
+              <div id="judgeFixedRange"></div>
+              <div class="reachScale" aria-hidden="true"><span>−50 pp</span><span>0</span><span>+100 pp</span></div>
+              <p>In the first check, each missing prompt can have any gap from −50 to +100 percentage points. Covered prompts keep their measured gaps, even if only some cases qualified.</p>
+            </div>
+            <p id="judgeTightRange"></p>
+          </details>
+        </section>
         <div class="judgeGrid">
           <div class="judgeCard judgeRates">
             <h2>How often did the verdict change?</h2>
@@ -304,7 +341,10 @@
             <p id="judgeExplanation"></p>
           </div>
         </div>
-        <div id="judgeWarnings"></div>
+        <details class="judgeCaution" id="judgeCaution" hidden>
+          <summary id="judgeCautionTitle"></summary>
+          <div id="judgeWarnings"></div>
+        </details>
         <details class="judgeMore" id="judgeMore">
           <summary>Side, length &amp; other judges</summary>
           <div id="judgeMetrics"></div>
@@ -328,6 +368,9 @@
                 <option value="order">Changes on swap only</option>
                 <option value="unstable">Changes on repeat</option>
                 <option value="sparse">Insufficient votes</option>
+                <option value="missing">Missing prompts</option>
+                <option value="partial">Partly covered prompts</option>
+                <option value="refusal">Has a refusal</option>
                 <option value="stable">Consistent</option>
                 <option id="judgeScheduled" value="planned">In next round</option>
               </select>
@@ -350,12 +393,17 @@
               <input id="judgeBudget" type="number" min="0" max="10000" value="8" required autocomplete="off">
               <button id="judgeApply">Update</button>
             </div>
+            <label id="judgePriorityLabel"><input type="checkbox" id="judgePriority" autocomplete="off"> Cover missing prompts first</label>
             <p id="judgeSpent" role="status"></p>
             <div id="judgeAllocation"></div>
-            <p>Fill the smallest gaps first, then repeat both orders for conflicting verdicts. Each vote costs one unit.</p>
+            <p id="judgePlanHint"></p>
             <div class="judgeRound">
               <button class="primary" id="judgeDownload">Download tasks</button>
               <button id="judgeMerge">Add results</button>
+            </div>
+            <div id="judgePractice" hidden>
+              <button id="judgeSimulate"></button>
+              <p>Use scripted votes to preview this plan. No judge runs.</p>
             </div>
             <button class="quiet" id="judgePlanned">Show planned cases</button>
           </section>
@@ -363,6 +411,7 @@
       </div>
       <div class="rankBottom">
         <button class="quiet" id="judgeMobileReport" disabled>Export report</button>
+        <button class="quiet" id="judgeCoverageExport" disabled>Export coverage</button>
         <button class="quiet" id="judgeRestore" hidden>Restore examples</button>
         <button class="quiet" id="judgeSample">Download example votes</button>
         <button class="quiet" id="judgeStart">Create tasks from pairs</button>
@@ -374,7 +423,7 @@
     <button class="close" aria-label="Close">×</button>
     <h2 id="judgeImportTitle">Load judge votes</h2>
     <p id="judgeImportHint">Choose one JSONL or JSON file with repeated judgments. Files stay in this tab. Opening a report shows model names and answers.</p>
-    <p id="judgeReturnHint" hidden>Combine completed tasks from this plan into one file. Pending votes from the current selection also qualify. Only <code>winner</code> can change. PairScope will download and open the combined file, including all judges, prompts and answers. Keep the original report. Targeted repeats favor conflicting cases.</p>
+    <p id="judgeReturnHint" hidden>Use the same vote budget, priority and judge selection. Combine completed tasks from this plan into one file. Pending votes from the current selection also qualify. Only <code>winner</code> can change. PairScope will download and open the combined file, including all judges, prompts and answers. Keep the original report. Targeted repeats favor conflicting cases.</p>
     <label class="file">Choose votes<input type="file" id="judgeFile" accept=".jsonl,.json,application/json,application/x-ndjson"></label>
     <p id="judgeMessage" role="status"></p>
     <details id="judgeFormat">
