@@ -1,0 +1,171 @@
+{
+  "settings": {
+    "batches": 200,
+    "prompts": 200,
+    "drawSeed": 73931,
+    "scheduleSeed": 73129
+  },
+  "scenarios": {
+    "stable": {
+      "trials": 160000,
+      "refusals": 0,
+      "matchedPrompts": 40000,
+      "expectedComplete": {
+        "same": 0,
+        "swapped": 0,
+        "extra": 0,
+        "leftShare": 0.5,
+        "orderFlag": 0
+      },
+      "observed": {
+        "same": 0,
+        "swapped": 0,
+        "extra": 0,
+        "leftShare": 0.5,
+        "orderFlag": 0
+      },
+      "extraP05P95": [
+        0,
+        0
+      ]
+    },
+    "left": {
+      "trials": 160000,
+      "refusals": 0,
+      "matchedPrompts": 40000,
+      "expectedComplete": {
+        "same": 0,
+        "swapped": 1,
+        "extra": 1,
+        "leftShare": 1,
+        "orderFlag": 1
+      },
+      "observed": {
+        "same": 0,
+        "swapped": 1,
+        "extra": 1,
+        "leftShare": 1,
+        "orderFlag": 1
+      },
+      "extraP05P95": [
+        1,
+        1
+      ]
+    },
+    "fair": {
+      "trials": 160000,
+      "refusals": 0,
+      "matchedPrompts": 40000,
+      "expectedComplete": {
+        "same": 0.5,
+        "swapped": 0.5,
+        "extra": 0,
+        "leftShare": 0.5,
+        "orderFlag": 0.125
+      },
+      "observed": {
+        "same": 0.5022375,
+        "swapped": 0.5002125,
+        "extra": -0.002025,
+        "leftShare": 0.49969375,
+        "orderFlag": 0.12435
+      },
+      "extraP05P95": [
+        -0.05,
+        0.0425
+      ]
+    },
+    "lean": {
+      "trials": 160000,
+      "refusals": 0,
+      "matchedPrompts": 40000,
+      "expectedComplete": {
+        "same": 0.455,
+        "swapped": 0.545,
+        "extra": 0.09,
+        "leftShare": 0.65,
+        "orderFlag": 0.1935125
+      },
+      "observed": {
+        "same": 0.45385,
+        "swapped": 0.544425,
+        "extra": 0.090575,
+        "leftShare": 0.649425,
+        "orderFlag": 0.194125
+      },
+      "extraP05P95": [
+        0.04,
+        0.145
+      ]
+    },
+    "reuse": {
+      "trials": 160000,
+      "refusals": 0,
+      "matchedPrompts": 40000,
+      "expectedComplete": {
+        "same": 0.375,
+        "swapped": 0.5,
+        "extra": 0.125,
+        "leftShare": 0.5,
+        "orderFlag": 0.1953125
+      },
+      "observed": {
+        "same": 0.3772125,
+        "swapped": 0.4986375,
+        "extra": 0.121425,
+        "leftShare": 0.49864375,
+        "orderFlag": 0.1933
+      },
+      "extraP05P95": [
+        0.0675,
+        0.17
+      ]
+    },
+    "mixed": {
+      "trials": 160000,
+      "refusals": 0,
+      "matchedPrompts": 40000,
+      "expectedComplete": {
+        "same": 0,
+        "swapped": 0.5,
+        "extra": 0.5,
+        "leftShare": 0.5,
+        "orderFlag": 0.5
+      },
+      "observed": {
+        "same": 0,
+        "swapped": 0.5,
+        "extra": 0.5,
+        "leftShare": 0.5,
+        "orderFlag": 0.5
+      },
+      "extraP05P95": [
+        0.5,
+        0.5
+      ]
+    },
+    "refusals": {
+      "trials": 160000,
+      "refusals": 20000,
+      "matchedPrompts": 20000,
+      "expectedComplete": {
+        "same": 0,
+        "swapped": 0,
+        "extra": 0,
+        "leftShare": 0.5,
+        "orderFlag": 0
+      },
+      "observed": {
+        "same": 0,
+        "swapped": 0,
+        "extra": 0,
+        "leftShare": 0.5,
+        "orderFlag": 0
+      },
+      "extraP05P95": [
+        0,
+        0
+      ]
+    }
+  }
+}
