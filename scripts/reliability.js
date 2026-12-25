@@ -85,12 +85,7 @@ function load(argv) {
   const result = engine.analyze(rows, options);
   if (mode === '--cases') return engine.jsonl(engine.review(rows, result));
   if (mode === '--plan') return engine.jsonl(result.plan.tasks);
-  const report = engine.report(result);
-  if (mode === '--coverage') {
-    const { cases, ...aggregate } = report;
-    return { ...aggregate, format: 'pairscope-coverage/v1' };
-  }
-  return report;
+  return mode === '--coverage' ? engine.coverageReport(result) : engine.report(result);
 }
 
 if (require.main === module) {

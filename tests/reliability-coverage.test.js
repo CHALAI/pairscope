@@ -144,6 +144,7 @@ test('selective demo excludes 24 usable votes and regains eight prompts without 
   assert.ok(partial.every((r, i) => r.winner !== 'refusal' || r.left === 'Birch' && i % 4 === 3));
   const report = load(['--demo', 'selective', '--coverage', '--priority', 'coverage']);
   assert.equal(report.format, 'pairscope-coverage/v1');
+  assert.deepEqual(report, R.coverageReport(R.analyze(partial, { priority: 'coverage' })));
   assert.doesNotMatch(JSON.stringify(report), /Aspen|Harbor|ticket-|desk-|answer_|voteIds|"tasks"/);
   assert.deepEqual(report.summary.extraInterval, [0, 0]);
   const c = report.coverage;

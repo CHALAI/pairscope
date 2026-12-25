@@ -526,6 +526,11 @@ const PairReliability = (function reliabilityEngine() {
     return { ...result, plan };
   }
 
+  function coverageReport(result) {
+    const { settings, summary, coverage, warnings, plan } = report(result);
+    return { format: 'pairscope-coverage/v1', settings, summary, coverage, warnings, plan };
+  }
+
   function review(rows, result) {
     const index = new Map(rows.map(r => [r.id, r]));
     return result.cases.map(c => {
@@ -641,7 +646,8 @@ const PairReliability = (function reliabilityEngine() {
       '  catch (e) { self.postMessage({error: e.message}); }\n' +
       '};';
   }
-  return { MAX_BYTES, MAX_ROWS, parse, parsePairs, analyze, replan, review, report, template, merge, demo, recovery, jsonl, workerSource };
+  return { MAX_BYTES, MAX_ROWS, parse, parsePairs, analyze, replan, review, report, coverageReport,
+    template, merge, demo, recovery, jsonl, workerSource };
 })();
 
 if (typeof module !== 'undefined') module.exports = PairReliability;
