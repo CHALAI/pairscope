@@ -17,7 +17,7 @@ test('portable page embeds its assets, attribution, and exact script and style h
   const policy = page.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/)[1];
   assert.ok(policy.includes("connect-src 'none'"));
   const blocks = [...page.matchAll(/<(script|style)>([\s\S]*?)<\/\1>/g)];
-  assert.deepEqual(blocks.map(match => match[1]), ['style', ...Array(12).fill('script')]);
+  assert.deepEqual(blocks.map(match => match[1]), ['style', ...Array(14).fill('script')]);
   for (const [, kind, code] of blocks) {
     const hash = createHash('sha256').update(code).digest('base64');
     const directive = policy.split('; ').find(rule => rule.startsWith(kind + '-src '));

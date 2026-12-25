@@ -1,5 +1,40 @@
 'use strict';
 
+// A parser and a fit can be active independently. Cancelling one never
+// changes the other, and a replaced job cannot publish stale results.
+function workerTask(engine = PairArena) {
+  let active;
+  function stop() {
+    if (!active) return;
+    active.worker?.terminate();
+    if (active.url) URL.revokeObjectURL(active.url);
+    active = null;
+  }
+  function run(payload, success, failure, implementation = engine) {
+    stop();
+    const job = active = {};
+    function finish(next, value) {
+      if (active !== job) return;
+      stop();
+      next(value);
+    }
+    try {
+      job.url = URL.createObjectURL(new Blob([implementation.workerSource()], { type: 'text/javascript' }));
+      const worker = job.worker = new Worker(job.url);
+      worker.onmessage = ({ data }) => {
+        if (data.error) finish(failure, data.error);
+        else finish(success, data);
+      };
+      worker.onmessageerror = () => finish(failure, 'Could not read the analysis. Try a smaller file.');
+      worker.onerror = () => finish(failure, 'Could not run the offline worker. Allow local workers or use the CLI.');
+      worker.postMessage(payload);
+    } catch {
+      finish(failure, 'Could not start the analysis. Allow local workers or use the CLI.');
+    }
+  }
+  return { run, stop };
+}
+
 // All inputs stay in this tab. Worker scripts contain only the fixed engine
 // source. Imported strings travel as messages and appear as text nodes.
 function arenaView({ $, element, download, confirmAction, activeSession }) {
@@ -13,41 +48,7 @@ function arenaView({ $, element, download, confirmAction, activeSession }) {
   let groups = [], selection = [];
   const orderSelection = new Map();
 
-  // A parser and a fit can be active independently. Cancelling one never
-  // changes the other, and a replaced job cannot publish stale results.
-  function task() {
-    let active;
-    function stop() {
-      if (!active) return;
-      active.worker?.terminate();
-      if (active.url) URL.revokeObjectURL(active.url);
-      active = null;
-    }
-    function run(payload, success, failure, engine = PairArena) {
-      stop();
-      const job = active = {};
-      function finish(next, value) {
-        if (active !== job) return;
-        stop();
-        next(value);
-      }
-      try {
-        job.url = URL.createObjectURL(new Blob([engine.workerSource()], { type: 'text/javascript' }));
-        const worker = job.worker = new Worker(job.url);
-        worker.onmessage = ({ data }) => {
-          if (data.error) finish(failure, data.error);
-          else finish(success, data);
-        };
-        worker.onmessageerror = () => finish(failure, 'Could not read the analysis. Try a smaller file.');
-        worker.onerror = () => finish(failure, 'Could not run the offline worker. Allow local workers or use the ranking CLI.');
-        worker.postMessage(payload);
-      } catch {
-        finish(failure, 'Could not start the analysis. Allow local workers or use the ranking CLI.');
-      }
-    }
-    return { run, stop };
-  }
-  const parser = task(), calculation = task();
+  const parser = workerTask(), calculation = workerTask();
 
   function scale(parent, className, value, interval, position) {
     const track = element('div', '', className);

@@ -14,6 +14,7 @@
   let timer;
   let workspace = 'solo';
   const arena = arenaView({ $, element, download, confirmAction, activeSession: () => session });
+  const judge = reliabilityView({ $, element, download, confirmAction, activeSession: () => session });
   const panel = panelView({ $, element, download, confirmAction, activeSession: () => session });
 
   function notify(text) {
@@ -173,17 +174,27 @@
     $('panel').hidden = $('panelOpen').hidden = next !== 'panel';
     $('panelClear').hidden = next !== 'panel' || $('panelOutput').hidden;
     $('arena').hidden = $('arenaOpen').hidden = next !== 'arena';
+    $('judge').hidden = $('judgeCreate').hidden = $('judgeOpen').hidden = next !== 'judge';
+    document.title = next === 'judge' ? 'PairScope · Judge reliability' : 'PairScope · Blind comparison';
+    if (next === 'judge' && location.hash !== '#reliability') location.hash = 'reliability';
+    if (next !== 'judge' && location.hash === '#reliability') location.hash = '';
     $('solo').hidden = $('import').hidden = $('shortcuts').hidden = multi;
-    for (const id of ['compareTab', 'resultsTab', 'panelTab', 'arenaTab']) $(id).removeAttribute('aria-current');
+    for (const id of ['compareTab', 'resultsTab', 'panelTab', 'arenaTab', 'judgeTab']) $(id).removeAttribute('aria-current');
     if (multi) {
       $(next + 'Tab').setAttribute('aria-current', 'page');
       $(next + 'Title').focus({ preventScroll: true });
       if (next === 'arena') arena.enter();
+      if (next === 'judge') judge.enter();
       window.scrollTo(0, 0);
     }
   }
   $('panelTab').onclick = () => showWorkspace('panel');
   $('arenaTab').onclick = () => showWorkspace('arena');
+  $('judgeTab').onclick = () => showWorkspace('judge');
+  window.addEventListener('hashchange', () => {
+    if (location.hash === '#reliability' && workspace !== 'judge') showWorkspace('judge');
+    if (!location.hash && workspace === 'judge') navigate(session.index, showResults);
+  });
 
   function navigate(index, results = false) {
     if (index < 0 || index >= session.pairs.length) return;
@@ -232,6 +243,7 @@
       session = PairScope.start(session.pairs, randomSeed(), session.title);
       panel.guard();
       arena.guard();
+      judge.guard();
       navigate(0);
     });
 
@@ -309,6 +321,7 @@
     session = data;
     panel.guard();
     arena.guard();
+    judge.guard();
     navigate(data.index);
   }
   $('openFile').onclick = () => replace(pending);
@@ -353,4 +366,5 @@
 
   loadData();
   render();
+  if (location.hash === '#reliability') showWorkspace('judge');
 })();

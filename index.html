@@ -8,6 +8,7 @@
   <link rel="icon" href="src/mark.svg">
   <link rel="stylesheet" href="src/app.css">
   <link rel="stylesheet" href="src/order.css">
+  <link rel="stylesheet" href="src/reliability.css">
   <script defer src="src/session.js"></script>
   <script defer src="src/demo.js"></script>
   <script defer src="src/panel.js"></script>
@@ -19,11 +20,14 @@
   <script defer src="src/order.js"></script>
   <script defer src="src/order-view.js"></script>
   <script defer src="src/arena-view.js"></script>
+  <script defer src="src/reliability.js"></script>
+  <script defer src="src/reliability-view.js"></script>
   <script defer src="src/app.js"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="upload" viewBox="0 0 24 24"><path d="M5 16v4h14v-4M12 15V3m-5 5 5-5 5 5"/></symbol>
+    <symbol id="exchange" viewBox="0 0 24 24"><path d="M4 7h16l-4-4M20 17H4l4 4"/></symbol>
     <symbol id="keys" viewBox="0 0 24 24"><rect x="1.5" y="5" width="21" height="14" rx="2"/><path d="M5 9h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1M5 12h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1M8 15h8"/></symbol>
     <symbol id="grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z"/></symbol>
     <symbol id="charts" viewBox="0 0 24 24"><path d="M5 20V10m7 10V4m7 16v-6" stroke-width="3"/></symbol>
@@ -44,7 +48,10 @@
         <button id="resultsTab"><svg><use href="#charts"/></svg>Results</button>
         <button id="panelTab"><svg><use href="#grid"/></svg>Panel</button>
         <button id="arenaTab"><svg><use href="#rank"/></svg>Rankings</button>
+        <button id="judgeTab" aria-label="Judge check"><svg><use href="#exchange"/></svg><span>Judge<span> check</span></span></button>
       </nav>
+      <button id="judgeCreate" class="quiet" hidden>Create tasks</button>
+      <button id="judgeOpen" hidden><svg><use href="#upload"/></svg>Load votes</button>
       <button id="arenaOpen" hidden><svg><use href="#upload"/></svg>Load judgments</button>
       <button id="panelClear" class="quiet" hidden>Clear panel</button>
       <button id="panelOpen" hidden><svg><use href="#upload"/></svg>Load sessions</button>
@@ -263,7 +270,157 @@
         <button class="quiet" id="arenaClear">Clear data</button>
       </div>
     </section>
+    <section id="judge" aria-labelledby="judgeTitle" hidden>
+      <div class="mast">
+        <div>
+          <div class="eyebrow" id="judgeSource"></div>
+          <h1 id="judgeTitle" tabindex="-1">Judge reliability</h1>
+        </div>
+        <div class="judgeActions">
+          <div id="judgeExamples" role="group" aria-label="Synthetic examples">
+            <button id="judgeRepeatable" aria-pressed="false">Repeatable judge</button>
+            <button id="judgeVariable" aria-pressed="false">Variable judge</button>
+          </div>
+          <label id="judgeScope" hidden>Judge<select id="judgeSelect"></select></label>
+          <button id="judgeReport" disabled>Export report</button>
+        </div>
+      </div>
+      <div class="judgeState">
+        <span id="judgeStatus" role="status"></span>
+        <button id="judgeStop" hidden>Cancel</button>
+        <button id="judgeRetry" hidden>Retry</button>
+      </div>
+      <div id="judgeOutput" hidden>
+        <div class="judgeGrid">
+          <div class="judgeCard judgeRates">
+            <h2>How often did the verdict change?</h2>
+            <p>Follow the winning answer even when it moves to the other side.</p>
+            <div id="judgeBars"></div>
+          </div>
+          <div class="judgeCard judgeDelta">
+            <h2>Extra changes after a swap</h2>
+            <div id="judgeGap"></div>
+            <p id="judgeInterval"></p>
+            <p id="judgeExplanation"></p>
+          </div>
+        </div>
+        <div id="judgeWarnings"></div>
+        <details class="judgeMore" id="judgeMore">
+          <summary>Side, length &amp; other judges</summary>
+          <div id="judgeMetrics"></div>
+          <p id="judgeCoverage"></p>
+          <p>Longer answers are measured in Unicode code points. Equal lengths are left out. Judge disagreement compares distinct judges on the same material and in the same order.</p>
+          <button id="judgeBoth">Compare both example judges</button>
+          <p>Side and length shares give equal weight to each order and half credit for a draw. A longer answer may also be better. These shares alone cannot establish bias.</p>
+          <p>Each comparison uses a fixed prompt, answers, judge and version. It needs two usable votes in each order. We compare all distinct pairs of verdicts within each order and all pairs across orders, keeping ties and “both bad” separate. Extra change is the swapped rate minus the same-order rate in percentage points (pp).</p>
+          <p>Each prompt gets equal weight. The 95% intervals use 500 resamples of whole prompts with seed 73129. They assume independent prompts and can be too narrow with few examples. Swaps can coincide with other changes. This check cannot establish cause or answer quality.</p>
+        </details>
+        <div class="judgeGrid judgeWork">
+          <section class="judgeCard judgeQueue" aria-labelledby="judgeHeading">
+            <div class="judgeHeading">
+              <h2 id="judgeHeading">Review prompts</h2>
+              <button id="judgeExport">Export review list</button>
+            </div>
+            <div class="judgeFilters">
+              <input type="search" placeholder="Search prompts" id="judgeSearch" aria-label="Search prompt, ID or model" autocomplete="off" spellcheck="false">
+              <select id="judgeFilter" aria-label="Filter prompts">
+                <option value="all">All cases</option>
+                <option value="order">Changes on swap only</option>
+                <option value="unstable">Changes on repeat</option>
+                <option value="sparse">Insufficient votes</option>
+                <option value="stable">Consistent</option>
+                <option id="judgeScheduled" value="planned">In next round</option>
+              </select>
+            </div>
+            <p>Open a prompt to see the answers and votes. Letters track answers across orders.</p>
+            <div class="judgeRow judgeLabels" aria-hidden="true">
+              <span>Prompt</span><span>AB picks</span><span>BA picks</span><span>Pattern</span>
+            </div>
+            <div id="judgeList"></div>
+            <div class="panelPager">
+              <span id="judgeRange" role="status"></span>
+              <button id="judgePrev">Previous</button>
+              <button id="judgeNext">Next</button>
+            </div>
+          </section>
+          <section class="judgeCard judgePlan" aria-labelledby="judgePlanTitle">
+            <h2 id="judgePlanTitle">Next evaluation round</h2>
+            <div class="judgeBudget">
+              <label for="judgeBudget">Vote budget</label>
+              <input id="judgeBudget" type="number" min="0" max="10000" value="8" required autocomplete="off">
+              <button id="judgeApply">Update</button>
+            </div>
+            <p id="judgeSpent" role="status"></p>
+            <div id="judgeAllocation"></div>
+            <p>Fill the smallest gaps first, then repeat both orders for conflicting verdicts. Each vote costs one unit.</p>
+            <div class="judgeRound">
+              <button class="primary" id="judgeDownload">Download tasks</button>
+              <button id="judgeMerge">Add results</button>
+            </div>
+            <button class="quiet" id="judgePlanned">Show planned cases</button>
+          </section>
+        </div>
+      </div>
+      <div class="rankBottom">
+        <button class="quiet" id="judgeMobileReport" disabled>Export report</button>
+        <button class="quiet" id="judgeRestore" hidden>Restore examples</button>
+        <button class="quiet" id="judgeSample">Download example votes</button>
+        <button class="quiet" id="judgeStart">Create tasks from pairs</button>
+        <button class="quiet" id="judgeClear">Clear data</button>
+      </div>
+    </section>
   </main>
+  <dialog id="judgeImport" aria-labelledby="judgeImportTitle">
+    <button class="close" aria-label="Close">×</button>
+    <h2 id="judgeImportTitle">Load judge votes</h2>
+    <p id="judgeImportHint">Choose one JSONL or JSON file with repeated judgments. Files stay in this tab. Opening a report shows model names and answers.</p>
+    <p id="judgeReturnHint" hidden>Combine completed tasks from this plan into one file. Pending votes from the current selection also qualify. Only <code>winner</code> can change. PairScope will download and open the combined file, including all judges, prompts and answers. Keep the original report. Targeted repeats favor conflicting cases.</p>
+    <label class="file">Choose votes<input type="file" id="judgeFile" accept=".jsonl,.json,application/json,application/x-ndjson"></label>
+    <p id="judgeMessage" role="status"></p>
+    <details id="judgeFormat">
+      <summary>Vote format and example</summary>
+      <p>Keep the prompt ID, answers, judge and version fixed. Use a fresh ID per vote. Collect at least two independent votes in each order.</p>
+      <pre>[{"id":"r1","prompt":"q1",
+ "prompt_text":"Name a fruit.",
+ "judge":"Sam","judge_version":"v1",
+ "left":"Cedar","right":"Elm",
+ "answer_left":"Pear","answer_right":"Mango",
+ "winner":"right"}]</pre>
+      <p>Set <code>winner</code> to <code>left</code>, <code>right</code>, <code>tie</code>, <code>both_bad</code>, <code>refusal</code>, <code>skip</code> or <code>null</code> for a pending vote. Maximum 32 MiB and 50,000 rows.</p>
+      <button id="judgeExampleFile">Download example votes</button>
+    </details>
+    <div class="actions"><button id="judgeNew">Create tasks first</button><button id="judgeLoad" class="primary" disabled>Open check</button></div>
+  </dialog>
+  <dialog id="judgeBuilder" aria-labelledby="judgeBuilderTitle">
+    <button class="close" aria-label="Close">×</button>
+    <h2 id="judgeBuilderTitle">Create judge tasks</h2>
+    <p>Choose answer pairs. Each prompt gets four independent tasks, twice in each order. PairScope prepares the file locally. Run the judge separately.</p>
+    <label class="file">Choose pairs<input type="file" id="judgePairs" accept=".jsonl,.json,application/json,application/x-ndjson"></label>
+    <details>
+      <summary>Pair format and example</summary>
+      <pre>[{"id":"q1","prompt":"Name a fruit.",
+ "model_a":"Cedar","answer_a":"Pear",
+ "model_b":"Elm","answer_b":"Mango"}]</pre>
+      <button id="judgePairExample">Download example pairs</button>
+    </details>
+    <div class="judgeFields">
+      <label>Judge<input type="text" id="judgeName" value="Judge 1" autocomplete="off" required></label>
+      <label>Version<input type="text" id="judgeVersion" value="v1" autocomplete="off" required></label>
+      <label>Seed<input type="number" id="judgeSeed" value="73129" min="1" max="2147483646" autocomplete="off" required></label>
+    </div>
+    <p id="judgePairStatus" role="status"></p>
+    <p>The JSONL contains model names and full answers. Show only the prompt, rubric and displayed answers. Reset the judge between votes. Fill in <code>winner</code>, then choose <b>Load votes</b>.</p>
+    <div class="actions"><button class="cancel">Cancel</button><button id="judgeBuild" class="primary" disabled>Download tasks</button></div>
+  </dialog>
+  <dialog id="judgeInspect" aria-labelledby="judgeQuestion">
+    <button class="close" aria-label="Close">×</button>
+    <div id="judgeInfo"></div>
+    <h2 id="judgeQuestion" tabindex="-1" dir="auto"></h2>
+    <div id="judgeAnswers" class="reading"></div>
+    <p id="judgeReason"></p>
+    <div id="judgeEvidence"></div>
+    <div class="actions"><button id="judgeBack">Previous case</button><button id="judgeForward">Next case</button></div>
+  </dialog>
   <dialog id="arenaImport" aria-labelledby="arenaImportTitle">
     <button class="close" aria-label="Close">×</button>
     <h2 id="arenaImportTitle">Load judgments</h2>

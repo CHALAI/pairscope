@@ -1,0 +1,16 @@
+{"id":"q0","prompt":"Name a shade of blue.","model_a":"A","answer_a":"Navy","model_b":"B","answer_b":"Sky blue"}
+{"id":"q1","prompt":"Give a short welcome for a library.","model_a":"A","answer_a":"Welcome, readers!","model_b":"B","answer_b":"Find your next book here."}
+{"id":"q2","prompt":"Suggest a name for a bakery.","model_a":"A","answer_a":"Morning Loaf","model_b":"B","answer_b":"Flour & Fig"}
+{"id":"q3","prompt":"Describe fog in three words.","model_a":"A","answer_a":"A drifting veil","model_b":"B","answer_b":"Clouds touch ground"}
+{"id":"q4","prompt":"Name a quiet hobby.","model_a":"A","answer_a":"Sketching","model_b":"B","answer_b":"Reading"}
+{"id":"q5","prompt":"Write a sign for a closed trail.","model_a":"A","answer_a":"Trail closed today.","model_b":"B","answer_b":"Please take the river path."}
+{"id":"q6","prompt":"Suggest a title for a moon photo.","model_a":"A","answer_a":"Silver Horizon","model_b":"B","answer_b":"After Sundown"}
+{"id":"q7","prompt":"Name a round fruit.","model_a":"A","answer_a":"Apple","model_b":"B","answer_b":"Orange"}
+{"id":"q8","prompt":"Pick a color for a kite.","model_a":"A","answer_a":"Red","model_b":"B","answer_b":"Yellow"}
+{"id":"q9","prompt":"Write a friendly reminder to recycle.","model_a":"A","answer_a":"Give cans another life.","model_b":"B","answer_b":"Please use the blue bin."}
+{"id":"q10","prompt":"Name a way to travel on water.","model_a":"A","answer_a":"Sailing","model_b":"B","answer_b":"Rowing"}
+{"id":"q11","prompt":"Suggest a picnic snack.","model_a":"A","answer_a":"Peaches","model_b":"B","answer_b":"Bread and cheese"}
+{"id":"q12","prompt":"Describe a sunrise briefly.","model_a":"A","answer_a":"Gold across the hills.","model_b":"B","answer_b":"A pink sky."}
+{"id":"q13","prompt":"Name a kitchen tool.","model_a":"A","answer_a":"Spatula","model_b":"B","answer_b":"Whisk"}
+{"id":"q14","prompt":"Write a farewell to a guest.","model_a":"A","answer_a":"Safe travels!","model_b":"B","answer_b":"Come back soon."}
+{"id":"q15","prompt":"Name a garden flower.","model_a":"A","answer_a":"Tulip","model_b":"B","answer_b":"Sunflower"}
